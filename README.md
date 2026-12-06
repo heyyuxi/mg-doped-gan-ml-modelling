@@ -1,4 +1,4 @@
-﻿# Machine Learning-Based Atomistic Modelling of Mg-Doped GaN
+# Machine Learning-Based Atomistic Modelling of Mg-Doped GaN
 
 This project grew out of my MSc research in Materials and Molecular Modelling at University College London (UCL). I wanted to understand how different Mg compensation mechanisms in gallium nitride (GaN) compete with one another, using machine-learned interatomic potentials and statistical thermodynamics.
 
