@@ -1,3 +1,16 @@
 # Preserve the bytes used by the checked-in example manifest.
 examples/raw_energy_showcase/synthetic_raw_energies.csv text eol=lf
 examples/raw_energy_showcase/synthetic_references.csv text eol=lf
+
+# Keep the generated vector figures byte-identical after checkout.
+examples/showcase_visuals/mlip_workflow*.svg text eol=lf
+
+# Preserve the exact upstream viewer and notice bytes.
+research/crystal-views.json text eol=lf
+research/vendor/3Dmol-min.js -text -whitespace
+research/vendor/3Dmol-min.js.LICENSE.txt -text -whitespace
+research/vendor/3Dmol-LICENSE.txt -text -whitespace
+research/vendor/Plotly-LICENSE.txt -text -whitespace
+research/vendor/Plotly-THIRD-PARTY-NOTICES.txt text eol=lf -whitespace
+examples/interactive/accepted_gap_explorer.html text eol=lf -whitespace
+examples/interactive/k4_cohort_gap.html text eol=lf -whitespace

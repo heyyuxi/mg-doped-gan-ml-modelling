@@ -1,9 +1,27 @@
 include .gitattributes pytest.ini
+include CITATION.cff
 exclude .gitignore
+include .github/workflows/ci.yml
 include docs/showcase-raw-energy.md
 include docs/research-figures.md
+include docs/mlip-workflow-figure.md
+include docs/release-scope.md
+include scripts/research_cohort_labels.py
 include scripts/plot_research_results.py
+include scripts/render_showcase_crystals.py
+include scripts/render_mlip_workflow.py
+include scripts/build_crystal_viewer_data.py
+include scripts/render_showcase_interactive.py
+include scripts/render_accepted_gap_explorer.py
+include scripts/render_accepted_gap_explorer.html
+include scripts/stage_research_page.py
+include research/README.md research/index.html research/style.css research/crystal-viewer.js research/crystal-views.json
+include research/vendor/3Dmol-min.js research/vendor/3Dmol-min.js.LICENSE.txt research/vendor/3Dmol-LICENSE.txt
+include research/vendor/Plotly-LICENSE.txt research/vendor/Plotly-THIRD-PARTY-NOTICES.txt
 recursive-include contracts *.json
+recursive-include examples/interactive *.md *.html *.png *.json.gz
+recursive-include examples/notebooks *.ipynb
 recursive-include examples/raw_energy_showcase *.csv *.json *.png
 recursive-include examples/research_results *.csv *.png
+recursive-include examples/showcase_visuals *.png *.svg
 recursive-include tests *.py

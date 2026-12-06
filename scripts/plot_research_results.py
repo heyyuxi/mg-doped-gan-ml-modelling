@@ -13,7 +13,28 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.layout_engine import ConstrainedLayoutEngine
+from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator
+
+from research_cohort_labels import COHORT_LABELS
+
+
+class CorrectionPanelLayout(ConstrainedLayoutEngine):
+    """Keep Figure 1's published layout when the correction labels get wider."""
+
+    def __init__(self, cohorts):
+        super().__init__()
+        self.cohorts = cohorts
+
+    def execute(self, figure):
+        axes = figure.axes[1]
+        positions = range(len(self.cohorts))
+        axes.set_yticks(positions, self.cohorts)
+        try:
+            return super().execute(figure)
+        finally:
+            axes.set_yticks(positions, [COHORT_LABELS[cohort] for cohort in self.cohorts])
 
 
 def arguments():
@@ -124,19 +145,19 @@ def main():
     write_csv(output_dir / "source_composition_by_k.csv", composition_fields, composition)
 
     # Figure 1: reservoir balancing, energetic gap, and both Mg denominators.
-    fig, axs = plt.subplots(1, 3, figsize=(16.0, 5.2), constrained_layout=True,
-                            gridspec_kw={"width_ratios": [1.15, 1.35, 1.55]})
+    fig, axs = plt.subplots(1, 3, figsize=(11.6, 4.15), layout="constrained")
+    gap_label = r"$\Delta F_{\mathrm{norm}}\;(V_{\mathrm{N}} - \mathrm{Mg}_{\mathrm{i}})$"
     ax = axs[0]
     for cohort in cohorts:
         rows = [r for r in subset if r["ensemble"] == cohort]
         ax.plot([int(r["k"]) for r in rows], [float(r["delta_balanced_Fnorm_eV_per_Mg"]) for r in rows],
-                marker="o", ms=4, lw=1.6, label=cohort, color=colors[cohort],
+                marker="o", ms=4, lw=1.6, label=COHORT_LABELS[cohort], color=colors[cohort],
                 ls="--" if cohort == "pooled" else "-")
     ax.axhline(0, color="0.45", lw=0.8)
-    ax.set(title="A  Balanced mechanism gap", xlabel="Nominal loading, k",
-           ylabel="Delta F_norm (VN - Mgi)  [eV per Mg]")
+    ax.set_title("A  Balanced gap", loc="left", fontsize=12, fontweight="bold")
+    ax.set(xlabel="Nominal loading, k", ylabel=f"{gap_label} [eV/Mg]")
     ax.xaxis.set_major_locator(MaxNLocator(integer=True))
-    ax.legend(frameon=False, ncol=2)
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.35), ncol=2)
 
     ax = axs[1]
     rows = [r for r in gaps if int(r["k"]) == 4 and close(r["T_K"], 298.15) and r["ensemble"] in cohorts]
@@ -146,21 +167,24 @@ def main():
         balanced = float(row["delta_balanced_Fnorm_VN_minus_Mgi_eV"])
         color = colors[row["ensemble"]]
         ax.plot([balanced, raw], [i, i], color=color, lw=1.5, alpha=0.85)
-        ax.scatter(raw, i, color=color, marker="o", s=35,
-                   label="Raw, unbalanced" if i == 0 else None, zorder=3)
-        ax.scatter(balanced, i, color=color, marker="D", s=28,
-                   label="GaN-reservoir balanced" if i == 0 else None, zorder=3)
-        ax.text(balanced, i + 0.13, f"{balanced:.2f}", color=color,
-                ha="center", va="bottom", fontsize=7)
+        ax.scatter(raw, i, color=color, marker="o", s=35, zorder=3)
+        ax.scatter(balanced, i, color=color, marker="D", s=28, zorder=3)
+        ax.text(balanced + 1.2, i + 0.13, f"{balanced:.2f}", color=color,
+                ha="left", va="bottom", fontsize=8)
     ax.axvline(0, color="0.45", lw=0.8)
-    ax.set_yticks(range(len(rows)), [r["ensemble"] for r in rows])
+    correction_cohorts = [r["ensemble"] for r in rows]
+    ax.set_yticks(range(len(rows)), [COHORT_LABELS[cohort] for cohort in correction_cohorts])
     ax.set_xlim(-2, 55)
-    ax.set(title="B  Atom-balanced correction at k = 4, 298 K",
-           xlabel="Delta F_norm (VN - Mgi)  [eV per simulation cell]")
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2)
+    ax.set_title("B  Correction at k = 4", loc="left", fontsize=12, fontweight="bold")
+    ax.set(xlabel=f"{gap_label} [eV/cell]", ylim=(-0.40, len(rows) - 0.55))
+    correction_markers = [Line2D([], [], color="#555555", ls="", marker=marker, label=label)
+                          for marker, label in (("o", "Raw"), ("D", "GaN-balanced"))]
+    ax.legend(handles=correction_markers, frameon=False, loc="lower center",
+              bbox_to_anchor=(0.5, -0.35), ncol=2)
 
     ax = axs[2]
     mechanism_styles = {"mgi": ("#0072B2", "o"), "vn": ("#D55E00", "^")}
+    mechanism_labels = {"mgi": r"$\mathrm{Mg}_{\mathrm{i}}$", "vn": r"$V_{\mathrm{N}}$"}
     for mechanism in ("mgi", "vn"):
         color, marker = mechanism_styles[mechanism]
         rows = [r for r in composition if r["mechanism"] == mechanism and r["cohort"] == "July1"]
@@ -172,33 +196,34 @@ def main():
                     color=color, marker=marker, ms=4, lw=1.5, ls=linestyle,
                     markerfacecolor="white" if linestyle == "--" else color,
                     markeredgecolor=color,
-                    label=f"{mechanism.upper()} {label}")
-    ax.set(title="C  Nominal loading and actual cation fraction",
-           xlabel="Nominal loading, k", ylabel="Mg fraction  [%]")
+                    label=f"{mechanism_labels[mechanism]} {label}")
+    ax.set_title("C  Mg fractions", loc="left", fontsize=12, fontweight="bold")
+    ax.set(xlabel="Nominal loading, k", ylabel="Mg / cation sites [%]")
     ax.xaxis.set_major_locator(MaxNLocator(integer=True))
-    ax.legend(frameon=False, loc="upper left", ncol=2)
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.35), ncol=2)
 
-    fig.suptitle("GaN:Mg sampled comparison - reservoir correction and composition",
-                 fontsize=13, fontweight="bold")
+    fig.suptitle("Mechanism comparison at 298.15 K and Mg composition",
+                 fontsize=15, fontweight="bold")
+    fig.set_layout_engine(CorrectionPanelLayout(correction_cohorts))
     fig.savefig(output_dir / "figure1_balancing_composition.png", bbox_inches="tight")
     fig.savefig(output_dir / "figure1_balancing_composition.pdf", bbox_inches="tight")
     plt.close(fig)
 
-    # Figure 2: k=4 sensitivity and ESS; explanatory prose is in its caption.
+    # Figure 2: cohort-to-cohort gap and effective sample size at k=4, 298 K.
     fig, axs = plt.subplots(1, 2, figsize=(10.8, 4.4), constrained_layout=True)
     ax = axs[0]
-    for cohort in cohorts:
-        rows = [r for r in k_sensitivity if r["ensemble"] == cohort]
-        rows.sort(key=lambda r: float(r["T_K"]))
-        ax.plot([float(r["T_K"]) for r in rows],
-                [float(r["delta_balanced_Fnorm_eV_per_Mg"]) for r in rows],
-                marker="o", ms=4, lw=1.6, label=cohort, color=colors[cohort],
-                ls="--" if cohort == "pooled" else "-")
+    selected_gaps = [r for r in gaps
+                     if int(r["k"]) == 4 and close(r["T_K"], 298.15)
+                     and r["ensemble"] in cohorts]
+    selected_gaps.sort(key=lambda r: cohorts.index(r["ensemble"]))
+    gap_colors = [colors[r["ensemble"]] for r in selected_gaps]
+    gap_values = [float(r["delta_balanced_Fnorm_VN_minus_Mgi_eV"]) for r in selected_gaps]
+    ax.bar(range(len(selected_gaps)), gap_values, color=gap_colors, width=0.68)
     ax.axhline(0, color="0.45", lw=0.8)
-    ax.set_xscale("log")
-    ax.set(title="A  Cohort sensitivity at k = 4", xlabel="Analysis temperature, T  [K]",
-           ylabel="Delta F_norm (VN - Mgi)  [eV per Mg]")
-    ax.legend(frameon=False, ncol=2)
+    ax.set_xticks(range(len(selected_gaps)), [COHORT_LABELS[r["ensemble"]] for r in selected_gaps])
+    ax.set(title="A  Signed gap at k = 4, 298.15 K", xlabel="Energy cohort",
+           ylabel="Delta F_norm (VN - Mgi)  [eV/cell]")
+    ax.grid(axis="y", color="#d9e0e5", linewidth=0.7)
 
     ax = axs[1]
     cohort_positions = {cohort: i for i, cohort in enumerate(cohorts)}
@@ -216,18 +241,38 @@ def main():
             ax.text(x, value * 1.08, f"{value:.2f}", ha="center", va="bottom",
                     fontsize=7, color=mechanism_colors[mechanism])
     ax.set_yscale("log")
-    ax.set_xticks(range(4), cohorts)
+    ax.set_xticks(range(4), [COHORT_LABELS[cohort] for cohort in cohorts])
     ax.set_ylim(0.8, 4)
     ax.set(title="B  Effective sample size at 298 K",
            ylabel="ESS  [effective states; log scale]", xlabel="Energy cohort")
     ax.legend(frameon=False, loc="upper left")
-    fig.suptitle("k = 4 is cohort-sensitive and strongly weight-concentrated",
+    fig.suptitle("Cohort sign change and concentrated statistical weights",
                  fontsize=13, fontweight="bold")
     fig.savefig(output_dir / "figure2_k4_sensitivity_ESS.png", bbox_inches="tight")
     fig.savefig(output_dir / "figure2_k4_sensitivity_ESS.pdf", bbox_inches="tight")
     plt.close(fig)
 
-    print(f"figures_written=2 source_tables_written=4 manifest_rows={len(manifest)} "
+    # Figure 3: temperature dependence from the accepted k=4 source table.
+    # This is a direct visualization of frozen output, not a new calculation.
+    fig, ax = plt.subplots(figsize=(7.2, 4.3), constrained_layout=True)
+    for cohort in cohorts:
+        rows = [r for r in k_sensitivity if r["ensemble"] == cohort]
+        rows.sort(key=lambda r: float(r["T_K"]))
+        ax.plot([float(r["T_K"]) for r in rows],
+                [float(r["delta_balanced_Fnorm_VN_minus_Mgi_eV"]) for r in rows],
+                marker="o", ms=3.5, lw=1.7, label=COHORT_LABELS[cohort], color=colors[cohort],
+                ls="--" if cohort == "pooled" else "-")
+    ax.axhline(0, color="0.45", lw=0.8)
+    ax.set(title="k = 4: balanced gap across analysis temperatures",
+           xlabel="Analysis temperature, T  [K]",
+           ylabel="Delta F_norm (VN - Mgi)  [eV/cell]")
+    ax.legend(frameon=False, ncol=2)
+    ax.grid(axis="y", color="#d9e0e5", linewidth=0.7)
+    fig.savefig(output_dir / "figure3_k4_temperature_gap.png", bbox_inches="tight")
+    fig.savefig(output_dir / "figure3_k4_temperature_gap.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    print(f"figures_written=3 source_tables_written=4 manifest_rows={len(manifest)} "
           f"composition_rows={len(composition)} k4_298K_ess_rows={len(ess)}")
 
 

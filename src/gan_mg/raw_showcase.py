@@ -134,8 +134,8 @@ def analyze(
     for name in sets:
       for t in temperatures:
        for metric in ("minimum_eV","FS_eV","Fnorm_eV"):
-        order=sorted((g for g in groups if (name,*g,t) in stats),key=lambda g:(stats[name,*g,t][metric],g))
-        for rank,g in enumerate(order,1): stats[name,*g,t][metric.removesuffix("_eV")+"_rank"]=rank
+        order=sorted((g for g in groups if (name,*g,t) in stats),key=lambda g:(stats[(name,*g,t)][metric],g))
+        for rank,g in enumerate(order,1): stats[(name,*g,t)][metric.removesuffix("_eV")+"_rank"]=rank
     metrics=list(stats.values()); write_csv(outdir/"ensemble_metrics.csv",metrics)
     mixing=[{"cohort":r["cohort"],"structure_id":r["structure_id"],"mechanism":r["mechanism"],"k":r["k"],"sample":r["sample"],"Ga":r["Ga"],"Mg":r["Mg"],"N":r["N"],"atom_count":r["atom_count"],"cif_sha256":r["cif_sha256"],"total_eV":r["total_eV"],"reference_eV":r["reference_eV"],"mixing_eV":r["mixing_eV"],"independent_abs_residual_eV":r["independent_abs_residual_eV"],"nominal_mg_percent":r["nominal_mg_percent"],"actual_mg_cation_percent":r["actual_mg_cation_percent"]} for r in rows]
     write_csv(outdir/"mixing_energies.csv",mixing)

@@ -15,7 +15,7 @@ ganmg showcase raw --input examples/raw_energy_showcase/synthetic_raw_energies.c
 
 Install with the plotting extra using the [README quickstart](../README.md).
 Both commands use the same raw analysis and plotting function.
-Every checked-in example input, table, and figure uses invented energies.
+The inputs, tables, and figures in `examples/raw_energy_showcase/` use invented energies.
 Raw results are
 written as `mixing_energies.csv`, `ensemble_metrics.csv`, `mechanism_gaps.csv`,
 `group_sensitivity.csv`, `gap_sensitivity.csv`, three PNG figures, and a
