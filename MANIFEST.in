@@ -1,0 +1,9 @@
+include .gitattributes pytest.ini
+exclude .gitignore
+include docs/showcase-raw-energy.md
+include docs/research-figures.md
+include scripts/plot_research_results.py
+recursive-include contracts *.json
+recursive-include examples/raw_energy_showcase *.csv *.json *.png
+recursive-include examples/research_results *.csv *.png
+recursive-include tests *.py

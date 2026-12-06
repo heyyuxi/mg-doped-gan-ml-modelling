@@ -1,0 +1,3 @@
+# Preserve the bytes used by the checked-in example manifest.
+examples/raw_energy_showcase/synthetic_raw_energies.csv text eol=lf
+examples/raw_energy_showcase/synthetic_references.csv text eol=lf
