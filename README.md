@@ -104,3 +104,8 @@ For scholarly use, cite the software by title, version, and commit, and cite the
 
 The distribution is `mg-doped-gan-ml-modelling`; the Python import is `gan_mg` and the command-line entry point is `ganmg`. The package supports analysis of supplied records; live inference and structure relaxation are outside its current scope.
 
+## Using this work?
+
+If you find this work useful in your own research, please consider citing the software or dataset using the citation information provided.
+
+I'd love to hear how this work is being used, whether in academic research, industrial R&D, or other applications. If you're working on a similar problem, have questions about the methodology, or have found something that could be improved, please feel free to get in touch.
