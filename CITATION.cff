@@ -1,8 +1,0 @@
-cff-version: 1.2.0
-message: Please cite this software using the metadata below and record the commit you used.
-title: Machine Learning-Based Atomistic Modelling of Mg-Doped GaN
-type: software
-version: "0.1.0"
-authors:
-  - given-names: Yuxi
-    family-names: Zhang
