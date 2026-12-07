@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="473" viewBox="0 0 840 473" role="img" aria-labelledby="title description">
+<title id="title">Exploring defect compensation through machine learning</title>
+<desc id="description">An atomistic study of competing defect mechanisms in Mg-doped GaN. The nitrogen-vacancy recipe is V_N + 3 Mg_Ga and the magnesium interstitial recipe is Mg_i + 2 Mg_Ga. The recipes are construction bookkeeping only. Pretrained MACE estimates energies and forces in the original modelling. The downstream comparison starts from supplied energies.</desc>
+<rect x="0.5" y="0.5" width="839" height="472" rx="12" fill="#f0f6f5" stroke="#d2e0df" />
+<rect x="1" y="1" width="838" height="244" rx="11" fill="#fcfdfc"/>
+<path d="M48 35h58" stroke="#0a5a57" stroke-width="3" />
+<text x="48" y="95" fill="#152d35" font-family="Georgia, Times New Roman, serif" font-size="54">Exploring defect compensation</text>
+<text x="48" y="152" fill="#152d35" font-family="Georgia, Times New Roman, serif" font-size="54">through machine learning</text>
+<text x="48" y="196" fill="#152d35" font-family="Segoe UI, Arial, sans-serif" font-size="28">An atomistic study of competing defect</text>
+<text x="48" y="229" fill="#152d35" font-family="Segoe UI, Arial, sans-serif" font-size="28">mechanisms in Mg-doped GaN.</text>
+<path d="M1 252H839" stroke="#d2e0df" />
+<text x="48" y="285" fill="#0a5a57" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600">Defect recipes · construction bookkeeping only</text>
+<text x="48" y="320" fill="#152d35" font-family="Segoe UI, Arial, sans-serif" font-size="26">Nitrogen vacancy</text>
+<text x="447" y="320" fill="#152d35" font-family="Segoe UI, Arial, sans-serif" font-size="26">Mg interstitial</text>
+<text x="48" y="364" fill="#152d35" font-family="Georgia, Times New Roman, serif" font-size="40">V<tspan baseline-shift="sub" font-size="72%">N</tspan> + 3 Mg<tspan baseline-shift="sub" font-size="72%">Ga</tspan></text>
+<text x="447" y="364" fill="#152d35" font-family="Georgia, Times New Roman, serif" font-size="40">Mg<tspan baseline-shift="sub" font-size="72%">i</tspan> + 2 Mg<tspan baseline-shift="sub" font-size="72%">Ga</tspan></text>
+<path d="M420 302V371" stroke="#d2e0df" />
+<path d="M48 386H792" stroke="#d2e0df" />
+<text x="48" y="415" fill="#0a5a57" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600">ORIGINAL MODELLING</text>
+<text x="447" y="415" fill="#0a5a57" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600">DOWNSTREAM ANALYSIS</text>
+<text x="48" y="444" fill="#152d35" font-family="Segoe UI, Arial, sans-serif" font-size="23">Pretrained MACE energies &amp; forces</text>
+<text x="447" y="444" fill="#152d35" font-family="Segoe UI, Arial, sans-serif" font-size="23">Starts from supplied energies</text>
+</svg>

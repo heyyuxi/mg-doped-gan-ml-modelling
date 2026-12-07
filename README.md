@@ -1,16 +1,30 @@
 <a name="machine-learning-based-atomistic-modelling-of-mg-doped-gan"></a>
 
-# Mg-Doped GaN: Atomistic Modelling with MACE
+# Machine Learning-Assisted Atomistic Modelling of Mg-Doped GaN
+
+![Exploring defect compensation through machine learning. An atomistic study of competing defect mechanisms in Mg-doped GaN.](examples/showcase_visuals/readme_compensation_banner.svg)
 
 **[Explore the live research site](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/)** · [Quickstart](#try-the-analysis) · [Methods](#methods) · [Release](https://github.com/heyyuxi/mg-doped-gan-ml-modelling/releases/tag/v0.1.0)
 
 **36,000** energy records · **360** parent atoms · **2** compensation mechanisms
 
-[![Archived Mg-doped GaN supercell with orange Mg atoms, tan Ga atoms and blue N atoms](examples/showcase_visuals/readme_crystal_banner.png)](examples/showcase_visuals/crystal_hero.png)
-
-*Archived Batch 3 initial nitrogen-vacancy structure at nominal loading `k = 4`, with 12 Mg, 168 Ga and 176 N atoms.*
-
 Substitutional Mg is an acceptor in gallium nitride. Nitrogen vacancies (V<sub>N</sub>) and interstitial Mg (Mg<sub>i</sub>) can compensate the holes it supplies. The comparison accounts for GaN exchange because the two mechanisms change the composition differently.
+
+The defect recipes are V<sub>N</sub> + 3 Mg<sub>Ga</sub> and Mg<sub>i</sub> + 2 Mg<sub>Ga</sub>, where Mg<sub>Ga</sub> denotes Mg on a Ga site. The notation records construction bookkeeping only.
+
+## Batch 3 initial structures
+
+[![Two archived initial supercells at the same orientation and scale, with cell outlines and Ga in tan, N in blue and Mg in orange.](examples/showcase_visuals/readme_initial_structures.svg)](examples/showcase_visuals/readme_initial_structures.svg)
+
+Both initial geometries come from Batch 3, nominal `k = 4`, sample 1000, in archive `July_2025_no_seed_batch_3`. The matching views use the same camera and scale. Ga is tan, N is blue and Mg is orange.
+
+**Nitrogen vacancy, Ga<sub>168</sub>Mg<sub>12</sub>N<sub>176</sub>**\
+`GaN_MgSub12_VN4_Sample1000_20250725_163201`
+
+**Mg interstitial, Ga<sub>172</sub>Mg<sub>12</sub>N<sub>180</sub>**\
+`GaN_MgSub8_MgInt4_Sample1000_20250726_201742`
+
+[Explore the archived structures in 3D](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#structures) · [Public coordinate source](research/crystal-views.json) · [README figure renderer](scripts/render_readme_visuals.py)
 
 ## The sampled gap changes sign across batches
 
@@ -36,15 +50,11 @@ The original modelling used pretrained MACE, a machine-learned interatomic poten
 
 ## Crystal and defect structures
 
-[Explore the archived structures in 3D](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#structures)
-
 [![Hexagonal wurtzite GaN cell, orthorhombic cell and 360-atom parent supercell with repeat subdivisions](examples/showcase_visuals/crystal_construction.png)](examples/showcase_visuals/crystal_construction.png)
 
 *The hexagonal wurtzite cell is transformed to an orthorhombic cell and repeated 5 × 3 × 3 to give the Ga₁₈₀N₁₈₀ parent.*
 
-[![Archived nitrogen-vacancy and Mg-interstitial cells, each with a magnified Mg neighborhood and a defect recipe schematic](examples/showcase_visuals/defect_mechanisms.png)](examples/showcase_visuals/defect_mechanisms.png)
-
-*The Batch 3 initial structures at `k = 4` show the full cells and 5 Å neighborhoods around selected Mg sites. The schematic shows the two recipes. Its symbols have no site assignments in the archived structures.*
+The [archived comparison](examples/showcase_visuals/defect_mechanisms.png) shows the full cells and 5 Å neighborhoods around selected Mg sites. Its recipe schematic has no site assignments in the archived structures. [Open the archived vacancy view](examples/showcase_visuals/crystal_hero.png).
 
 ## Try the analysis
 
