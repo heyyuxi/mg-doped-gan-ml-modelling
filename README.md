@@ -35,11 +35,21 @@
 - **What the samples show** — At nominal `k = 4` and 298.15 K, the sampled free-energy gap changes sign across batches, so this comparison shows no robust preference for either mechanism.
 - **What you can replay** — The [public quickstart](#try-the-analysis) uses synthetic teaching data. Replaying the research comparison requires a compatible private energy ledger and reference energies. [Raw-energy replay guide](docs/showcase-raw-energy.md)
 
-**Contents**
+## Table of Contents
 
-- [TL;DR](#at-a-glance) · [Computational materials (DFT)](#exploring-materials-one-atom-at-a-time) · [Machine learning](#why-machine-learning) · [GaN defects](#why-compare-these-defects) · [Workflow](#where-machine-learning-fits)
-- [Findings](#the-sampled-gap-changes-sign-across-batches) · [Interactive results](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results) · [3D structures](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#structures) · [Synthetic quickstart](#try-the-analysis)
-- [Methods and reproducibility](#methods) · [Energy provenance and limits](#energy-provenance-and-limits) · [Cover and structure notes](#figure-notes) · [Citation](#citation-and-release-scope)
+1. [TL;DR](#at-a-glance)
+2. [Computational materials (DFT)](#exploring-materials-one-atom-at-a-time)
+3. [Machine learning](#why-machine-learning)
+4. [GaN defects](#why-compare-these-defects)
+5. [How it works](#where-machine-learning-fits)
+6. [Findings](#the-sampled-gap-changes-sign-across-batches)
+7. [Interactive results](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results)
+8. [3D structures](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#structures)
+9. [What you can do with the synthetic data](#try-the-analysis)
+10. [Methods and reproducibility](#methods)
+11. [Energy provenance and limits](#energy-provenance-and-limits)
+12. [Cover and structure notes](#figure-notes)
+13. [Citation](#citation-and-release-scope)
 
 ## Exploring materials, one atom at a time
 
