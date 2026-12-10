@@ -36,11 +36,60 @@
 
 [Cover and structure notes](#figure-notes)
 
-## Why compare these defects?
+## Exploring materials, one atom at a time
 
-GaN is used in light-emitting diodes (LEDs) and in switches for power electronics. In GaN, a magnesium atom (Mg) that replaces gallium acts as an acceptor, helping create holes that carry positive charge. A **nitrogen vacancy** (V<sub>N</sub>), an empty nitrogen site, and an **Mg interstitial** (Mg<sub>i</sub>), an extra Mg atom between regular lattice sites, can both offset this effect. [Blue LED research](https://doi.org/10.1063/1.111832) · [GaN power transistor research](https://doi.org/10.1109/TED.2007.908601) · [Defect compensation study](https://doi.org/10.1103/PhysRevB.93.165207)
+Change a few atoms in a crystal, and you can change the way a material conducts electricity, emits light, or responds to its surroundings. But knowing which atoms to change, where to place them, and what will happen next is a remarkably difficult problem.
 
-Each mechanism can occur in many atomic arrangements. Where the Mg atoms and defects sit changes their local surroundings and can change the energy, so comparing many sampled arrangements tells us more than comparing a single pair. The recipes also change the cell composition in different ways, so the analysis accounts for GaN exchange before comparing the two.
+Experimental science allows us to decide what to make, vary the conditions, measure material properties, and refine our understanding. Yet the number of possible atomic arrangements can be enormous. Exploring every possibility in the laboratory is rarely practical. Computational science offers a complementary approach. It gives us a virtual laboratory in which we can investigate materials before making them.
+
+### Why machine learning?
+
+Quantum mechanics provides a physical foundation for understanding how atoms interact. Density functional theory (DFT) is a widely used quantum-mechanical method for computing electronic structure. In practical calculations, approximations to electron interactions allow researchers to estimate energies and forces. As systems grow larger and the number of configurations increases, repeating these calculations becomes increasingly demanding. [Kohn and Sham](https://doi.org/10.1103/PhysRev.140.A1133) · [Atomistic foundation-model study](https://arxiv.org/abs/2401.00096)
+
+Instead of solving the electronic structure problem for every new configuration, what if a model could learn from calculations that have already been performed?
+
+This is the idea behind machine-learned interatomic potentials. By learning from quantum-mechanical reference data, these models can estimate energies and forces at lower computational cost, making it possible to investigate more configurations within their validated domain. The models make physics-based exploration more scalable by reusing information from the reference calculations. [Atomistic foundation-model study](https://arxiv.org/abs/2401.00096)
+
+<picture>
+  <source media="(max-width: 767px)" srcset="examples/showcase_visuals/dft_to_ml_stacked.svg">
+  <img src="examples/showcase_visuals/dft_to_ml.svg" alt="General machine-learned potentials are trained using reference energies and forces, then applied to new structures. In this study, the original modelling used pretrained MACE for inference, and the public analysis starts from supplied total energies.">
+</picture>
+
+*Conceptual workflow. The upper panels show how DFT provides reference energies and forces, how an interatomic potential learns from them, and how the fitted model evaluates new configurations in its validated domain. The lower strip shows how the original modelling used pretrained MACE to estimate energies and forces, and how the public software analyzes supplied total energies.*
+
+<a name="why-compare-these-defects"></a>
+
+### When adding magnesium is not enough
+
+Gallium nitride (GaN) is a semiconductor used in technologies ranging from blue LEDs to power electronics. When magnesium (Mg) substitutes for gallium (Ga), it acts as an acceptor and can help create mobile positive charge carriers, known as holes. This is an important step towards achieving p-type conductivity. [Blue LED research](https://doi.org/10.1063/1.111832) · [GaN power transistor research](https://doi.org/10.1109/TED.2007.908601) · [Defect compensation study](https://doi.org/10.1103/PhysRevB.93.165207)
+
+However, the crystal does not always respond as intended. Other atomic-scale defects can counteract the effect of magnesium doping, a phenomenon known as defect compensation. Two possible mechanisms are **nitrogen vacancies** (V<sub>N</sub>), where nitrogen atoms are missing from their regular sites, and **magnesium interstitials** (Mg<sub>i</sub>), where extra magnesium atoms sit between regular sites. [Defect compensation study](https://doi.org/10.1103/PhysRevB.93.165207)
+
+<picture>
+  <source media="(max-width: 767px)" srcset="examples/showcase_visuals/gan_defect_compensation_stacked.svg">
+  <img src="examples/showcase_visuals/gan_defect_compensation.svg" alt="Three abstract site-occupancy panels. Substitution puts Mg on a Ga site. One compensation panel shows a missing N atom, and the other shows an extra Mg atom between occupied sites.">
+</picture>
+
+*Abstract site occupancy. Taupe, blue and copper mark Ga, N and Mg. A blue outline marks an empty nitrogen site, and copper dashes highlight the change in each panel. Both compensation panels keep the same Mg substitution for comparison. The dots show occupancy only. For real geometries, see the [archived GaN configurations](#batch-3-initial-structures).*
+
+Which mechanism is energetically more favourable? Does the answer change with magnesium loading, temperature, or the atomic configurations we examine? Each mechanism can occur in many atomic arrangements, and changes to the local atomic surroundings can change the energy. The analysis therefore compares many sampled arrangements. The two recipes also change the cell composition differently, so the analysis accounts for GaN exchange before comparison.
+
+<a name="where-machine-learning-fits"></a>
+
+### From atoms to evidence
+
+This project investigates these questions through machine learning-assisted atomistic modelling and statistical thermodynamics. In the original work at University College London (UCL), researchers generated atomic configurations and ran pretrained MACE on high-performance computing systems to estimate total energies and atomic forces from atom types and positions. The accompanying open-source software takes supplied total energies as its starting point and provides a reproducible workflow for comparing the two compensation mechanisms. [MACE method paper](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium model](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
+
+Across 36,000 energy records and three sampling batches, the analysis examines which mechanism appears favourable and whether that preference is robust. Obtaining a result is only part of the challenge. Understanding how much we can trust it is equally important.
+
+<picture>
+  <source media="(max-width: 767px)" srcset="examples/showcase_visuals/mlip_workflow_stacked.svg">
+  <img src="examples/showcase_visuals/mlip_workflow.svg" alt="A 360-atom GaN parent seeds two defect arrangements. Pretrained MACE estimates energy and forces from atom types and positions. The analysis begins with supplied energies and finds that the balanced gap changes sign across batches.">
+</picture>
+
+*Pretrained MACE estimates energies and forces in the original modelling. The downstream analysis compares the two defect mechanisms using supplied energies.*
+
+[Wide workflow figure](examples/showcase_visuals/mlip_workflow.svg) · [Stacked workflow figure](examples/showcase_visuals/mlip_workflow_stacked.svg) · [Figure sources and reproduction](docs/mlip-workflow-figure.md)
 
 ## The sampled gap changes sign across batches
 
@@ -57,22 +106,9 @@ Positive gaps favor Mg<sub>i</sub> and negative gaps favor V<sub>N</sub> in the 
 
 [![Balanced gap across six nominal Mg loadings at 298.15 K, with Batch 1 and Batch 2 above zero and Batch 3 and Pooled below zero at k = 4](examples/interactive/accepted_gap_explorer.png)](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results)
 
+*GaN-balanced free-energy gap across six nominal Mg loadings at 298.15 K.*
+
 [Explore the interactive results](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results) · [Offline explorer](examples/interactive/accepted_gap_explorer.html) · [Interactive guide](examples/interactive/usage.md)
-
-## Where machine learning fits
-
-Experimental exploration involves choosing what to make, which conditions to vary and what to measure. Physics-based computation complements that work by probing what changes when atoms are arranged differently. Density functional theory (DFT) is a widely used quantum method for computing electronic structure, usually with approximations to how electrons interact. Calculations become more demanding as systems grow and must be repeated across the configurations being compared. [Kohn and Sham](https://doi.org/10.1103/PhysRev.140.A1133) · [Atomistic foundation-model study](https://arxiv.org/abs/2401.00096)
-
-A machine-learned interatomic potential learns to estimate energies and atomic forces from quantum reference calculations. Once trained, it can reduce the cost of evaluating new arrangements within the range of systems and configurations where it has been validated. [Atomistic foundation-model study](https://arxiv.org/abs/2401.00096)
-
-The original research at University College London (UCL) generated atomic configurations and used pretrained MACE on high-performance computing systems to estimate total energies and forces from the atom types and positions. The downstream analysis here takes supplied total energies as its starting point. [MACE method paper](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium model](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
-
-<picture>
-  <source media="(max-width: 767px)" srcset="examples/showcase_visuals/mlip_workflow_stacked.svg">
-  <img src="examples/showcase_visuals/mlip_workflow.svg" alt="A 360-atom GaN parent seeds two defect arrangements. Pretrained MACE estimates energy and forces from atom types and positions. The analysis begins with supplied energies and finds that the balanced gap changes sign across batches.">
-</picture>
-
-[Wide workflow figure](examples/showcase_visuals/mlip_workflow.svg) · [Stacked workflow figure](examples/showcase_visuals/mlip_workflow_stacked.svg) · [Figure sources and reproduction](docs/mlip-workflow-figure.md)
 
 ## Try the analysis
 

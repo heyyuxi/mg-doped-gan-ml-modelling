@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="1418" viewBox="0 0 420 1418" role="img" aria-labelledby="title desc">
+  <!--Adapted from the project owner’s supplied Phase 1 teaching illustration.-->
+  <title id="title">From quantum references to a reusable model</title>
+  <desc id="desc">DFT reference energies and forces guide general model training. A fitted model then estimates energies and forces for new structures in its validated domain. The original GaN work used pretrained MACE for inference. The public workflow starts with supplied total energies.</desc>
+  <rect x="0" y="0" width="420" height="1418" rx="0" fill="#F8F7F2" />
+  <text x="24" y="30" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" fill="#397B78" font-weight="700">THE COMPUTATIONAL IDEA</text>
+  <text x="24" y="63" font-family="Arial, DejaVu Sans, sans-serif" font-size="28" fill="#183C40" font-weight="700">From quantum references</text>
+  <text x="24" y="94" font-family="Arial, DejaVu Sans, sans-serif" font-size="28" fill="#183C40" font-weight="700">to a reusable model</text>
+  <text x="24" y="124" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" fill="#4E686C" font-weight="400">Machine-learned interatomic potentials</text>
+  <line x1="24" y1="140" x2="396" y2="140" stroke="#CCD7D1" stroke-width="2" />
+  <g transform="translate(-16 -1)">
+    <text x="40" y="179" fill="#AF643D" font-family="Arial, DejaVu Sans, serif" font-size="19" font-weight="700" text-anchor="start">01</text>
+    <text x="40" y="215" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="25" font-weight="700" text-anchor="start">Reference calculations</text>
+    <rect x="44" y="242" width="68.0" height="49.3" rx="4.25" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <circle cx="58.45" cy="256.45" r="4.76" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="78.0" cy="256.45" r="4.76" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="97.55" cy="256.45" r="4.76" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="58.45" cy="276.85" r="4.76" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="78.0" cy="276.85" r="4.76" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="97.55" cy="276.85" r="4.76" fill="#AF643D" stroke="none" stroke-width="2" />
+    <line x1="121" y1="266" x2="154" y2="266" stroke="#397B78" stroke-width="2.5" />
+    <path d="M145 260 L154 266 L145 272" fill="none" stroke="#397B78" stroke-width="2.5" stroke-linecap="round" />
+    <rect x="165" y="244" width="196" height="46" rx="4" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <text x="181" y="273" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="17" font-weight="400" text-anchor="start">E, F  •  DFT reference</text>
+    <rect x="44" y="301" width="68.0" height="49.3" rx="4.25" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <circle cx="58.45" cy="315.45" r="4.76" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="78.0" cy="315.45" r="4.76" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="97.55" cy="315.45" r="4.76" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="58.45" cy="335.85" r="4.76" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="78.0" cy="335.85" r="4.76" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="97.55" cy="335.85" r="4.76" fill="#AF643D" stroke="none" stroke-width="2" />
+    <line x1="121" y1="325" x2="154" y2="325" stroke="#397B78" stroke-width="2.5" />
+    <path d="M145 319 L154 325 L145 331" fill="none" stroke="#397B78" stroke-width="2.5" stroke-linecap="round" />
+    <rect x="165" y="303" width="196" height="46" rx="4" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <text x="181" y="332" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="17" font-weight="400" text-anchor="start">E, F  •  DFT reference</text>
+    <rect x="44" y="360" width="68.0" height="49.3" rx="4.25" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <circle cx="58.45" cy="374.45" r="4.76" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="78.0" cy="374.45" r="4.76" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="97.55" cy="374.45" r="4.76" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="58.45" cy="394.85" r="4.76" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="78.0" cy="394.85" r="4.76" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="97.55" cy="394.85" r="4.76" fill="#AF643D" stroke="none" stroke-width="2" />
+    <line x1="121" y1="384" x2="154" y2="384" stroke="#397B78" stroke-width="2.5" />
+    <path d="M145 378 L154 384 L145 390" fill="none" stroke="#397B78" stroke-width="2.5" stroke-linecap="round" />
+    <rect x="165" y="362" width="196" height="46" rx="4" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <text x="181" y="391" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="17" font-weight="400" text-anchor="start">E, F  •  DFT reference</text>
+    <text x="40" y="445" fill="#4E686C" font-family="Arial, DejaVu Sans, serif" font-size="20" font-weight="400" text-anchor="start">Solve the electronic structure.</text>
+    <text x="40" y="471" fill="#4E686C" font-family="Arial, DejaVu Sans, serif" font-size="20" font-weight="400" text-anchor="start">Collect energies and forces.</text>
+  </g>
+  <line x1="24" y1="485" x2="396" y2="485" stroke="#CCD7D1" stroke-width="2" />
+  <g transform="translate(-411 341)">
+    <text x="435" y="179" fill="#AF643D" font-family="Arial, DejaVu Sans, serif" font-size="19" font-weight="700" text-anchor="start">02</text>
+    <text x="435" y="215" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="25" font-weight="700" text-anchor="start">Learn a potential</text>
+    <rect x="444" y="246" width="310" height="52" rx="5" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <text x="599" y="279" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="21" font-weight="500" text-anchor="middle">Atomic species + positions</text>
+    <line x1="599" y1="298" x2="599" y2="322" stroke="#397B78" stroke-width="2" />
+    <path d="M593 315 L599 323 L605 315" fill="none" stroke="#397B78" stroke-width="2" />
+    <rect x="444" y="325" width="310" height="58" rx="5" fill="#E7F0EB" stroke="#397B78" stroke-width="1.5" />
+    <text x="599" y="362" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="24" font-weight="700" text-anchor="middle">Fit model parameters</text>
+    <text x="435" y="445" fill="#4E686C" font-family="Arial, DejaVu Sans, serif" font-size="20" font-weight="400" text-anchor="start">Fit to reference energies and forces.</text>
+    <text x="435" y="471" fill="#397B78" font-family="Arial, DejaVu Sans, serif" font-size="19" font-weight="600" text-anchor="start">General model training</text>
+  </g>
+  <line x1="24" y1="827" x2="396" y2="827" stroke="#CCD7D1" stroke-width="2" />
+  <g transform="translate(-806 683)">
+    <text x="830" y="179" fill="#AF643D" font-family="Arial, DejaVu Sans, serif" font-size="19" font-weight="700" text-anchor="start">03</text>
+    <text x="830" y="215" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="25" font-weight="700" text-anchor="start">Evaluate new structures</text>
+    <rect x="830" y="243" width="68.8" height="49.88" rx="4.3" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <circle cx="844.62" cy="257.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="864.4" cy="257.62" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="884.18" cy="257.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="844.62" cy="278.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="864.4" cy="278.26" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="884.18" cy="278.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <rect x="911" y="243" width="68.8" height="49.88" rx="4.3" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <circle cx="925.62" cy="257.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="945.4" cy="257.62" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="965.18" cy="257.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="925.62" cy="278.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="945.4" cy="278.26" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="965.18" cy="278.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <rect x="992" y="243" width="68.8" height="49.88" rx="4.3" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <circle cx="1006.62" cy="257.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="1026.4" cy="257.62" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="1046.18" cy="257.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="1006.62" cy="278.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="1026.4" cy="278.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="1046.18" cy="278.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <rect x="1073" y="243" width="68.8" height="49.88" rx="4.3" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <circle cx="1087.62" cy="257.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="1107.4" cy="257.62" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="1127.18" cy="257.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="1087.62" cy="278.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="1107.4" cy="278.26" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="1127.18" cy="278.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <rect x="830" y="308" width="68.8" height="49.88" rx="4.3" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <circle cx="844.62" cy="322.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="864.4" cy="322.62" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="884.18" cy="322.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="844.62" cy="343.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="864.4" cy="343.26" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="884.18" cy="343.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <rect x="911" y="308" width="68.8" height="49.88" rx="4.3" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <circle cx="925.62" cy="322.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="945.4" cy="322.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="965.18" cy="322.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="925.62" cy="343.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="945.4" cy="343.26" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="965.18" cy="343.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <rect x="992" y="308" width="68.8" height="49.88" rx="4.3" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <circle cx="1006.62" cy="322.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="1026.4" cy="322.62" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="1046.18" cy="322.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="1006.62" cy="343.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="1026.4" cy="343.26" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="1046.18" cy="343.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <rect x="1073" y="308" width="68.8" height="49.88" rx="4.3" fill="#FFFFFF" stroke="#CCD7D1" stroke-width="1.5" />
+    <circle cx="1087.62" cy="322.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="1107.4" cy="322.62" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="1127.18" cy="322.62" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="1087.62" cy="343.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <circle cx="1107.4" cy="343.26" r="4.816" fill="#397B78" stroke="none" stroke-width="2" />
+    <circle cx="1127.18" cy="343.26" r="4.816" fill="#AF643D" stroke="none" stroke-width="2" />
+    <rect x="830" y="376" width="322" height="42" rx="4" fill="#E7F0EB" stroke="#CCD7D1" stroke-width="1.5" />
+    <text x="991" y="404" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="20" font-weight="700" text-anchor="middle">Estimated energies + forces</text>
+    <text x="830" y="445" fill="#4E686C" font-family="Arial, DejaVu Sans, serif" font-size="20" font-weight="400" text-anchor="start">Apply the trained model.</text>
+    <text x="830" y="471" fill="#4E686C" font-family="Arial, DejaVu Sans, serif" font-size="20" font-weight="400" text-anchor="start">Stay within the validated domain.</text>
+  </g>
+  <line x1="24" y1="1169" x2="396" y2="1169" stroke="#CCD7D1" stroke-width="2" />
+  <g transform="translate(0 48)">
+    <rect x="24" y="1140" width="372" height="140" rx="7" fill="#E7F0EB" />
+    <text x="42" y="1167" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" fill="#397B78" font-weight="700">WHERE THIS PROJECT FITS</text>
+    <text x="42" y="1195" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" fill="#183C40" font-weight="700">Pretrained MACE</text>
+    <text x="42" y="1220" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" fill="#183C40" font-weight="400">↓ Original modelling (inference)</text>
+    <text x="42" y="1245" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" fill="#183C40" font-weight="400">↓ Supplied total energies</text>
+    <text x="60" y="1268" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" fill="#183C40" font-weight="700">Public statistical analysis</text>
+    <text x="24" y="1322" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" fill="#4E686C" font-weight="400">Conceptual inputs without crystal geometry</text>
+    <text x="24" y="1345" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" fill="#4E686C" font-weight="400">or sample counts.</text>
+  </g>
+</svg>

@@ -34,11 +34,60 @@
 
 [封面与结构图注](#figure-notes)
 
-## 为什么比较这两种缺陷？
+## 从原子出发探索材料
 
-氮化镓用于发光二极管（LED），也用于电力电子设备中的开关器件。当镁原子（Mg）取代镓原子时，会充当受主，有助于产生携带正电荷的空穴。**氮空位**（V<sub>N</sub>）是本应由氮原子占据的空位，**间隙镁**（Mg<sub>i</sub>）是位于正常晶格位点之间的额外镁原子。这两种缺陷都可以抵消镁受主的作用。[蓝光 LED 研究](https://doi.org/10.1063/1.111832) · [GaN 功率晶体管研究](https://doi.org/10.1109/TED.2007.908601) · [缺陷补偿研究](https://doi.org/10.1103/PhysRevB.93.165207)
+改变晶体中的几个原子，就可能改变材料导电、发光或响应环境的方式。然而，要知道该换哪些原子、把它们放在哪里，以及随后会发生什么，并不容易。
 
-同一种机制可以对应许多不同的原子排列。镁原子和缺陷的位置会改变周围的原子环境，也可能改变能量，所以抽取多组构型进行比较，比只看一对构型更有参考价值。两种构建配比对超胞组成的改变也不同，因此分析在比较前计入了 GaN 的交换。
+实验让我们能够决定制备什么材料、改变制备条件、测量材料的性质，并据此加深理解。但原子的排列方式可能多得惊人，要在实验室里逐一尝试，通常并不现实。计算提供了互补的途径。它就像一个虚拟实验室，让我们在制备材料之前先研究它们。
+
+### 为什么用机器学习？
+
+量子力学为理解原子间的相互作用提供了物理基础。密度泛函理论（DFT）是广泛用于计算电子结构的量子力学方法。实际计算通常对电子间的相互作用作近似处理，从而估算体系的能量和各原子所受的力。随着体系增大、待比较的构型增多，反复进行这类计算也就越来越耗费计算资源。[Kohn 和 Sham 的论文](https://doi.org/10.1103/PhysRev.140.A1133) · [原子尺度基础模型研究](https://arxiv.org/abs/2401.00096)
+
+如果能让模型从已有的计算结果中学习，我们是否就可以省去为每个新构型重新求解电子结构的开销？
+
+这就是机器学习原子间势的基本思路。这类模型从量子力学参考数据中学习，可以用较低的计算成本估算能量和原子受力，从而在经过验证的适用范围内研究更多构型。通过复用参考计算所提供的信息，基于物理的探索得以扩大规模。[原子尺度基础模型研究](https://arxiv.org/abs/2401.00096)
+
+<picture>
+  <source media="(max-width: 767px)" srcset="examples/showcase_visuals/dft_to_ml_stacked.svg">
+  <img src="examples/showcase_visuals/dft_to_ml.svg" alt="一般流程用参考能量和原子受力训练机器学习原子间势，再用训练好的模型评估新结构。本研究的原始建模用预训练 MACE 进行推断，公开分析则从已提供的总能量出发。">
+</picture>
+
+*流程示意。上方三步依次是用 DFT 计算参考能量和原子受力、拟合原子间势、用训练好的模型评估适用范围内的新构型。下方是本研究的流程。原始建模调用预训练 MACE 估算能量和原子受力，公开软件以已提供的总能量开展统计分析。*
+
+<a name="为什么比较这两种缺陷"></a>
+
+### 为什么掺镁还不够？
+
+氮化镓（GaN）是一种半导体，应用涵盖蓝光发光二极管（LED）和电力电子器件。当镁（Mg）取代镓（Ga）时，会充当受主，有助于产生可移动的正电荷载流子，也就是空穴。这是实现 p 型导电的重要一步。[蓝光 LED 研究](https://doi.org/10.1063/1.111832) · [GaN 功率晶体管研究](https://doi.org/10.1109/TED.2007.908601) · [缺陷补偿研究](https://doi.org/10.1103/PhysRevB.93.165207)
+
+但晶体并不总会按预期响应。其他原子尺度的缺陷可能抵消镁掺杂的作用，这种现象称为缺陷补偿。两种可能的机制分别是**氮空位**（V<sub>N</sub>），即常规位点上缺少氮原子，以及**间隙镁**（Mg<sub>i</sub>），即额外的镁原子位于常规晶格位点之间。[缺陷补偿研究](https://doi.org/10.1103/PhysRevB.93.165207)
+
+<picture>
+  <source media="(max-width: 767px)" srcset="examples/showcase_visuals/gan_defect_compensation_stacked.svg">
+  <img src="examples/showcase_visuals/gan_defect_compensation.svg" alt="三幅抽象的位点占据示意图。取代位镁占据镓位点，两幅补偿机制示意图分别显示氮原子缺失和额外的镁原子位于已占据的位点之间。">
+</picture>
+
+*位点占据示意。浅棕、蓝、铜色分别表示镓、氮和镁，空心蓝圈表示氮空位，铜色虚线圈标出各图中的变化。两幅补偿机制图保留了相同的取代位镁，便于比较。圆点仅示意位点的占据情况。实际结构见[归档的 GaN 构型](#batch-3-initial-structures)。*
+
+哪种机制在能量上更有利？答案会随镁掺杂量、温度或所考察的原子构型而改变吗？同一种机制可以对应许多不同的原子排列，局部原子环境的变化也可能改变能量，因此分析比较了多种抽样构型。两种构建配比对超胞组成的改变不同，因此分析在比较前计入了 GaN 的交换。
+
+<a name="机器学习在流程中的作用"></a>
+
+### 从原子到证据
+
+本项目结合机器学习辅助的原子尺度建模和统计热力学研究这些问题。在伦敦大学学院（UCL）开展的原始研究中，研究人员生成了原子构型，并在高性能计算系统上使用预训练的 MACE，根据原子种类和位置估算总能量及各原子所受的力。配套的开源软件以已提供的总能量为起点，提供可复现的分析流程，用于比较两种补偿机制。[MACE 方法论文](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium 模型](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
+
+分析涵盖三个抽样批次的 36,000 条能量记录，考察哪种机制看起来更有利，以及这一倾向是否稳健。得到一个结果只是第一步，弄清它有多可信同样重要。
+
+<picture>
+  <source media="(max-width: 767px)" srcset="examples/showcase_visuals/mlip_workflow_stacked.svg">
+  <img src="examples/showcase_visuals/mlip_workflow.svg" alt="从含 360 个原子的 GaN 母体超胞构建两类缺陷构型。预训练 MACE 根据原子种类和位置估算能量与受力。后续分析从已提供的能量出发，发现经平衡修正的自由能差在不同批次间符号相反。">
+</picture>
+
+*原始建模用预训练 MACE 估计能量和力，后续分析基于所给能量比较两种缺陷机制。*
+
+[横版流程图](examples/showcase_visuals/mlip_workflow.svg) · [竖版流程图](examples/showcase_visuals/mlip_workflow_stacked.svg) · [插图来源与复现说明](docs/mlip-workflow-figure.md)
 
 <a name="the-sampled-gap-changes-sign-across-batches"></a>
 
@@ -57,22 +106,9 @@
 
 [![298.15 K 时六个标称 Mg 掺杂量对应的平衡修正自由能差。在 k = 4 时，第 1、2 批高于零，第 3 批和合并样本低于零。](examples/interactive/accepted_gap_explorer.png)](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results)
 
+*298.15 K 时六个标称 Mg 掺杂量对应的平衡修正自由能差。*
+
 [查看交互式结果](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results) · [离线交互图](examples/interactive/accepted_gap_explorer.html) · [交互图使用指南](examples/interactive/usage.md)
-
-## 机器学习在流程中的作用
-
-实验探索要有目的地选择制备什么材料、改变哪些条件以及测量哪些量。基于物理的计算可作为补充，用来探究原子排列改变后会发生什么。密度泛函理论（DFT）是广泛用于计算电子结构的量子力学方法，实际计算中通常需要近似处理电子间的相互作用。体系越大，计算通常越费时，而比较不同构型又需要反复计算。[Kohn 和 Sham 的论文](https://doi.org/10.1103/PhysRev.140.A1133) · [原子尺度基础模型研究](https://arxiv.org/abs/2401.00096)
-
-机器学习原子间势通过量子力学参考计算的结果学习如何估算能量和原子受力。训练完成后，在经过验证的体系和构型范围内，这类模型可以降低评估新构型所需的计算成本。[原子尺度基础模型研究](https://arxiv.org/abs/2401.00096)
-
-原始研究在伦敦大学学院（UCL）生成了原子构型，并在高性能计算系统上使用预训练的 MACE，根据原子种类和位置估算总能量及原子受力。本仓库的后续分析以已提供的总能量为起点。[MACE 方法论文](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium 模型](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
-
-<picture>
-  <source media="(max-width: 767px)" srcset="examples/showcase_visuals/mlip_workflow_stacked.svg">
-  <img src="examples/showcase_visuals/mlip_workflow.svg" alt="从含 360 个原子的 GaN 母体超胞构建两类缺陷构型。预训练 MACE 根据原子种类和位置估算能量与受力。后续分析从已提供的能量出发，发现经平衡修正的自由能差在不同批次间符号相反。">
-</picture>
-
-[横版流程图](examples/showcase_visuals/mlip_workflow.svg) · [竖版流程图](examples/showcase_visuals/mlip_workflow_stacked.svg) · [插图来源与复现说明](docs/mlip-workflow-figure.md)
 
 <a name="try-the-analysis"></a>
 
@@ -117,6 +153,8 @@ ganmg showcase raw-synthetic --outdir showcase-synthetic
 封面使用第 2 批第 1 号归档样本中弛豫后的 Mg 间隙型超胞，标称 `k = 4`。Ga 为浅棕色，N 为蓝色，Mg 为铜色。插图显示同一结构中选定 Mg 原子周围 4 Å 范围内的原子中心，该半径仅用于示意。图中未绘制化学键或标注位点归属。MACE 面板展示总能量 `E` 和原子受力 F<sub>i</sub> = −∇<sub>i</sub>E。结果图采用[上表的四个带符号的自由能差](#the-sampled-gap-changes-sign-across-batches)。[公开坐标](research/crystal-views.json) · [封面渲染脚本](scripts/render_readme_hero.py)
 
 封面中的两种构建配比 V<sub>N</sub> + 3 Mg<sub>Ga</sub> 和 Mg<sub>i</sub> + 2 Mg<sub>Ga</sub> 表示构建时引入的缺陷数，其中 Mg<sub>Ga</sub> 指占据 Ga 位点的 Mg。
+
+<a name="batch-3-initial-structures"></a>
 
 ### 第 3 批的初始结构
 

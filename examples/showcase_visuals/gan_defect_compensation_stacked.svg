@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="1290" viewBox="0 0 420 1290" role="img" aria-labelledby="title desc">
+  <!--Adapted from the project owner’s supplied Phase 1 teaching illustration.-->
+  <title id="title">When doping meets defects</title>
+  <desc id="desc">Abstract site occupancy. Substitution replaces one Ga with Mg. A nitrogen vacancy leaves one N site empty and an Mg interstitial adds extra Mg between sites. Both compensation panels retain the same single substitution as a visual reference. No crystal geometry, bonding, or quantitative charge information is shown.</desc>
+  <rect x="0" y="0" width="420" height="1290" rx="0" fill="#F8F7F2" />
+  <text x="24" y="30" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" fill="#397B78" font-weight="700">THE MATERIALS QUESTION</text>
+  <text x="24" y="68" font-family="Arial, DejaVu Sans, sans-serif" font-size="29" fill="#183C40" font-weight="700">When doping meets defects</text>
+  <text x="24" y="100" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" fill="#4E686C" font-weight="400">Two possible compensation mechanisms</text>
+  <line x1="24" y1="121" x2="396" y2="121" stroke="#CCD7D1" stroke-width="2" />
+  <g transform="translate(-16 -18)">
+    <text x="40" y="179" fill="#AF643D" font-family="Arial, DejaVu Sans, serif" font-size="19" font-weight="700" text-anchor="start">01</text>
+    <text x="40" y="215" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="27" font-weight="700" text-anchor="start">Mg on a Ga site</text>
+    <text x="40" y="246" fill="#397B78" font-family="Arial, DejaVu Sans, serif" font-size="19" font-weight="600" text-anchor="start">Intended doping</text>
+    <circle cx="105" cy="278" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="170" cy="278" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="235" cy="278" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="300" cy="278" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="105" cy="325" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="170" cy="325" r="15" fill="#e87942" stroke="#183C40" stroke-width="2" />
+    <circle cx="235" cy="325" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="300" cy="325" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="105" cy="372" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="170" cy="372" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="235" cy="372" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="300" cy="372" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="170" cy="325" r="23" fill="none" stroke="#AF643D" stroke-width="2" stroke-dasharray="3 4" />
+    <text x="40" y="432" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="21" font-weight="600" text-anchor="start">Mg replaces Ga.</text>
+    <text x="40" y="461" fill="#4E686C" font-family="Arial, DejaVu Sans, serif" font-size="20" font-weight="400" text-anchor="start">Can introduce holes.</text>
+  </g>
+  <line x1="24" y1="460" x2="396" y2="460" stroke="#CCD7D1" stroke-width="2" />
+  <g transform="translate(-411 302)">
+    <text x="435" y="179" fill="#AF643D" font-family="Arial, DejaVu Sans, serif" font-size="19" font-weight="700" text-anchor="start">02</text>
+    <text x="435" y="215" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="27" font-weight="700" text-anchor="start">Nitrogen vacancy</text>
+    <text x="435" y="246" fill="#397B78" font-family="Arial, DejaVu Sans, serif" font-size="19" font-weight="600" text-anchor="start">Potential compensation</text>
+    <circle cx="500" cy="278" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="565" cy="278" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="630" cy="278" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="695" cy="278" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="500" cy="325" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="565" cy="325" r="15" fill="#e87942" stroke="#183C40" stroke-width="2" />
+    <circle cx="630" cy="325" r="15" fill="none" stroke="#4c89b8" stroke-width="2" stroke-dasharray="5 4" />
+    <circle cx="695" cy="325" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="500" cy="372" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="565" cy="372" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="630" cy="372" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="695" cy="372" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="630" cy="325" r="23" fill="none" stroke="#AF643D" stroke-width="2" stroke-dasharray="3 4" />
+    <text x="435" y="432" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="21" font-weight="600" text-anchor="start">An N site is empty.</text>
+    <text x="435" y="461" fill="#4E686C" font-family="Arial, DejaVu Sans, serif" font-size="20" font-weight="400" text-anchor="start">Can offset p-type doping.</text>
+  </g>
+  <line x1="24" y1="780" x2="396" y2="780" stroke="#CCD7D1" stroke-width="2" />
+  <g transform="translate(-806 622)">
+    <text x="830" y="179" fill="#AF643D" font-family="Arial, DejaVu Sans, serif" font-size="19" font-weight="700" text-anchor="start">03</text>
+    <text x="830" y="215" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="27" font-weight="700" text-anchor="start">Mg interstitial</text>
+    <text x="830" y="246" fill="#397B78" font-family="Arial, DejaVu Sans, serif" font-size="19" font-weight="600" text-anchor="start">Potential compensation</text>
+    <circle cx="895" cy="278" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="960" cy="278" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="1025" cy="278" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="1090" cy="278" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="895" cy="325" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="960" cy="325" r="15" fill="#e87942" stroke="#183C40" stroke-width="2" />
+    <circle cx="1025" cy="325" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="1090" cy="325" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="895" cy="372" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="960" cy="372" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="1025" cy="372" r="15" fill="#9b8c72" stroke="none" stroke-width="2" />
+    <circle cx="1090" cy="372" r="15" fill="#4c89b8" stroke="none" stroke-width="2" />
+    <circle cx="1057.5" cy="348.5" r="12" fill="#e87942" stroke="#183C40" stroke-width="2" />
+    <circle cx="1057.5" cy="348.5" r="20" fill="none" stroke="#AF643D" stroke-width="2" stroke-dasharray="3 4" />
+    <text x="830" y="432" fill="#183C40" font-family="Arial, DejaVu Sans, serif" font-size="21" font-weight="600" text-anchor="start">Extra Mg sits between sites.</text>
+    <text x="830" y="461" fill="#4E686C" font-family="Arial, DejaVu Sans, serif" font-size="20" font-weight="400" text-anchor="start">Can offset p-type doping.</text>
+  </g>
+  <line x1="24" y1="1100" x2="396" y2="1100" stroke="#CCD7D1" stroke-width="2" />
+  <rect x="24" y="1120" width="372" height="90" rx="7" fill="#E7F0EB" />
+  <circle cx="47" cy="1146" r="9" fill="#9b8c72" />
+  <text x="64" y="1152" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" fill="#183C40" font-weight="400">Ga</text>
+  <circle cx="138" cy="1146" r="9" fill="#4c89b8" />
+  <text x="155" y="1152" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" fill="#183C40" font-weight="400">N</text>
+  <circle cx="225" cy="1146" r="9" fill="#e87942" />
+  <text x="242" y="1152" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" fill="#183C40" font-weight="400">Mg</text>
+  <circle cx="47" cy="1182" r="9" fill="none" stroke="#4c89b8" stroke-width="2" stroke-dasharray="4 3" />
+  <text x="64" y="1188" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" fill="#183C40" font-weight="400">Vacant N site</text>
+  <circle cx="207" cy="1182" r="11" fill="none" stroke="#AF643D" stroke-width="2" stroke-dasharray="3 4" />
+  <text x="225" y="1188" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" fill="#183C40" font-weight="400">Highlighted change</text>
+  <text x="24" y="1242" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" fill="#4E686C" font-weight="400">Abstract site occupancy. The positions and</text>
+  <text x="24" y="1265" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" fill="#4E686C" font-weight="400">spacing of the dots are illustrative.</text>
+</svg>
