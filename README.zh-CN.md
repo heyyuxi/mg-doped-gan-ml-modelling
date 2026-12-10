@@ -24,9 +24,11 @@
   <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html"><img src="https://img.shields.io/badge/Method-pretrained%20MACE-0a5a57" alt="原始建模采用预训练的 MACE 方法"></a>
 </p>
 
-![弛豫后镁掺杂 GaN 超胞的局部视图。Ga 为浅棕色，N 为蓝绿色，Mg 为铜色。](examples/showcase_visuals/readme_editorial_hero.svg)
+![专题封面展示弛豫后的镁掺杂 GaN 超胞、局部原子环境示意图、预训练 MACE 示意图及带符号的自由能差图。](examples/showcase_visuals/readme_editorial_hero.svg)
 
-*归档的第 2 批第 1 号样本为弛豫后的 Mg 间隙型结构，标称 `k = 4`。图中截取了部分结构，圆点表示原子中心。*
+*封面展示第 2 批第 1 号归档样本中[弛豫后的 Mg 间隙型超胞](research/crystal-views.json)，标称 `k = 4`。Ga 为浅棕色，N 为蓝色，Mg 为铜色。插图以同一结构中选定的 Mg 原子为中心，显示 4 Å 范围内的原子中心，未绘制化学键或标注位点归属。该半径仅用于示意。两种缺陷构建配比用于记录构建时的缺陷计数。*
+
+*在原始建模中，预训练的 MACE 用于估算总能量 `E` 和原子受力 F<sub>i</sub> = −∇<sub>i</sub>E。公开分析以已提供的能量为输入。在 `k = 4`、298.15 K 下，经组成校正的归一化自由能差 `F_norm(VN) − F_norm(Mgi)` 在第 1–3 批分别为 +0.7204、+0.7559 和 −0.3243 eV/cell，合并后为 −0.1543 eV/cell。各批结果符号不一，未呈现稳健的机制偏好。*
 
 **36,000** 条能量记录 · 母体超胞含 **360** 个原子 · **2** 种补偿机制
 

@@ -26,9 +26,11 @@
   <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html"><img src="https://img.shields.io/badge/Method-pretrained%20MACE-0a5a57" alt="Pretrained MACE method used in the original modelling"></a>
 </p>
 
-![Cropped view of a relaxed Mg-doped GaN supercell. Ga is sand, N is blue-green, and Mg is copper.](examples/showcase_visuals/readme_editorial_hero.svg)
+![Editorial cover with a relaxed Mg-doped GaN supercell, an illustrative local neighborhood, a pretrained MACE schematic and a signed free-energy gap chart.](examples/showcase_visuals/readme_editorial_hero.svg)
 
-*Detail of an archived relaxed Mg-interstitial structure from Batch 2, sample 1, at nominal `k = 4`. Circles mark atom centers.*
+*The cover shows the [archived relaxed Mg-interstitial supercell](research/crystal-views.json) from Batch 2, sample 1, at nominal `k = 4`. Ga is tan, N is blue and Mg is copper. The inset shows atom centers within 4 Å of a selected Mg in the same structure, without bonds or site assignments. The radius is for illustration. The two defect recipes record construction counts.*
+
+*In the original modelling, pretrained MACE estimated total energy `E` and atomic forces F<sub>i</sub> = −∇<sub>i</sub>E. The public analysis starts from supplied energies. At `k = 4` and 298.15 K, the signed composition-corrected normalized gap `F_norm(VN) − F_norm(Mgi)` is +0.7204, +0.7559 and −0.3243 eV/cell for Batches 1–3, and −0.1543 eV/cell when pooled. The mixed signs indicate no robust preference.*
 
 **36,000** energy records · **360** parent atoms · **2** compensation mechanisms
 
