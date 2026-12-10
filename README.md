@@ -26,7 +26,9 @@
   <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html"><img src="https://img.shields.io/badge/Method-pretrained%20MACE-0a5a57" alt="Pretrained MACE method used in the original modelling"></a>
 </p>
 
-![Exploring defect compensation through machine learning. An atomistic study of competing defect mechanisms in Mg-doped GaN.](examples/showcase_visuals/readme_compensation_banner.svg)
+![Cropped view of a relaxed Mg-doped GaN supercell. Ga is sand, N is blue-green, and Mg is copper.](examples/showcase_visuals/readme_editorial_hero.svg)
+
+*Detail of an archived relaxed Mg-interstitial structure from Batch 2, sample 1, at nominal `k = 4`. Circles mark atom centers.*
 
 **36,000** energy records · **360** parent atoms · **2** compensation mechanisms
 
@@ -62,9 +64,7 @@ Positive gaps favor Mg<sub>i</sub> and negative gaps favor V<sub>N</sub> in the 
 
 ## Where machine learning fits
 
-This project grew out of my MSc research in Materials and Molecular Modelling at University College London (UCL). I generated configurations, ran MACE-based calculations on high-performance computing systems and later built the workflow for analysing the supplied energies.
-
-The original modelling used pretrained MACE, a machine-learned interatomic potential that estimates total energies and atomic forces from species and positions. The current package starts from supplied total energies. [MACE method paper](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium model](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
+The original research at University College London (UCL) generated atomistic configurations and used the pretrained MACE interatomic potential on high-performance computing systems to estimate total energies and atomic forces from atomic species and positions. The public analysis package starts from supplied total energies. [MACE method paper](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium model](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
 
 [![Workflow from the GaN parent and Mg environments through pretrained MACE energies and forces to the supplied-energy comparison and its batch-dependent gap](examples/showcase_visuals/mlip_workflow.svg)](examples/showcase_visuals/mlip_workflow.svg)
 
@@ -115,6 +115,4 @@ Cite the [software](CITATION.cff) by version and commit and the original researc
 
 ## Using this work?
 
-If you find this work useful in your own research, please consider citing the software or dataset using the citation information provided.
-
-I'd love to hear how this work is being used, whether in academic research, industrial R&D, or other applications. If you're working on a similar problem, have questions about the methodology, or have found something that could be improved, please feel free to get in touch.
+Cite the software or dataset using the citation information above. Use [GitHub Issues](https://github.com/heyyuxi/mg-doped-gan-ml-modelling/issues) for reproducibility reports, methodology questions, or proposed improvements.

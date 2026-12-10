@@ -24,9 +24,9 @@
   <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html"><img src="https://img.shields.io/badge/Method-pretrained%20MACE-0a5a57" alt="原始建模采用预训练的 MACE 方法"></a>
 </p>
 
-![用机器学习研究缺陷补偿：在原子尺度比较镁掺杂 GaN 中相互竞争的缺陷机制。](examples/showcase_visuals/readme_compensation_banner.svg)
+![弛豫后镁掺杂 GaN 超胞的局部视图。Ga 为浅棕色，N 为蓝绿色，Mg 为铜色。](examples/showcase_visuals/readme_editorial_hero.svg)
 
-*用机器学习研究镁掺杂 GaN 中相互竞争的缺陷补偿机制。*
+*归档的第 2 批第 1 号样本为弛豫后的 Mg 间隙型结构，标称 `k = 4`。图中截取了部分结构，圆点表示原子中心。*
 
 **36,000** 条能量记录 · 母体超胞含 **360** 个原子 · **2** 种补偿机制
 
@@ -64,9 +64,7 @@
 
 ## 机器学习在流程中的作用
 
-本项目源于我在伦敦大学学院（UCL）攻读材料与分子建模硕士学位期间的研究。我生成了原子构型，在高性能计算系统上运行基于 MACE 的计算，随后构建了分析所给能量的工作流程。
-
-原始建模使用预训练的 MACE。它是一种机器学习原子间势，根据原子种类和位置估计总能量以及各原子所受的力。当前软件包以已提供的总能量为输入。[MACE 方法论文](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium 模型](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
+原始研究在伦敦大学学院（UCL）生成了原子构型，并在高性能计算系统上使用预训练的 MACE 原子间势，根据原子种类和位置估算总能量及各原子所受的力。公开的分析软件包以所提供的总能量为输入。[MACE 方法论文](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium 模型](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
 
 [![流程图：从 GaN 母体和 Mg 的局部环境出发，用预训练 MACE 求得能量与力，再基于所给能量进行比较，得出随批次变化的自由能差。](examples/showcase_visuals/mlip_workflow.svg)](examples/showcase_visuals/mlip_workflow.svg)
 
@@ -123,6 +121,4 @@ ganmg showcase raw-synthetic --outdir showcase-synthetic
 
 ## 在使用这项工作吗？
 
-如果这项工作对您自己的研究有帮助，欢迎根据提供的引用信息引用相关软件或数据集。
-
-无论是在学术研究、企业研发还是其他领域，我都很想了解这项工作的实际用途。如果您正在研究类似的问题、对研究方法有疑问，或发现了可以改进的地方，欢迎与我联系。
+请根据上方的引用信息引用软件或数据集。如需报告复现问题、讨论研究方法或提出改进建议，请使用 [GitHub Issues](https://github.com/heyyuxi/mg-doped-gan-ml-modelling/issues)。
