@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="46" viewBox="0 0 184 46">
+  <title>Mg:GaN</title>
+  <rect width="184" height="46" rx="6" fill="#f0f6f5"/>
+  <rect x=".5" y=".5" width="183" height="45" rx="5.5" fill="none" stroke="#d2e0df"/>
+  <path d="M17 23h19m112 0h19" fill="none" stroke="#0a5a57" stroke-width="2"/>
+  <text x="92" y="32" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="29" letter-spacing="-1" fill="#152d35"><tspan fill="#853711">Mg</tspan><tspan fill="#0a5a57">:</tspan>GaN</text>
+</svg>

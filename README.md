@@ -1,10 +1,32 @@
+<p align="center">
+  <img src="examples/showcase_visuals/gan_wordmark.svg" width="184" alt="Mg:GaN project wordmark">
+</p>
+
 <a name="machine-learning-based-atomistic-modelling-of-mg-doped-gan"></a>
+
+<div align="center">
 
 # Machine Learning-Assisted Atomistic Modelling of Mg-Doped GaN
 
-![Exploring defect compensation through machine learning. An atomistic study of competing defect mechanisms in Mg-doped GaN.](examples/showcase_visuals/readme_compensation_banner.svg)
+</div>
 
-**[Explore the live research site](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/)** · [Quickstart](#try-the-analysis) · [Methods](#methods) · [Release](https://github.com/heyyuxi/mg-doped-gan-ml-modelling/releases/tag/v0.1.0)
+<p align="center"><strong>English</strong> · <strong><a href="README.zh-CN.md">简体中文</a></strong></p>
+
+<p align="center">
+  <a href="https://heyyuxi.github.io/mg-doped-gan-ml-modelling/">Research site</a> ·
+  <a href="#try-the-analysis">Quickstart</a> ·
+  <a href="#methods">Methods</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/Release-v0.1.0-0a5a57" alt="Release v0.1.0"></a>
+  <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/actions/workflows/ci.yml/badge.svg?branch=main" alt="Tests and synthetic replay status on main"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Software-MIT-0a5a57" alt="MIT license for project software and software documentation"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10%2B-0a5a57" alt="Declared minimum Python version 3.10"></a>
+  <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html"><img src="https://img.shields.io/badge/Method-pretrained%20MACE-0a5a57" alt="Pretrained MACE method used in the original modelling"></a>
+</p>
+
+![Exploring defect compensation through machine learning. An atomistic study of competing defect mechanisms in Mg-doped GaN.](examples/showcase_visuals/readme_compensation_banner.svg)
 
 **36,000** energy records · **360** parent atoms · **2** compensation mechanisms
 
