@@ -26,61 +26,53 @@
 
 ![专题封面展示弛豫后的镁掺杂 GaN 超胞、局部原子环境示意图、预训练 MACE 示意图及带符号的自由能差图。](examples/showcase_visuals/readme_editorial_hero.svg)
 
-*封面展示第 2 批第 1 号归档样本中[弛豫后的 Mg 间隙型超胞](research/crystal-views.json)，标称 `k = 4`。Ga 为浅棕色，N 为蓝色，Mg 为铜色。插图以同一结构中选定的 Mg 原子为中心，显示 4 Å 范围内的原子中心，未绘制化学键或标注位点归属。该半径仅用于示意。两种缺陷构建配比用于记录构建时的缺陷计数。*
+## 一览
 
-*在原始建模中，预训练的 MACE 用于估算总能量 `E` 和原子受力 F<sub>i</sub> = −∇<sub>i</sub>E。公开分析以已提供的能量为输入。在 `k = 4`、298.15 K 下，经组成校正的归一化自由能差 `F_norm(VN) − F_norm(Mgi)` 在第 1–3 批分别为 +0.7204、+0.7559 和 −0.3243 eV/cell，合并后为 −0.1543 eV/cell。各批结果符号不一，未呈现稳健的机制偏好。*
+- **研究问题** — 在氮化镓（GaN）中，两种缺陷都可能抵消镁掺杂的作用。在抽样构型中，哪种缺陷在能量上更有利？
+- **软件用途** — 以已提供的总能量为输入，在计入组成差异后比较两种机制。研究分析使用了 **36,000 条已提供的能量记录**。
+- **如何复现** — [公开的快速入门](#try-the-analysis)使用合成教学数据。复现研究中的比较需要兼容的私有能量台账和参考能量。[原始能量复现指南](docs/showcase-raw-energy.md)
 
-**36,000** 条能量记录 · 母体超胞含 **360** 个原子 · **2** 种补偿机制
+[封面与结构图注](#figure-notes)
 
-在氮化镓中，取代位 Mg 是受主。氮空位（V<sub>N</sub>）和间隙 Mg（Mg<sub>i</sub>）都能补偿它提供的空穴。两种机制对组成的改变不同，因此比较时需计入 GaN 交换。
+## 为什么比较这两种缺陷？
 
-缺陷构型的构建配比分别为 V<sub>N</sub> + 3 Mg<sub>Ga</sub> 和 Mg<sub>i</sub> + 2 Mg<sub>Ga</sub>，其中 Mg<sub>Ga</sub> 表示占据 Ga 位点的 Mg。这些式子仅用于记录构建时的缺陷计数。
+氮化镓用于发光二极管（LED），也用于电力电子设备中的开关器件。当镁原子（Mg）取代镓原子时，会充当受主，有助于产生携带正电荷的空穴。**氮空位**（V<sub>N</sub>）是本应由氮原子占据的空位，**间隙镁**（Mg<sub>i</sub>）是位于正常晶格位点之间的额外镁原子。这两种缺陷都可以抵消镁受主的作用。[蓝光 LED 研究](https://doi.org/10.1063/1.111832) · [GaN 功率晶体管研究](https://doi.org/10.1109/TED.2007.908601) · [缺陷补偿研究](https://doi.org/10.1103/PhysRevB.93.165207)
 
-## 第 3 批的初始结构
+同一种机制可以对应许多不同的原子排列。镁原子和缺陷的位置会改变周围的原子环境，也可能改变能量，所以抽取多组构型进行比较，比只看一对构型更有参考价值。两种构建配比对超胞组成的改变也不同，因此分析在比较前计入了 GaN 的交换。
 
-[![两个归档的初始超胞采用相同朝向与比例，图中标有晶胞边框，Ga 为浅棕色，N 为蓝色，Mg 为橙色。](examples/showcase_visuals/readme_initial_structures.svg)](examples/showcase_visuals/readme_initial_structures.svg)
-
-两个初始几何结构均取自归档目录 `July_2025_no_seed_batch_3` 中第 3 批、标称 `k = 4` 的第 1000 号样本。两幅图的观察角度与比例一致，Ga 为浅棕色，N 为蓝色，Mg 为橙色。
-
-**氮空位型，Ga<sub>168</sub>Mg<sub>12</sub>N<sub>176</sub>**\
-`GaN_MgSub12_VN4_Sample1000_20250725_163201`
-
-**Mg 间隙型，Ga<sub>172</sub>Mg<sub>12</sub>N<sub>180</sub>**\
-`GaN_MgSub8_MgInt4_Sample1000_20250726_201742`
-
-[以 3D 方式查看归档结构](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#structures) · [公开坐标来源](research/crystal-views.json) · [README 插图渲染脚本](scripts/render_readme_visuals.py)
+<a name="the-sampled-gap-changes-sign-across-batches"></a>
 
 ## 样本自由能差的符号随批次变化
 
-在标称 `k = 4`、温度为 298.15 K 时，经原子数平衡修正的自由能差为 `F_norm(VN) − F_norm(Mgi)`，单位为 eV/cell（电子伏特每超胞）。
+在标称 `k = 4`（每个超胞含 12 个 Mg 原子）、温度为 298.15 K 时，前两批样本中间隙镁机制更有利，第三批中则是氮空位机制更有利。下表给出经原子数平衡修正的归一化自由能差 `F_norm(VN) − F_norm(Mgi)`，单位为电子伏特每超胞（eV/cell）。
 
-**第 1 批** +0.7204 · **第 2 批** +0.7559 · **第 3 批** −0.3243 · **合并样本** −0.1543
+| 样本 | 自由能差（eV/cell） |
+| --- | ---: |
+| 第 1 批 | +0.7204 |
+| 第 2 批 | +0.7559 |
+| 第 3 批 | −0.3243 |
+| 合并样本 | −0.1543 |
 
-在这组样本的比较中，自由能差为正时 Mg<sub>i</sub> 更有利，为负时 V<sub>N</sub> 更有利。自由能差出现符号反转，且[基于权重的有效样本量仅约为 1–2](examples/research_results/figure2_k4_sensitivity_ESS.png)，因此**无法得出哪种机制更有利的稳健结论**。
+在这组样本的比较中，自由能差为正时 Mg<sub>i</sub> 更有利，为负时 V<sub>N</sub> 更有利。在上述条件下，各批次和合并样本中，两种机制的[权重有效样本量（ESS）均约为 1–2](examples/research_results/figure2_k4_sensitivity_ESS.png)，也就是说，统计权重主要集中在少数构型上。自由能差的符号跨批次反转，权重又高度集中，因此**样本无法支持哪种机制更有利的稳健结论**。
 
 [![298.15 K 时六个标称 Mg 掺杂量对应的平衡修正自由能差。在 k = 4 时，第 1、2 批高于零，第 3 批和合并样本低于零。](examples/interactive/accepted_gap_explorer.png)](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results)
-
-*298.15 K 时六个标称 Mg 掺杂量对应的平衡修正自由能差。*
 
 [查看交互式结果](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results) · [离线交互图](examples/interactive/accepted_gap_explorer.html) · [交互图使用指南](examples/interactive/usage.md)
 
 ## 机器学习在流程中的作用
 
-原始研究在伦敦大学学院（UCL）生成了原子构型，并在高性能计算系统上使用预训练的 MACE 原子间势，根据原子种类和位置估算总能量及各原子所受的力。公开的分析软件包以所提供的总能量为输入。[MACE 方法论文](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium 模型](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
+实验探索要有目的地选择制备什么材料、改变哪些条件以及测量哪些量。基于物理的计算可作为补充，用来探究原子排列改变后会发生什么。密度泛函理论（DFT）是广泛用于计算电子结构的量子力学方法，实际计算中通常需要近似处理电子间的相互作用。体系越大，计算通常越费时，而比较不同构型又需要反复计算。[Kohn 和 Sham 的论文](https://doi.org/10.1103/PhysRev.140.A1133) · [原子尺度基础模型研究](https://arxiv.org/abs/2401.00096)
 
-[![流程图：从 GaN 母体和 Mg 的局部环境出发，用预训练 MACE 求得能量与力，再基于所给能量进行比较，得出随批次变化的自由能差。](examples/showcase_visuals/mlip_workflow.svg)](examples/showcase_visuals/mlip_workflow.svg)
+机器学习原子间势通过量子力学参考计算的结果学习如何估算能量和原子受力。训练完成后，在经过验证的体系和构型范围内，这类模型可以降低评估新构型所需的计算成本。[原子尺度基础模型研究](https://arxiv.org/abs/2401.00096)
 
-*原始建模用预训练 MACE 估计能量和力，后续分析基于所给能量比较两种缺陷机制。*
+原始研究在伦敦大学学院（UCL）生成了原子构型，并在高性能计算系统上使用预训练的 MACE，根据原子种类和位置估算总能量及原子受力。本仓库的后续分析以已提供的总能量为起点。[MACE 方法论文](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium 模型](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
 
-[打开完整流程图](examples/showcase_visuals/mlip_workflow.svg) · [插图来源与复现说明](docs/mlip-workflow-figure.md)
+<picture>
+  <source media="(max-width: 767px)" srcset="examples/showcase_visuals/mlip_workflow_stacked.svg">
+  <img src="examples/showcase_visuals/mlip_workflow.svg" alt="从含 360 个原子的 GaN 母体超胞构建两类缺陷构型。预训练 MACE 根据原子种类和位置估算能量与受力。后续分析从已提供的能量出发，发现经平衡修正的自由能差在不同批次间符号相反。">
+</picture>
 
-## 晶体与缺陷结构
-
-[![六方纤锌矿 GaN 晶胞、正交晶胞和含 360 个原子的母体超胞，图中标出重复单元的分界。](examples/showcase_visuals/crystal_construction.png)](examples/showcase_visuals/crystal_construction.png)
-
-*将六方纤锌矿晶胞转换为正交晶胞，再沿三个方向按 5 × 3 × 3 重复，得到 Ga₁₈₀N₁₈₀ 母体超胞。*
-
-[归档结构对比图](examples/showcase_visuals/defect_mechanisms.png)展示了完整超胞，以及选定 Mg 位点周围 5 Å 范围内的局部结构。图中的缺陷配比示意未对归档结构中的具体位点作指认。[打开归档的氮空位结构图](examples/showcase_visuals/crystal_hero.png)。
+[横版流程图](examples/showcase_visuals/mlip_workflow.svg) · [竖版流程图](examples/showcase_visuals/mlip_workflow_stacked.svg) · [插图来源与复现说明](docs/mlip-workflow-figure.md)
 
 <a name="try-the-analysis"></a>
 
@@ -111,11 +103,42 @@ ganmg showcase raw-synthetic --outdir showcase-synthetic
 
 - **第 1 批**包含历史能量记录，其来源、模型检查点沿革和收敛情况尚未查明。
 - **第 2、3 批**的能量已确认为在归档的弛豫后几何结构上用 MACE-MPA-0 medium 计算得到的单点能。
-- 所提供的能量台账有 **36,000 条能量记录**，每批 12,000 条。几何结构及计算来源随批次而异。复现研究需要兼容的私有能量台账和参考能量。完整结构档案和模型检查点另行保存。
+- 所提供的能量台账有 **36,000 条能量记录**，每批 12,000 条。第 1、2、3 批的源数据标识分别为 `July1`、`July2` 和 `July3`。合并样本汇集了全部三批记录。几何结构及计算来源随批次而异。
+- 提供兼容的私有能量台账和参考能量后，可用 `ganmg showcase raw` 调用同一分析流程，复现研究中的比较。完整结构档案和模型检查点另行保存。[原始能量输入规范](docs/showcase-raw-energy.md#input-contract)
 
 这些基于有限样本的比较无法确立平衡状态、物理熵、带电缺陷热力学性质、收敛性、采样独立性或预测准确性。
 
 [分析实现](src/gan_mg/raw_showcase.py) · [测试](tests) · [CI 工作流](.github/workflows/ci.yml) · [研究网页与本地预览](research/README.md)
+
+<a name="figure-notes"></a>
+
+## 插图说明
+
+封面使用第 2 批第 1 号归档样本中弛豫后的 Mg 间隙型超胞，标称 `k = 4`。Ga 为浅棕色，N 为蓝色，Mg 为铜色。插图显示同一结构中选定 Mg 原子周围 4 Å 范围内的原子中心，该半径仅用于示意。图中未绘制化学键或标注位点归属。MACE 面板展示总能量 `E` 和原子受力 F<sub>i</sub> = −∇<sub>i</sub>E。结果图采用[上表的四个带符号的自由能差](#the-sampled-gap-changes-sign-across-batches)。[公开坐标](research/crystal-views.json) · [封面渲染脚本](scripts/render_readme_hero.py)
+
+封面中的两种构建配比 V<sub>N</sub> + 3 Mg<sub>Ga</sub> 和 Mg<sub>i</sub> + 2 Mg<sub>Ga</sub> 表示构建时引入的缺陷数，其中 Mg<sub>Ga</sub> 指占据 Ga 位点的 Mg。
+
+### 第 3 批的初始结构
+
+[![两个归档的初始超胞采用相同朝向与比例，图中标有晶胞边框，Ga 为浅棕色，N 为蓝色，Mg 为橙色。](examples/showcase_visuals/readme_initial_structures.svg)](examples/showcase_visuals/readme_initial_structures.svg)
+
+两个初始几何结构均取自归档目录 `July_2025_no_seed_batch_3` 中第 3 批、标称 `k = 4` 的第 1000 号样本。两幅图的观察角度与比例一致，Ga 为浅棕色，N 为蓝色，Mg 为橙色。
+
+**氮空位型，Ga<sub>168</sub>Mg<sub>12</sub>N<sub>176</sub>**\
+`GaN_MgSub12_VN4_Sample1000_20250725_163201`
+
+**Mg 间隙型，Ga<sub>172</sub>Mg<sub>12</sub>N<sub>180</sub>**\
+`GaN_MgSub8_MgInt4_Sample1000_20250726_201742`
+
+[以 3D 方式查看归档结构](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#structures) · [公开坐标来源](research/crystal-views.json) · [README 插图渲染脚本](scripts/render_readme_visuals.py)
+
+### 晶体与缺陷结构
+
+[![六方纤锌矿 GaN 晶胞、正交晶胞和含 360 个原子的母体超胞，图中标出重复单元的分界。](examples/showcase_visuals/crystal_construction.png)](examples/showcase_visuals/crystal_construction.png)
+
+*将六方纤锌矿晶胞转换为正交晶胞，再沿三个方向按 5 × 3 × 3 重复，得到 Ga₁₈₀N₁₈₀ 母体超胞。*
+
+[归档结构对比图](examples/showcase_visuals/defect_mechanisms.png)展示了完整超胞，以及选定 Mg 位点周围 5 Å 范围内的局部结构。图中的缺陷配比示意未对归档结构中的具体位点作指认。[打开归档的氮空位结构图](examples/showcase_visuals/crystal_hero.png)。
 
 ## 引用与发布范围
 
