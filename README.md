@@ -100,6 +100,10 @@ However, the crystal does not always respond as intended. Other atomic-scale def
 
 *Abstract site occupancy. Taupe, blue and copper mark Ga, N and Mg. A blue outline marks an empty nitrogen site, and copper dashes highlight the change in each panel. Both compensation panels keep the same Mg substitution for comparison. The dots show occupancy only. For real geometries, see the [archived GaN configurations](#batch-3-initial-structures).*
 
+![Camera rotation around the paired Batch 3 initial GaN supercells, with a nitrogen vacancy on the left and a magnesium interstitial on the right.](examples/showcase_visuals/readme_crystal_rotation.gif)
+
+*The rotation uses the [archived initial coordinates](research/crystal-views.json) for the Batch 3 pair, nominal `k = 4`, sample 1000. The atom coordinates stay fixed, and the same camera rotates around both structures at a shared scale. [Static comparison and archive details](#batch-3-initial-structures) · [Open the GIF directly](examples/showcase_visuals/readme_crystal_rotation.gif) · [Rotation renderer](scripts/render_readme_rotation.py).*
+
 Which mechanism is energetically more favourable? Does the answer change with magnesium loading, temperature, or the atomic configurations we examine? Each mechanism can occur in many atomic arrangements, and changes to the local atomic surroundings can change the energy. The analysis therefore compares many sampled arrangements. The two recipes also change the cell composition differently, so the analysis accounts for GaN exchange before comparison.
 
 <a name="where-machine-learning-fits"></a>
@@ -138,14 +142,9 @@ Positive gaps favor Mg<sub>i</sub> and negative gaps favor V<sub>N</sub> in the 
 
 [Explore the interactive results](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results) · [Offline explorer](examples/interactive/accepted_gap_explorer.html) · [Interactive guide](examples/interactive/usage.md)
 
-<details>
-<summary>Watch how to switch the plot axis and filter a series</summary>
-
 [![Screen capture of the public results explorer switching from nominal Mg loading to temperature, then hiding the Pooled series.](examples/showcase_visuals/readme_results_explorer.gif)](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results)
 
 *The capture switches from Mg loading to temperature and then clears the Pooled checkbox. Select the image to try the controls on the research site. [Open the capture directly](examples/showcase_visuals/readme_results_explorer.gif).*
-
-</details>
 
 ## Try the analysis
 
@@ -198,15 +197,6 @@ Both initial geometries come from Batch 3, nominal `k = 4`, sample 1000, in arch
 `GaN_MgSub8_MgInt4_Sample1000_20250726_201742`
 
 [Explore the archived structures in 3D](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#structures) · [Public coordinate source](research/crystal-views.json) · [README figure renderer](scripts/render_readme_visuals.py)
-
-<details>
-<summary>Watch the camera rotate around the matched structures</summary>
-
-![Synchronized camera rotation around two archived Batch 3 initial supercells at a shared scale. The same atom positions appear throughout.](examples/showcase_visuals/readme_crystal_rotation.gif)
-
-*The camera rotates around the two fixed configurations at the same scale. The static comparison above shows the same geometries. [Open the GIF directly](examples/showcase_visuals/readme_crystal_rotation.gif) · [Rotation renderer](scripts/render_readme_rotation.py).*
-
-</details>
 
 ### Crystal and defect structures
 
