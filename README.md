@@ -32,9 +32,14 @@
 
 - **Research question** — Which of two defects that can offset Mg doping in gallium nitride (GaN) is energetically favored across the sampled configurations?
 - **What the software does** — It starts from supplied total energies and compares the two mechanisms after accounting for their different compositions. The research comparison used **36,000 supplied energy records**.
+- **What the samples show** — At nominal `k = 4` and 298.15 K, the sampled free-energy gap changes sign across batches, so this comparison shows no robust preference for either mechanism.
 - **What you can replay** — The [public quickstart](#try-the-analysis) uses synthetic teaching data. Replaying the research comparison requires a compatible private energy ledger and reference energies. [Raw-energy replay guide](docs/showcase-raw-energy.md)
 
-[Cover and structure notes](#figure-notes)
+**Contents**
+
+- [TL;DR](#at-a-glance) · [Computational materials (DFT)](#exploring-materials-one-atom-at-a-time) · [Machine learning](#why-machine-learning) · [GaN defects](#why-compare-these-defects) · [Workflow](#where-machine-learning-fits)
+- [Findings](#the-sampled-gap-changes-sign-across-batches) · [Interactive results](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results) · [3D structures](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#structures) · [Synthetic quickstart](#try-the-analysis)
+- [Methods and reproducibility](#methods) · [Energy provenance and limits](#energy-provenance-and-limits) · [Cover and structure notes](#figure-notes) · [Citation](#citation-and-release-scope)
 
 ## Exploring materials, one atom at a time
 
