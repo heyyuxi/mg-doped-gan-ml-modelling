@@ -30,9 +30,24 @@
 
 - **研究问题** — 在氮化镓（GaN）中，两种缺陷都可能抵消镁掺杂的作用。在抽样构型中，哪种缺陷在能量上更有利？
 - **软件用途** — 以已提供的总能量为输入，在计入组成差异后比较两种机制。研究分析使用了 **36,000 条已提供的能量记录**。
+- **样本结果** — 在标称 `k = 4`、温度为 298.15 K 时，样本自由能差的符号随批次变化，因此这次比较未显示出对任一机制的稳健偏好。
 - **如何复现** — [公开的快速入门](#try-the-analysis)使用合成教学数据。复现研究中的比较需要兼容的私有能量台账和参考能量。[原始能量复现指南](docs/showcase-raw-energy.md)
 
-[封面与结构图注](#figure-notes)
+## 目录 / Table of Contents
+
+1. [速览（TL;DR）](#一览)
+2. [计算材料学（DFT）](#从原子出发探索材料)
+3. [机器学习](#为什么用机器学习)
+4. [GaN 缺陷](#为什么比较这两种缺陷)
+5. [分析流程如何运作](#机器学习在流程中的作用)
+6. [研究结果](#the-sampled-gap-changes-sign-across-batches)
+7. [交互式结果](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results)
+8. [3D 结构](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#structures)
+9. [可以用合成数据做什么](#try-the-analysis)
+10. [研究方法与复现](#methods)
+11. [能量来源与局限](#能量来源与局限)
+12. [封面与结构图注](#figure-notes)
+13. [引用](#引用与发布范围)
 
 ## 从原子出发探索材料
 
