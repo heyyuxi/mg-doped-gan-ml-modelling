@@ -55,6 +55,13 @@
 
 实验让我们能够决定制备什么材料、改变制备条件、测量材料的性质，并据此加深理解。但原子的排列方式可能多得惊人，要在实验室里逐一尝试，通常并不现实。计算提供了互补的途径。它就像一个虚拟实验室，让我们在制备材料之前先研究它们。
 
+<p align="center">
+  <img src="examples/showcase_visuals/readme_cleanroom.jpg" width="260" alt="罗切斯特理工学院光刻洁净室里，黄色照明下的工作台和仪器">
+  <img src="examples/showcase_visuals/readme_pleiades.jpg" width="260" alt="NASA 艾姆斯研究中心 Pleiades 超级计算机的一排机柜">
+</p>
+
+*罗切斯特理工学院的光刻洁净室与 NASA 艾姆斯研究中心的高性能计算设施。两张照片展示了材料研究常用的实验与计算设施。[洁净室照片来源](IMAGE_CREDITS.md#cleanroom) · [超算照片来源](IMAGE_CREDITS.md#supercomputer)。*
+
 ### 为什么用机器学习？
 
 量子力学为理解原子间的相互作用提供了物理基础。密度泛函理论（DFT）是广泛用于计算电子结构的量子力学方法。实际计算通常对电子间的相互作用作近似处理，从而估算体系的能量和各原子所受的力。随着体系增大、待比较的构型增多，反复进行这类计算也就越来越耗费计算资源。[Kohn 和 Sham 的论文](https://doi.org/10.1103/PhysRev.140.A1133) · [原子尺度基础模型研究](https://arxiv.org/abs/2401.00096)
@@ -75,6 +82,12 @@
 ### 为什么掺镁还不够？
 
 氮化镓（GaN）是一种半导体，应用涵盖蓝光发光二极管（LED）和电力电子器件。当镁（Mg）取代镓（Ga）时，会充当受主，有助于产生可移动的正电荷载流子，也就是空穴。这是实现 p 型导电的重要一步。[蓝光 LED 研究](https://doi.org/10.1063/1.111832) · [GaN 功率晶体管研究](https://doi.org/10.1109/TED.2007.908601) · [缺陷补偿研究](https://doi.org/10.1103/PhysRevB.93.165207)
+
+<p align="center">
+  <img src="examples/showcase_visuals/readme_gan_charger.jpg" width="270" alt="带有 USB-C 和 USB-A 接口的白色 Lazos 氮化镓墙插充电器">
+</p>
+
+*Lazos L-AC-G30 30 W 墙插充电器是氮化镓在电力电子中的一个商用实例。[厂商规格](https://lazos-life.com/l-ac-g30/) · [摄影：Qurren，CC BY-SA 4.0，已调整尺寸](IMAGE_CREDITS.md#gan-charger)。*
 
 但晶体并不总会按预期响应。其他原子尺度的缺陷可能抵消镁掺杂的作用，这种现象称为缺陷补偿。两种可能的机制分别是**氮空位**（V<sub>N</sub>），即常规位点上缺少氮原子，以及**间隙镁**（Mg<sub>i</sub>），即额外的镁原子位于常规晶格位点之间。[缺陷补偿研究](https://doi.org/10.1103/PhysRevB.93.165207)
 
@@ -124,6 +137,15 @@
 *298.15 K 时六个标称 Mg 掺杂量对应的平衡修正自由能差。*
 
 [查看交互式结果](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results) · [离线交互图](examples/interactive/accepted_gap_explorer.html) · [交互图使用指南](examples/interactive/usage.md)
+
+<details>
+<summary>观看如何切换横轴和筛选数据系列</summary>
+
+[![公开结果浏览器的录屏：先将横轴由标称镁掺杂量切换为温度，再隐藏合并样本系列。](examples/showcase_visuals/readme_results_explorer.gif)](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results)
+
+*录屏先将横轴从镁掺杂量切换为温度，再取消勾选 Pooled（合并样本）。点击图片可在研究网页上试用这些控件。[直接打开录屏](examples/showcase_visuals/readme_results_explorer.gif)。*
+
+</details>
 
 <a name="try-the-analysis"></a>
 
@@ -184,6 +206,15 @@ ganmg showcase raw-synthetic --outdir showcase-synthetic
 `GaN_MgSub8_MgInt4_Sample1000_20250726_201742`
 
 [以 3D 方式查看归档结构](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#structures) · [公开坐标来源](research/crystal-views.json) · [README 插图渲染脚本](scripts/render_readme_visuals.py)
+
+<details>
+<summary>观看相机绕两组配对结构旋转</summary>
+
+![相机以相同比例同步绕第 3 批的两个归档初始超胞旋转，原子坐标始终固定。](examples/showcase_visuals/readme_crystal_rotation.gif)
+
+*相机以相同比例绕两个固定构型旋转，画面中只有观察角度变化。上方的静态对比图展示了同一对几何结构。[直接打开动图](examples/showcase_visuals/readme_crystal_rotation.gif) · [旋转图渲染脚本](scripts/render_readme_rotation.py)。*
+
+</details>
 
 ### 晶体与缺陷结构
 
