@@ -55,6 +55,13 @@
 
 实验让我们能够决定制备什么材料、改变制备条件、测量材料的性质，并据此加深理解。但原子的排列方式可能多得惊人，要在实验室里逐一尝试，通常并不现实。计算提供了互补的途径。它就像一个虚拟实验室，让我们在制备材料之前先研究它们。
 
+<p align="center">
+  <img src="examples/showcase_visuals/readme_cleanroom.jpg" width="260" alt="罗切斯特理工学院光刻洁净室里，黄色照明下的工作台和仪器">
+  <img src="examples/showcase_visuals/readme_pleiades.jpg" width="260" alt="NASA 艾姆斯研究中心 Pleiades 超级计算机的一排机柜">
+</p>
+
+*罗切斯特理工学院的光刻洁净室与 NASA 艾姆斯研究中心的高性能计算设施。两张照片展示了材料研究常用的实验与计算设施。[洁净室照片来源](IMAGE_CREDITS.md#cleanroom) · [超算照片来源](IMAGE_CREDITS.md#supercomputer)。*
+
 ### 为什么用机器学习？
 
 量子力学为理解原子间的相互作用提供了物理基础。密度泛函理论（DFT）是广泛用于计算电子结构的量子力学方法。实际计算通常对电子间的相互作用作近似处理，从而估算体系的能量和各原子所受的力。随着体系增大、待比较的构型增多，反复进行这类计算也就越来越耗费计算资源。[Kohn 和 Sham 的论文](https://doi.org/10.1103/PhysRev.140.A1133) · [原子尺度基础模型研究](https://arxiv.org/abs/2401.00096)
@@ -76,6 +83,12 @@
 
 氮化镓（GaN）是一种半导体，应用涵盖蓝光发光二极管（LED）和电力电子器件。当镁（Mg）取代镓（Ga）时，会充当受主，有助于产生可移动的正电荷载流子，也就是空穴。这是实现 p 型导电的重要一步。[蓝光 LED 研究](https://doi.org/10.1063/1.111832) · [GaN 功率晶体管研究](https://doi.org/10.1109/TED.2007.908601) · [缺陷补偿研究](https://doi.org/10.1103/PhysRevB.93.165207)
 
+<p align="center">
+  <img src="examples/showcase_visuals/readme_gan_charger.jpg" width="270" alt="带有 USB-C 和 USB-A 接口的白色 Lazos 氮化镓墙插充电器">
+</p>
+
+*Lazos L-AC-G30 30 W 墙插充电器是氮化镓在电力电子中的一个商用实例。[厂商规格](https://lazos-life.com/l-ac-g30/) · [摄影：Qurren，CC BY-SA 4.0，已调整尺寸](IMAGE_CREDITS.md#gan-charger)。*
+
 但晶体并不总会按预期响应。其他原子尺度的缺陷可能抵消镁掺杂的作用，这种现象称为缺陷补偿。两种可能的机制分别是**氮空位**（V<sub>N</sub>），即常规位点上缺少氮原子，以及**间隙镁**（Mg<sub>i</sub>），即额外的镁原子位于常规晶格位点之间。[缺陷补偿研究](https://doi.org/10.1103/PhysRevB.93.165207)
 
 <picture>
@@ -84,6 +97,8 @@
 </picture>
 
 *位点占据示意。浅棕、蓝、铜色分别表示镓、氮和镁，空心蓝圈表示氮空位，铜色虚线圈标出各图中的变化。两幅补偿机制图保留了相同的取代位镁，便于比较。圆点仅示意位点的占据情况。实际结构见[归档的 GaN 构型](#batch-3-initial-structures)。*
+
+[归档初始坐标](research/crystal-views.json) · [静态对比图与归档详情](#batch-3-initial-structures) · [旋转图渲染脚本](scripts/render_readme_rotation.py)
 
 哪种机制在能量上更有利？答案会随镁掺杂量、温度或所考察的原子构型而改变吗？同一种机制可以对应许多不同的原子排列，局部原子环境的变化也可能改变能量，因此分析比较了多种抽样构型。两种构建配比对超胞组成的改变不同，因此分析在比较前计入了 GaN 的交换。
 
@@ -124,6 +139,15 @@
 *298.15 K 时六个标称 Mg 掺杂量对应的平衡修正自由能差。*
 
 [查看交互式结果](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results) · [离线交互图](examples/interactive/accepted_gap_explorer.html) · [交互图使用指南](examples/interactive/usage.md)
+
+<a href="https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="examples/showcase_visuals/gan-browser-demo.webp">
+    <img src="examples/showcase_visuals/gan-browser-poster.png" width="360" alt="网站录屏展示拖动视角查看第 3 批氮空位结构，以及随后操作图表的 Temperature 和 Pooled 控件。">
+  </picture>
+</a>
+
+*研究网站操作演示。拖动时，视角绕归档的第 3 批初始结构旋转，原子位置保持不变。图表随后切换到温度视图，并隐藏合并样本序列。* [查看静态预览](examples/showcase_visuals/gan-browser-poster.png)
 
 <a name="try-the-analysis"></a>
 

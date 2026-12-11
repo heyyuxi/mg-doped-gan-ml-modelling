@@ -57,6 +57,13 @@ Change a few atoms in a crystal, and you can change the way a material conducts 
 
 Experimental science allows us to decide what to make, vary the conditions, measure material properties, and refine our understanding. Yet the number of possible atomic arrangements can be enormous. Exploring every possibility in the laboratory is rarely practical. Computational science offers a complementary approach. It gives us a virtual laboratory in which we can investigate materials before making them.
 
+<p align="center">
+  <img src="examples/showcase_visuals/readme_cleanroom.jpg" width="260" alt="Photolithography benches and instruments under yellow cleanroom lighting at Rochester Institute of Technology">
+  <img src="examples/showcase_visuals/readme_pleiades.jpg" width="260" alt="A row of compute cabinets from NASA Ames’s Pleiades supercomputer">
+</p>
+
+*Photolithography at Rochester Institute of Technology and high-performance computing at NASA Ames. The photos illustrate experimental and computational facilities in materials research. [Cleanroom photo credit](IMAGE_CREDITS.md#cleanroom) · [Supercomputer photo credit](IMAGE_CREDITS.md#supercomputer).*
+
 ### Why machine learning?
 
 Quantum mechanics provides a physical foundation for understanding how atoms interact. Density functional theory (DFT) is a widely used quantum-mechanical method for computing electronic structure. In practical calculations, approximations to electron interactions allow researchers to estimate energies and forces. As systems grow larger and the number of configurations increases, repeating these calculations becomes increasingly demanding. [Kohn and Sham](https://doi.org/10.1103/PhysRev.140.A1133) · [Atomistic foundation-model study](https://arxiv.org/abs/2401.00096)
@@ -78,6 +85,12 @@ This is the idea behind machine-learned interatomic potentials. By learning from
 
 Gallium nitride (GaN) is a semiconductor used in technologies ranging from blue LEDs to power electronics. When magnesium (Mg) substitutes for gallium (Ga), it acts as an acceptor and can help create mobile positive charge carriers, known as holes. This is an important step towards achieving p-type conductivity. [Blue LED research](https://doi.org/10.1063/1.111832) · [GaN power transistor research](https://doi.org/10.1109/TED.2007.908601) · [Defect compensation study](https://doi.org/10.1103/PhysRevB.93.165207)
 
+<p align="center">
+  <img src="examples/showcase_visuals/readme_gan_charger.jpg" width="270" alt="White Lazos GaN wall charger showing its USB-C and USB-A ports">
+</p>
+
+*A Lazos L-AC-G30 30 W wall charger, a commercial example of GaN in power electronics. [Manufacturer specifications](https://lazos-life.com/l-ac-g30/) · [Photo by Qurren, CC BY-SA 4.0, resized](IMAGE_CREDITS.md#gan-charger).*
+
 However, the crystal does not always respond as intended. Other atomic-scale defects can counteract the effect of magnesium doping, a phenomenon known as defect compensation. Two possible mechanisms are **nitrogen vacancies** (V<sub>N</sub>), where nitrogen atoms are missing from their regular sites, and **magnesium interstitials** (Mg<sub>i</sub>), where extra magnesium atoms sit between regular sites. [Defect compensation study](https://doi.org/10.1103/PhysRevB.93.165207)
 
 <picture>
@@ -86,6 +99,8 @@ However, the crystal does not always respond as intended. Other atomic-scale def
 </picture>
 
 *Abstract site occupancy. Taupe, blue and copper mark Ga, N and Mg. A blue outline marks an empty nitrogen site, and copper dashes highlight the change in each panel. Both compensation panels keep the same Mg substitution for comparison. The dots show occupancy only. For real geometries, see the [archived GaN configurations](#batch-3-initial-structures).*
+
+[Archived initial coordinates](research/crystal-views.json) · [Static comparison and archive details](#batch-3-initial-structures) · [Rotation renderer](scripts/render_readme_rotation.py)
 
 Which mechanism is energetically more favourable? Does the answer change with magnesium loading, temperature, or the atomic configurations we examine? Each mechanism can occur in many atomic arrangements, and changes to the local atomic surroundings can change the energy. The analysis therefore compares many sampled arrangements. The two recipes also change the cell composition differently, so the analysis accounts for GaN exchange before comparison.
 
@@ -124,6 +139,15 @@ Positive gaps favor Mg<sub>i</sub> and negative gaps favor V<sub>N</sub> in the 
 *GaN-balanced free-energy gap across six nominal Mg loadings at 298.15 K.*
 
 [Explore the interactive results](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results) · [Offline explorer](examples/interactive/accepted_gap_explorer.html) · [Interactive guide](examples/interactive/usage.md)
+
+<a href="https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="examples/showcase_visuals/gan-browser-demo.webp">
+    <img src="examples/showcase_visuals/gan-browser-poster.png" width="360" alt="Site recording showing a camera drag around the Batch 3 nitrogen-vacancy structure, then the Temperature and Pooled chart controls.">
+  </picture>
+</a>
+
+*Research site demo. Dragging rotates the camera around the archived Batch 3 initial structure while atom positions stay fixed. The chart switches to Temperature and hides the Pooled series.* [View the static preview](examples/showcase_visuals/gan-browser-poster.png)
 
 ## Try the analysis
 
