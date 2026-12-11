@@ -98,7 +98,7 @@
 
 *位点占据示意。浅棕、蓝、铜色分别表示镓、氮和镁，空心蓝圈表示氮空位，铜色虚线圈标出各图中的变化。两幅补偿机制图保留了相同的取代位镁，便于比较。圆点仅示意位点的占据情况。实际结构见[归档的 GaN 构型](#batch-3-initial-structures)。*
 
-[归档初始坐标](research/crystal-views.json) · [静态对比图与归档详情](#batch-3-initial-structures) · [旋转图渲染脚本](scripts/render_readme_rotation.py) · [原版旋转 GIF](examples/showcase_visuals/readme_crystal_rotation.gif)
+[归档初始坐标](research/crystal-views.json) · [静态对比图与归档详情](#batch-3-initial-structures) · [旋转图渲染脚本](scripts/render_readme_rotation.py)
 
 哪种机制在能量上更有利？答案会随镁掺杂量、温度或所考察的原子构型而改变吗？同一种机制可以对应许多不同的原子排列，局部原子环境的变化也可能改变能量，因此分析比较了多种抽样构型。两种构建配比对超胞组成的改变不同，因此分析在比较前计入了 GaN 的交换。
 
@@ -140,7 +140,14 @@
 
 [查看交互式结果](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results) · [离线交互图](examples/interactive/accepted_gap_explorer.html) · [交互图使用指南](examples/interactive/usage.md)
 
-[原版结果浏览器录屏 GIF](examples/showcase_visuals/readme_results_explorer.gif)
+<a href="https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="examples/showcase_visuals/gan-browser-demo.webp">
+    <img src="examples/showcase_visuals/gan-browser-poster.png" width="360" alt="网站录屏展示拖动视角查看第 3 批氮空位结构，以及随后操作图表的 Temperature 和 Pooled 控件。">
+  </picture>
+</a>
+
+*研究网站操作演示。拖动时，视角绕归档的第 3 批初始结构旋转，原子位置保持不变。图表随后切换到温度视图，并隐藏合并样本序列。* [查看静态预览](examples/showcase_visuals/gan-browser-poster.png)
 
 <a name="try-the-analysis"></a>
 

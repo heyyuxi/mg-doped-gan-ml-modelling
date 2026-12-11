@@ -100,7 +100,7 @@ However, the crystal does not always respond as intended. Other atomic-scale def
 
 *Abstract site occupancy. Taupe, blue and copper mark Ga, N and Mg. A blue outline marks an empty nitrogen site, and copper dashes highlight the change in each panel. Both compensation panels keep the same Mg substitution for comparison. The dots show occupancy only. For real geometries, see the [archived GaN configurations](#batch-3-initial-structures).*
 
-[Archived initial coordinates](research/crystal-views.json) · [Static comparison and archive details](#batch-3-initial-structures) · [Rotation renderer](scripts/render_readme_rotation.py) · [Original rotation GIF](examples/showcase_visuals/readme_crystal_rotation.gif)
+[Archived initial coordinates](research/crystal-views.json) · [Static comparison and archive details](#batch-3-initial-structures) · [Rotation renderer](scripts/render_readme_rotation.py)
 
 Which mechanism is energetically more favourable? Does the answer change with magnesium loading, temperature, or the atomic configurations we examine? Each mechanism can occur in many atomic arrangements, and changes to the local atomic surroundings can change the energy. The analysis therefore compares many sampled arrangements. The two recipes also change the cell composition differently, so the analysis accounts for GaN exchange before comparison.
 
@@ -140,7 +140,14 @@ Positive gaps favor Mg<sub>i</sub> and negative gaps favor V<sub>N</sub> in the 
 
 [Explore the interactive results](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results) · [Offline explorer](examples/interactive/accepted_gap_explorer.html) · [Interactive guide](examples/interactive/usage.md)
 
-[Original explorer capture GIF](examples/showcase_visuals/readme_results_explorer.gif)
+<a href="https://heyyuxi.github.io/mg-doped-gan-ml-modelling/#results">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="examples/showcase_visuals/gan-browser-demo.webp">
+    <img src="examples/showcase_visuals/gan-browser-poster.png" width="360" alt="Site recording showing a camera drag around the Batch 3 nitrogen-vacancy structure, then the Temperature and Pooled chart controls.">
+  </picture>
+</a>
+
+*Research site demo. Dragging rotates the camera around the archived Batch 3 initial structure while atom positions stay fixed. The chart switches to Temperature and hides the Pooled series.* [View the static preview](examples/showcase_visuals/gan-browser-poster.png)
 
 ## Try the analysis
 
