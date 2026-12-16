@@ -62,8 +62,11 @@ def point_tables(views: dict) -> str:
             label = COHORT_LABELS[trace["name"]]
             for gap, details in zip(trace["y"], trace["customdata"], strict=True):
                 k, temperature, raw, correction, per_mg, *_ = details
-                cells = "".join(f"<td>{value}</td>" for value in
-                                (k, temperature, gap, raw, correction, per_mg))
+                cells = f"<td>{k}</td><td>{temperature:.2f}</td>"
+                cells += "".join(
+                    f'<td data-value="{value}">{value:.6f}</td>'
+                    for value in (gap, raw, correction, per_mg)
+                )
                 rows.append(f'<tr><th scope="row">{label}</th>{cells}</tr>')
         tables.append(
             f'<div class="point-table" role="region" aria-label="{caption}" tabindex="0">\n'
