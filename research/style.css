@@ -66,7 +66,8 @@ button { background: var(--white); color: var(--teal); }
 .viewer-layout { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 1.15rem; margin-top: .9rem; }
 #crystal-canvas { position: relative; height: clamp(300px, 39vw, 475px); border: 1px solid var(--line); border-radius: .4rem; background: #f1f6f5; overflow: hidden; cursor: grab; }
 #crystal-canvas:active { cursor: grabbing; }
-#crystal-canvas canvas { touch-action: none; }
+#crystal-canvas canvas { touch-action: pan-y pinch-zoom; }
+#crystal-canvas.touch-camera-enabled canvas { touch-action: none; }
 .viewer-hint { margin: .35rem 0 .65rem; color: var(--muted); font-size: .8rem; }
 .camera-controls, .overlay-controls { display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; }
 .camera-controls button { min-width: 42px; min-height: 42px; padding: .35rem .6rem; }

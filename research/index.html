@@ -7,6 +7,9 @@
   <title>Mg compensation in GaN · Research</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="observatory.css">
+  <script src="hero-motion.js" defer></script>
+  <script src="observatory-ui.js" defer></script>
   <script src="vendor/3Dmol-min.js" defer></script>
   <script src="crystal-viewer.js" defer></script>
 </head>
@@ -14,9 +17,9 @@
   <a class="skip-link" href="#main">Skip to research</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="site-name" href="#main">Mg-doped GaN</a>
+      <a class="site-name" href="#main">GaN<span class="brand-slash"> / </span>Mg<span class="brand-sub">Research</span></a>
       <nav aria-label="Research navigation">
-        <a href="#structures">Structures</a>
+        <a href="#structures">Structures</a><a href="#machine-learning">Workflow</a>
         <a href="#results">Results</a>
         <a href="#methods">Methods</a>
         <a href="../README.md" data-repository>Repository</a>
@@ -24,47 +27,55 @@
     </div>
   </header>
   <main id="main">
-    <section class="opening wrap" aria-labelledby="title">
-      <div>
-        <h1 id="title">Why can compensation offset Mg doping in GaN?</h1>
-        <p class="introduction">Mg on a gallium site acts as an acceptor. Nitrogen vacancies and interstitial Mg can offset the holes it is meant to supply.</p>
-        <p>The original MSc modelling used a pretrained MACE potential. This project takes the supplied energies forward to compare the two compensation mechanisms across three batches.</p>
-        <ul class="metrics">
-          <li><strong>36,000</strong> energy records</li>
-          <li><strong>360</strong> parent atoms</li>
-          <li><strong>2</strong> compensation mechanisms</li>
-        </ul>
-        <a class="button primary" href="#structures">Explore structures in 3D</a>
-      </div>
-      <figure class="hero-figure">
-        <img src="../examples/showcase_visuals/crystal_hero.png" width="828" height="864" alt="Full doped GaN supercell projected from a CIF, with orange Mg, tan Ga and blue N atoms">
-        <figcaption>Archived Batch 3 initial nitrogen-vacancy structure, <i>k</i> = 4. The cell contains 12 Mg, 168 Ga and 176 N atoms.</figcaption>
-      </figure>
-    </section>
+    <section class="observatory" aria-labelledby="title">
+<div class="wrap opening">
+<div class="hero-copy">
+<div class="hero-kicker"><span>UCL MSc research</span><span>Materials &amp; Molecular Modelling</span></div>
+<h1 id="title">Why can compensation offset <em>Mg doping</em> in GaN?</h1>
+<p class="introduction">Mg on a gallium site acts as an acceptor. Nitrogen vacancies and interstitial Mg can offset the holes it is meant to supply.</p>
+<p>The original MSc modelling used a pretrained MACE potential. This project takes the supplied energies forward to compare the two compensation mechanisms across three batches.</p>
+<div class="hero-actions"><a class="button primary" href="#structures">Explore structures <span aria-hidden="true">↘</span></a><a href="#results">Read the findings <span aria-hidden="true">↗</span></a></div>
+</div>
+<figure class="hero-figure">
+<div class="hero-static"><img src="../examples/showcase_visuals/crystal_hero.png" width="828" height="864" alt="Full doped GaN supercell projected from a CIF, with orange Mg, tan Ga and blue N atoms"><figcaption>Archived Batch 3 initial nitrogen-vacancy structure, <i>k</i> = 4. The cell contains 12 Mg, 168 Ga and 176 N atoms.</figcaption></div>
+<div class="hero-live viewer" hidden>
+<div class="figure-head"><span>FIG. 01 / ATOMIC PORTRAIT</span><span id="view-index">BATCH 3 / INITIAL</span></div>
+<div class="canvas-wrap"><canvas id="crystal" tabindex="0" aria-label="Interactive crystal. Drag to rotate, release to resume. Scroll over crystal to zoom, or W A S D and plus or minus."></canvas></div>
+<div class="figure-foot"><span id="composition" aria-live="polite"></span><span>Hover to reveal · Drag to rotate · Scroll to zoom</span></div>
+<div class="hero-controls controls" role="group" aria-label="Hero crystal controls"><button data-model="initial-vn" aria-pressed="true">N vacancy</button><button data-model="initial-mgi" aria-pressed="false">Mg interstitial</button><button data-model="supercell" aria-pressed="false">Pristine</button><button id="spin">Pause rotation</button><button id="focus-mg" aria-pressed="false">Highlight Mg</button><button id="dither-toggle" aria-pressed="true">Dither on</button><button id="hero-grid" aria-pressed="true">Grid on</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset">Reset view</button></div>
+<div class="hero-legend"><span><i style="background:#b4a78d"></i>Ga</span><span><i style="background:#7b9bab"></i>N</span><span><i style="background:#d99858"></i>Mg</span><span>Element colours in reveal / non-dither mode · grid follows CIF cell vectors</span></div>
+<figcaption id="provenance"></figcaption>
+</div></figure>
+</div>
+<div class="wrap metrics-wrap"><ul class="metrics"><li><strong>36,000</strong> energy records</li><li><strong>360</strong> parent atoms</li><li><strong>2</strong> compensation mechanisms</li></ul><span class="metric-note">Original MACE calculations · downstream replay from supplied energies</span></div>
+</section>
+<section class="evidence-strip" aria-labelledby="evidence-title"><div class="wrap evidence-grid"><div><p class="section-index">KEY FINDING / 298.15 K · k = 4</p><h2 id="evidence-title">The answer depends<br>on the sampled batch.</h2><p>Positive gaps favor Mg<sub>i</sub>; negative gaps favor V<sub>N</sub>. The pooled result does not establish a robust mechanism preference.</p><a href="#results">Inspect the data ↗</a></div><div class="gap-mini" aria-label="Signed balanced gaps in eV per cell"><p class="mini-label">BALANCED GAP / eV per cell</p><div class="mini-row"><span>Batch 1</span><div class="mini-track"><span class="mini-bar pos" style="--bar:45.025%"></span></div><strong>+0.7204</strong></div><div class="mini-row"><span>Batch 2</span><div class="mini-track"><span class="mini-bar pos" style="--bar:47.244%"></span></div><strong>+0.7559</strong></div><div class="mini-row"><span>Batch 3</span><div class="mini-track"><span class="mini-bar neg" style="--bar:20.269%"></span></div><strong>-0.3243</strong></div><div class="mini-row"><span>Pooled</span><div class="mini-track"><span class="mini-bar neg" style="--bar:9.644%"></span></div><strong>-0.1543</strong></div><div class="mini-axis"><span>V<sub>N</sub> favored</span><span>0</span><span>Mg<sub>i</sub> favored</span></div></div></div></section>
 
-    <section class="wrap section ml-section" id="machine-learning" aria-labelledby="ml-title">
-      <div class="section-intro">
-        <h2 id="ml-title">Why machine learning?</h2>
-        <p>Changing the Mg arrangement changes the local atomic environments. A pretrained MACE model is a machine-learned interatomic potential (MLIP). It estimates configuration energies and the forces that guide relaxation. Evaluating the potential avoids repeating an electronic-structure calculation for every sampled arrangement or relaxation step. Its predictions remain model-dependent approximations.</p>
-        <p>The original UCL MSc workflow generated configurations and ran MACE-based calculations. The reviewed ledger contains 12,000 energy records in each of three batches, 36,000 in total. These are counts of records. The downstream package starts from supplied energies and reproduces atom-balanced comparisons and their sensitivity to batch and analysis temperature.</p>
-        <p class="link-row"><a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html" rel="noreferrer">MACE method paper</a><a href="https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html" rel="noreferrer">MACE-MPA-0 model documentation</a></p>
-      </div>
-      <figure class="workflow-figure">
-        <picture>
-          <source media="(max-width: 899px)" srcset="../examples/showcase_visuals/mlip_workflow_stacked.svg" width="376" height="1382">
-          <img src="../examples/showcase_visuals/mlip_workflow.svg" width="1124" height="513" alt="A 360-atom GaN parent seeds the vacancy and interstitial configurations. A local Mg environment illustrates how pretrained MACE uses atomic species and positions to evaluate total energy and forces. The package starts from supplied total energies. After GaN reservoir balancing, the vacancy gap at k = 4 and 298.15 K is positive for Batch 1 and Batch 2 and negative for Batch 3 and Pooled.">
-        </picture>
-        <figcaption>The geometry panel highlights a local Mg environment to illustrate the input to pretrained MACE. The downstream comparison starts from supplied total energies and applies a GaN reservoir correction. The plot shows the balanced vacancy-minus-interstitial gap at <i>k</i> = 4 and 298.15 K in meV per Mg. Negative values favor the vacancy mechanism in this comparison. <a href="../docs/mlip-workflow-figure.md" data-repository>Figure sources and reproduction</a>.</figcaption>
-      </figure>
-    </section>
-
+    <nav id="research-route" class="research-route wrap" aria-label="Research chapters">
+<a href="#structures"><span>01</span> The crystal</a>
+<a href="#machine-learning"><span>02</span> The model</a>
+<a href="#results"><span>03</span> The evidence</a>
+<a href="#methods"><span>04</span> The method</a>
+<a href="#reproduce"><span>05</span> Reproduce</a>
+</nav>
     <section class="band" id="structures" aria-labelledby="structures-title">
       <div class="wrap section">
         <div class="section-intro">
-          <h2 id="structures-title">Explore the crystal and defects</h2>
+          <p class="section-index">01 / STRUCTURE ATLAS</p><h2 id="structures-title">Explore the crystal and defects</h2>
           <p>Rotate the archived structure, compare initial and relaxed geometries, or follow the three stages of the parent cell construction.</p>
         </div>
-        <div class="structure-explorer">
+        <div class="mechanism-intro"><div class="columns">
+          <article class="recipe">
+            <h3>Nitrogen vacancy · V<sub>N</sub></h3>
+            <p>Three Mg atoms each replace a Ga atom (Mg<sub>Ga</sub>) for every N lattice site left empty.</p>
+          </article>
+          <article class="recipe">
+            <h3>Mg interstitial · Mg<sub>i</sub></h3>
+            <p>Two Mg atoms each replace a Ga atom for every extra Mg atom inserted between host sites.</p>
+          </article>
+        </div>
+        </div>
+<div class="structure-explorer"><div class="instrument-heading"><span>STRUCTURE ATLAS / 11 ARCHIVED &amp; PARENT VIEWS</span><span>Coordinates from CIFs</span></div>
           <div id="crystal-app" hidden>
             <label class="structure-label" for="crystal-selection">Structure</label>
             <select id="crystal-selection">
@@ -89,7 +100,11 @@
             <div class="viewer-layout">
               <div class="viewer-panel">
                 <div id="crystal-canvas" role="img" aria-label="Interactive 3D view of archived GaN structure" aria-describedby="crystal-summary"></div>
-                <p class="viewer-hint">Drag to rotate. Use +/− to zoom, or pinch on touch screens.</p>
+                <p class="viewer-hint">Drag to rotate with a mouse, or use the camera controls.</p>
+                <div class="touch-camera">
+                  <p>Swipe to scroll the page. Enable touch controls to drag or pinch the structure.</p>
+                  <button type="button" id="crystal-touch" aria-pressed="false" aria-controls="crystal-canvas">Touch camera controls</button>
+                </div>
                 <div class="camera-controls" role="group" aria-label="3D camera">
                   <button type="button" data-camera="left" aria-label="Rotate left" title="Rotate left">←</button>
                   <button type="button" data-camera="up" aria-label="Rotate up" title="Rotate up">↑</button>
@@ -134,28 +149,18 @@
           </div>
         </div>
         <div class="static-structures">
-          <figure id="construction-view">
+          <figure id="construction-view"><div class="figure-index">01 / PARENT CELL CONSTRUCTION</div>
             <a href="../examples/showcase_visuals/crystal_construction.png" aria-label="Open the full-resolution parent construction">
               <img loading="lazy" src="../examples/showcase_visuals/crystal_construction.png" alt="Four-atom hexagonal wurtzite, eight-atom orthorhombic unit and 360-atom parent supercell showing directions and repeat lines">
             </a>
             <figcaption>The hexagonal Ga<sub>2</sub>N<sub>2</sub> cell becomes orthorhombic Ga<sub>4</sub>N<sub>4</sub> with basis transform <code>[[1, 1, 0], [-1, 1, 0], [0, 0, 1]]</code>. Repeating it 5 × 3 × 3 along the orthorhombic <i>a</i>, <i>b</i>, <i>c</i> directions gives Ga<sub>180</sub>N<sub>180</sub>. The fine face lines in the parent supercell mark actual repeat subdivisions.</figcaption>
           </figure>
-          <figure id="defects-view">
+          <figure id="defects-view"><div class="figure-index">02 / DEFECT CONFIGURATIONS</div>
             <a href="../examples/showcase_visuals/defect_mechanisms.png" aria-label="Open the full-resolution defect comparison">
               <img loading="lazy" src="../examples/showcase_visuals/defect_mechanisms.png" width="3224" height="2236" alt="Two Batch 3 initial CIFs with full cell frames, connected magnified Mg neighborhoods, and separate schematic nitrogen vacancy and Mg interstitial recipes">
             </a>
             <figcaption>Each Batch 3 initial CIF at <i>k</i> = 4 shows its cell frame and 5 × 3 × 3 parent-reference guides. The marked regions connect to magnified views of atoms within 5 Å of a selected Mg center. The recipe schematics describe substitution, vacancies and interstitials without assigning sites to the CIFs. <a href="../examples/showcase_visuals/defect_mechanisms.png">Open full-size comparison</a>.</figcaption>
           </figure>
-        </div>
-        <div class="columns">
-          <article class="recipe">
-            <h3>Nitrogen vacancy · V<sub>N</sub></h3>
-            <p>Three Mg atoms each replace a Ga atom (Mg<sub>Ga</sub>) for every N lattice site left empty.</p>
-          </article>
-          <article class="recipe">
-            <h3>Mg interstitial · Mg<sub>i</sub></h3>
-            <p>Two Mg atoms each replace a Ga atom for every extra Mg atom inserted between host sites.</p>
-          </article>
         </div>
         <details class="provenance">
           <summary>Geometry identifiers and relaxed CIF exploration</summary>
@@ -167,24 +172,53 @@
       </div>
     </section>
 
+    <section class="wrap section ml-section" id="machine-learning" aria-labelledby="ml-title">
+      <div class="section-intro">
+        <p class="section-index">02 / FROM ATOMS TO ENERGIES</p><h2 id="ml-title">Why machine learning?</h2>
+        <p>Changing the Mg arrangement changes the local atomic environments. A pretrained MACE model is a machine-learned interatomic potential (MLIP). It estimates configuration energies and the forces that guide relaxation. Evaluating the potential avoids repeating an electronic-structure calculation for every sampled arrangement or relaxation step. Its predictions remain model-dependent approximations.</p>
+        <p>The original UCL MSc workflow generated configurations and ran MACE-based calculations. The reviewed ledger contains 12,000 energy records in each of three batches, 36,000 in total. These are counts of records. The downstream package starts from supplied energies and reproduces atom-balanced comparisons and their sensitivity to batch and analysis temperature.</p>
+        <p class="link-row"><a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html" rel="noreferrer">MACE method paper</a><a href="https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html" rel="noreferrer">MACE-MPA-0 model documentation</a></p>
+      </div>
+      <div class="workflow-rail" aria-label="Research workflow">
+<div><span>01</span><strong>Atomic configurations</strong><small>GaN parent and Mg compensation arrangements</small></div>
+<div><span>02</span><strong>MACE potential</strong><small>Original model-dependent energy and force calculations</small></div>
+<div><span>03</span><strong>Supplied energies</strong><small>Downstream replay starts here</small></div>
+<div><span>04</span><strong>Balanced comparison</strong><small>GaN reservoir correction and Boltzmann weights</small></div></div>
+<figure class="workflow-figure"><div class="figure-index">WORKFLOW / ORIGINAL CALCULATIONS AND DOWNSTREAM ANALYSIS</div>
+        <picture>
+          <source media="(max-width: 899px)" srcset="../examples/showcase_visuals/mlip_workflow_stacked.svg" width="376" height="1382">
+          <img src="../examples/showcase_visuals/mlip_workflow.svg" width="1124" height="513" alt="A 360-atom GaN parent seeds the vacancy and interstitial configurations. A local Mg environment illustrates how pretrained MACE uses atomic species and positions to evaluate total energy and forces. The package starts from supplied total energies. After GaN reservoir balancing, the vacancy gap at k = 4 and 298.15 K is positive for Batch 1 and Batch 2 and negative for Batch 3 and Pooled.">
+        </picture>
+        <figcaption>The geometry panel highlights a local Mg environment to illustrate the input to pretrained MACE. The downstream comparison starts from supplied total energies and applies a GaN reservoir correction. The plot shows the balanced vacancy-minus-interstitial gap at <i>k</i> = 4 and 298.15 K in meV per Mg. Negative values favor the vacancy mechanism in this comparison. <a href="../docs/mlip-workflow-figure.md" data-repository>Figure sources and reproduction</a>.</figcaption>
+      </figure>
+    </section>
+
     <section class="section wrap" id="results" aria-labelledby="results-title">
       <div class="section-intro">
-        <h2 id="results-title">The sampled gap changes sign across batches</h2>
+        <p class="section-index">03 / EVIDENCE</p><h2 id="results-title">The sampled gap changes sign across batches</h2>
         <p>At nominal <i>k</i> = 4 and 298.15 K, the signed gap is +0.7204 eV/cell (Batch 1), +0.7559 (Batch 2), −0.3243 (Batch 3) and −0.1543 (Pooled). Positive values favor Mg<sub>i</sub> and negative values favor V<sub>N</sub> in the sampled comparison.</p>
       </div>
       <div class="chart-card">
-        <p>Compare nominal Mg loading at 298.15 K or switch to temperature at <i>k</i> = 4. Use the series checkboxes to filter the plot. Hover over a point for gap components and the GaN correction, or tap for its balanced gap.</p>
-        <iframe class="results-frame" title="Interactive balanced mechanism gaps by Mg loading and temperature" src="../examples/interactive/accepted_gap_explorer.html"></iframe>
-        <details class="chart-fallback">
-          <summary>View the static Mg loading plot</summary>
+        <div class="instrument-heading"><span>BALANCED MECHANISM GAP</span><span>Released data</span></div>
+        <p>Compare nominal Mg loading at 298.15 K or temperature at <i>k</i> = 4. The released point details include the raw gap, GaN correction and balanced gap per Mg.</p>
+        <button type="button" id="load-chart" aria-controls="chart-slot" hidden>Load interactive chart</button>
+        <p id="chart-status" role="status"></p>
+        <div id="chart-slot" data-src="examples/interactive/observatory_gap_explorer.html"></div>
+        <details id="chart-static" class="chart-fallback" open>
+          <summary>Static Mg loading plot</summary>
           <figure>
-            <img src="../examples/interactive/accepted_gap_explorer.png" alt="Balanced gaps in eV per cell by nominal Mg loading at 298.15 K for Batch 1, Batch 2, Batch 3 and Pooled.">
-            <figcaption>The static plot covers six loadings for each of the four series. The temperature plot is available in Figure 3 below.</figcaption>
+            <img loading="lazy" src="../examples/interactive/accepted_gap_explorer.png" width="1260" height="720" alt="Balanced gaps in eV per cell by nominal Mg loading at 298.15 K for Batch 1, Batch 2, Batch 3 and Pooled. All four gaps are negative at k = 1. At k = 4, Batch 3 and Pooled are negative.">
+            <figcaption>Six loadings at 298.15 K for each of the four series. See Figure 3 below for the temperature plot.</figcaption>
           </figure>
+        </details>
+        <details class="chart-data provenance">
+          <summary>Released point details (44 observations)</summary>
+          <!-- OBSERVATORY_POINT_TABLES -->
         </details>
         <p class="link-row chart-links"><a href="../examples/interactive/accepted_gap_explorer.html" download>Download offline explorer</a><a href="../examples/research_results/source_balanced_gap_298K.csv">Loading data</a><a href="../examples/research_results/source_k4_cohort_sensitivity.csv">Temperature data</a><a href="../examples/research_results/source_k4_ESS_298K.csv">Effective sample size data</a></p>
       </div>
-      <details class="provenance">
+      <section class="evidence-reading" aria-labelledby="ess-title"><div><p class="section-index">READING THE EVIDENCE</p><h3 id="ess-title">Many records. Concentrated weights.</h3><p>At k = 4 and 298.15 K, weight effective sample size is close to 1–2 despite 1,000 records per mechanism in each batch. This is weight concentration, not an independent-sample count or a convergence test.</p><p>The sign reversal across batches remains the main interpretation limit.</p></div><div class="evidence-table-wrap"><table class="evidence-table"><caption>Finite-sample summary · k = 4 · 298.15 K</caption><thead><tr><th scope="col">Sample</th><th scope="col">Gap<br><small>eV/cell</small></th><th scope="col">ESS<br><small>V<sub>N</sub></small></th><th scope="col">ESS<br><small>Mg<sub>i</sub></small></th></tr></thead><tbody><tr><th scope="row">Batch 1</th><td class="gap-positive">+0.7204</td><td>1.13</td><td>1.02</td></tr><tr><th scope="row">Batch 2</th><td class="gap-positive">+0.7559</td><td>1.01</td><td>2.04</td></tr><tr><th scope="row">Batch 3</th><td class="gap-negative">-0.3243</td><td>1.00</td><td>1.13</td></tr><tr><th scope="row">Pooled</th><td class="gap-negative">-0.1543</td><td>1.00</td><td>1.44</td></tr></tbody></table><p class="source-note">Source: <a href="../examples/research_results/source_k4_ESS_298K.csv">weight ESS CSV</a> · <a href="../examples/research_results/source_balanced_gap_298K.csv">balanced gap CSV</a>. Pooled: 3,000 records per mechanism.</p></div></section>
+<details class="provenance">
         <summary>Figure 1 · Balanced gaps and composition</summary>
         <figure>
           <img loading="lazy" src="../examples/research_results/figure1_balancing_composition.png" alt="Three panels showing balanced gaps by loading, raw and balanced gaps, and Mg composition percentages">
@@ -210,7 +244,7 @@
     <section class="band" id="methods" aria-labelledby="methods-title">
       <div class="wrap section">
         <div class="section-intro">
-          <h2 id="methods-title">From supplied energies to balanced gaps</h2>
+          <p class="section-index">04 / METHODOLOGY</p><h2 id="methods-title">From supplied energies to balanced gaps</h2>
           <p>The workflow subtracts GaN and Mg₃N₂ references, accounts for GaN reservoir exchange between the mechanism compositions, and uses Boltzmann weights to compute normalized finite-sample free energies. The gap is F<sub>norm</sub>(V<sub>N</sub>) − F<sub>norm</sub>(Mg<sub>i</sub>).</p>
         </div>
         <div class="columns">
@@ -231,10 +265,10 @@
 
     <section class="wrap section" id="reproduce" aria-labelledby="reproduce-title">
       <div class="section-intro">
-        <h2 id="reproduce-title">Reproduce the downstream analysis</h2>
+        <p class="section-index">05 / REPRODUCIBILITY</p><h2 id="reproduce-title">Reproduce the downstream analysis</h2>
         <p>Run the quickstart or the executed notebook with invented teaching data. Both use the same installed package as a compatible raw-energy replay.</p>
       </div>
-      <pre><code>ganmg showcase raw-synthetic --outdir showcase-synthetic</code></pre>
+      <div class="command-block"><div class="instrument-heading"><span>LOCAL QUICKSTART / SYNTHETIC DATA</span><button id="copy-command" type="button" hidden>Copy command</button></div><pre><code id="quickstart-command">ganmg showcase raw-synthetic --outdir showcase-synthetic</code></pre><span id="copy-status" role="status" class="copy-status"></span></div>
       <p class="link-row"><a href="../README.md#try-the-analysis" data-repository>Repository quickstart</a><a href="../examples/notebooks/synthetic_raw_energy.ipynb" data-repository>Executed synthetic notebook</a><a href="../examples/raw_energy_showcase/results/pooled_fnorm_vs_nominal_mg.png">Synthetic output preview</a></p>
       <p>This project grew out of my MSc research in Materials and Molecular Modelling at University College London (UCL).</p>
       <p>Cite the <a href="../CITATION.cff" data-repository>software</a> by version and commit, cite the original data sources identified in the relevant records, and credit the MACE project and MACE-MPA-0 medium model. See the <a href="../docs/release-scope.md" data-repository>release scope and notices</a> for the software license, research asset terms and attribution. <a href="vendor/Plotly-LICENSE.txt">Plotly.js license</a> and <a href="vendor/Plotly-THIRD-PARTY-NOTICES.txt">component notices</a>.</p>
