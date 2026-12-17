@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="examples/showcase_visuals/gan_wordmark.svg" width="184" alt="Mg:GaN 项目字标">
+  <img src="examples/showcase_visuals/gan_research_mark.svg" width="240" alt="GaN / Mg Research">
 </p>
 
 <div align="center">
