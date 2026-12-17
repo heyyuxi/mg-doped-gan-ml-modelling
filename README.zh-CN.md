@@ -31,7 +31,7 @@
   </picture>
 </a>
 
-*研究网站首页录屏（英文）。点击进入实时交互。* [原版科研封面](examples/showcase_visuals/readme_editorial_hero.svg)
+*研究网站首页录屏（英文）。点击进入实时交互。* [访问交互式研究网站](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/)
 
 ## 一览
 

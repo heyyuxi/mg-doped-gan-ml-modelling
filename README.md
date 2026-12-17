@@ -33,7 +33,7 @@
   </picture>
 </a>
 
-*Recorded preview of the research homepage. Click to explore the live crystal.* [Original editorial cover](examples/showcase_visuals/readme_editorial_hero.svg)
+*Recorded preview of the research homepage. Click to explore the live crystal.* [Explore the live research website](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/)
 
 ## At a glance
 
