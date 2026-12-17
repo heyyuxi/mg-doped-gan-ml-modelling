@@ -96,3 +96,141 @@ function arrangeHeroControls() {
 }
 arrangeHeroControls();
 compactHero.addEventListener("change", arrangeHeroControls);
+
+
+// Scroll choreography: passive native scrolling, reversible, critically damped
+// scene progress. The renderer, scientific values and layout remain unchanged.
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const narrow = matchMedia("(max-width: 820px)");
+  const hero = document.querySelector(".observatory");
+  const heroTitle = hero.querySelector("h1");
+  const canvas = hero.querySelector("#crystal");
+  const clamp = n => Math.max(0, Math.min(1, n));
+  const ease = p => p * p * (3 - 2 * p);
+  const scenes = [];
+  let frame = 0, last = 0, needsMeasure = true, snap = true, keyboard = false;
+  const motionNodes = new Set();
+  function addScene(anchor, layers, exit = false) {
+    if (!anchor || !layers.length) return;
+    for (const layer of layers) {
+      if (!layer.node) continue;
+      motionNodes.add(layer.node);
+      layer.node.dataset.scrollMotion = "";
+    }
+    scenes.push({anchor, layers: layers.filter(l => l.node), exit, value: exit ? 0 : 1, velocity: 0, target: exit ? 0 : 1});
+  }
+  const layer = (node, y, alpha = 0) => ({node, y, alpha});
+  addScene(hero, [layer(heroTitle, -44, .09), layer(canvas, 56)], true);
+  addScene(document.querySelector(".research-context"), [
+    layer(document.querySelector(".research-context-copy"), 20),
+    layer(document.querySelector(".research-context .metrics-wrap"), 32)
+  ]);
+  addScene(document.querySelector(".evidence-strip"), [
+    layer(document.querySelector(".evidence-grid > div:first-child"), 26),
+    layer(document.querySelector(".gap-mini"), 40)
+  ]);
+  document.querySelectorAll("main > section .section-intro").forEach(intro => {
+    // Separate decorative chapter line from the readable content.
+    const index = intro.querySelector(".section-index");
+    const rule = document.createElement("span");
+    rule.className = "scroll-chapter-rule";
+    rule.setAttribute("aria-hidden", "true");
+    if (index) index.append(rule);
+    addScene(intro, [layer(intro.querySelector("h2"), 22), {node: index ? rule : null, rule: true}]);
+  });
+  function clear(node) {
+    node.style.removeProperty("transform");
+    node.style.removeProperty("opacity");
+  }
+  function reset() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0; last = 0;
+    for (const node of motionNodes) clear(node);
+    for (const s of scenes) { s.value = s.target = s.exit ? 0 : 1; s.velocity = 0; }
+    needsMeasure = true; snap = true;
+  }
+  function measure() {
+    const h = Math.max(1, innerHeight);
+    const atTop = scrollY <= 1;
+    for (const s of scenes) {
+      const r = s.anchor.getBoundingClientRect();
+      // Entrance completes before a reader reaches the heading or data.
+      s.target = s.exit ? clamp(scrollY / Math.min(h * .72, r.height * .8)) :
+        clamp((h * .99 - r.top) / (h * .34));
+      if (atTop && s.exit) s.target = 0;
+      if (s.anchor.contains(document.activeElement) || (s.exit && (hero.matches(":focus-within") || hero.querySelector(".hero-more[open]")))) {
+        s.target = s.exit ? 0 : 1;
+        s.value = s.target; s.velocity = 0;
+      }
+      if (snap || keyboard || (r.bottom < -h * .2 || r.top > h * 1.3)) {
+        s.value = s.target; s.velocity = 0;
+      }
+    }
+    needsMeasure = false; snap = false;
+  }
+  function tick(time) {
+    frame = 0;
+    if (reduce.matches || document.hidden) { reset(); return; }
+    const dt = last ? Math.min(.05, Math.max(.001, (time - last) / 1000)) : 1 / 60;
+    last = time;
+    if (needsMeasure) measure();
+    let moving = false;
+    for (const s of scenes) {
+      // Same critically damped spring family as the accepted Hero zoom.
+      const omega = 16, d = s.value - s.target, k = s.velocity + omega * d, decay = Math.exp(-omega * dt);
+      s.value = s.target + (d + k * dt) * decay;
+      s.velocity = (s.velocity - omega * k * dt) * decay;
+      if (Math.abs(s.value - s.target) < .0005 && Math.abs(s.velocity) < .008) {
+        s.value = s.target; s.velocity = 0;
+      } else moving = true;
+      const p = ease(clamp(s.value));
+      const amount = s.exit ? p : 1 - p;
+      for (const l of s.layers) {
+        const node = l.node;
+        // Canvas uses translation only (never scale), preserving pointer mapping.
+        // Focused controls and open disclosures stay completely stationary.
+        if (keyboard || node.matches(":focus-within") || (s.exit && node === canvas && (canvas.matches(":hover") || hero.matches(":focus-within") || hero.querySelector(".hero-more[open]")))) {
+          clear(node); continue;
+        }
+        if (l.rule) {
+          node.style.transform = "scaleX(" + (.18 + .82 * p).toFixed(4) + ")";
+        } else {
+          const y = l.y * amount * (narrow.matches ? .48 : 1);
+          if (Math.abs(y) < .05) clear(node);
+          else {
+            node.style.transform = "translate3d(0," + y.toFixed(2) + "px,0)";
+            if (l.alpha) node.style.opacity = (1 - l.alpha * amount).toFixed(3);
+          }
+        }
+      }
+    }
+    if (moving) frame = requestAnimationFrame(tick); else last = 0;
+  }
+  function schedule(instant = false) {
+    if (reduce.matches || document.hidden) return;
+    needsMeasure = true; snap = snap || instant;
+    if (!frame) frame = requestAnimationFrame(tick);
+  }
+  window.addEventListener("scroll", () => schedule(), {passive: true});
+  window.addEventListener("resize", () => schedule(true), {passive: true});
+  window.addEventListener("pageshow", () => schedule(true));
+  window.addEventListener("hashchange", () => schedule(true));
+  document.addEventListener("visibilitychange", () => document.hidden ? reset() : schedule(true));
+  reduce.addEventListener("change", () => { reset(); if (!reduce.matches) schedule(true); });
+  narrow.addEventListener("change", () => schedule(true));
+  // No motion delays for keyboard navigation, anchor navigation or focused UI.
+  document.addEventListener("keydown", e => {
+    if (["Tab","PageUp","PageDown","Home","End","ArrowUp","ArrowDown"," "].includes(e.key)) {
+      keyboard = true; reset();
+    }
+  });
+  document.addEventListener("wheel", () => { if (keyboard) { keyboard = false; schedule(true); } }, {passive: true});
+  document.addEventListener("pointerdown", () => { if (keyboard) { keyboard = false; schedule(true); } }, {passive: true});
+  document.addEventListener("focusin", () => schedule(true));
+  document.addEventListener("focusout", () => schedule(true));
+  canvas.addEventListener("pointerenter", () => { clear(canvas); schedule(true); });
+  canvas.addEventListener("pointerleave", () => schedule(true));
+  hero.querySelector(".hero-more").addEventListener("toggle", () => schedule(true));
+  schedule(true);
+})();

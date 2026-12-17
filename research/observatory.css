@@ -159,3 +159,21 @@
 }
 
 .hero-more summary::after { margin-inline-start: .25em; }
+
+
+/* Scroll choreography is progressive enhancement; never hide readable content. */
+.scroll-chapter-rule {
+  display: inline-block;
+  height: 1px;
+  width: clamp(2rem, 7vw, 6rem);
+  background: currentColor;
+  opacity: .65;
+  margin-inline-start: .9rem;
+  vertical-align: .32em;
+  transform-origin: left center;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-motion] { transform: none !important; opacity: 1 !important; }
+  .scroll-chapter-rule { opacity: .65 !important; }
+}
