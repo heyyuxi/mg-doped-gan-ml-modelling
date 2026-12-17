@@ -1,7 +1,7 @@
 # Raw total-energy Showcase v1
 
 `ganmg showcase raw` is the portable analysis entrypoint. It reads raw total
-energies and exact atom counts, subtracts the supplied GaN and Mg3N2 references,
+energies and exact atom counts, subtracts the supplied GaN and Mg<sub>3</sub>N<sub>2</sub> references,
 calculates sampled finite-temperature statistics, and makes plots from those
 calculated results. It never consumes precomputed mixing energies or summary
 tables.
@@ -43,8 +43,8 @@ For three cohorts with a known chronological order, repeat
 `--chronological-cohort` three times in that order to include cumulative
 comparisons in the sensitivity tables. Temperatures must be positive and unique.
 
-Composition is enforced exactly for the parent cell: Mgi has
-`Ga=180-2k, Mg=3k, N=180`; VN has `Ga=180-3k, Mg=3k, N=180-k`. The shared
+Composition is enforced exactly for the parent cell. Mg<sub>i</sub> has
+Ga = 180 − 2*k*, Mg = 3*k*, N = 180. V<sub>N</sub> has Ga = 180 − 3*k*, Mg = 3*k*, N = 180 − *k*. The shared
 reference CSV has exactly one row and the ordered columns:
 
 ```text
@@ -53,26 +53,26 @@ reference_id,reference_sha256,GaN_eV_per_FU,Mg3N2_eV_per_FU,protocol_id
 
 Every raw row must name that same reference and protocol. Energies are in
 eV/cell; reference energies are in eV per formula unit (FU). Mixing energy is
-`E_total - N_Ga E_GaN - (N_Mg/3) E_Mg3N2`.
+E<sub>total</sub> − N<sub>Ga</sub> E<sub>GaN</sub> − (N<sub>Mg</sub>/3) E<sub>Mg₃N₂</sub>.
 
 ## Composition and interpretation
 
 Nominal Mg doping percent is `100 * Mg_atoms / 180`, the parent/site denominator
 used to define nominal k. The actual cation fraction `100 * Mg/(Ga+Mg)` is
-reported separately in `mixing_energies.csv`. At the same nominal k, Mgi and VN have distinct exact
+reported separately in `mixing_energies.csv`. At the same nominal *k*, Mg<sub>i</sub> and V<sub>N</sub> have distinct exact
 compositions. Balanced mechanism gaps account for exchanging k GaN formula
-units with the reservoir; the sign convention is `F_norm(VN) - F_norm(Mgi)`,
-so negative values favor VN in the sampled comparison.
+units with the reservoir. The sign convention is F<sub>norm</sub>(V<sub>N</sub>) − F<sub>norm</sub>(Mg<sub>i</sub>),
+so negative values favor V<sub>N</sub> in the sampled comparison.
 
-For a finite set of S equally sampled states, `F_sum=-kBT ln(sum(exp(-E/kBT)))`
-and `F_norm=F_sum+kBT ln(S)`. `F_norm` is the finite-sample normalized free
+For a finite set of *S* equally sampled states, F<sub>sum</sub> = −k<sub>B</sub> *T* ln(∑ exp(−*E*/(k<sub>B</sub> *T*)))
+and F<sub>norm</sub> = F<sub>sum</sub> + k<sub>B</sub> *T* ln(*S*). F<sub>norm</sub> is the finite-sample normalized free
 energy in eV/cell. ESS is the inverse sum of squared normalized state weights;
 it describes weight concentration and is not an independent sample count.
 Neither entropy nor equilibrium is inferred from these finite samples.
 
 ## Output figures
 
-* `pooled_fnorm_vs_nominal_mg.png`: Mgi and VN panels with multi-temperature
+* `pooled_fnorm_vs_nominal_mg.png`: Mg<sub>i</sub> and V<sub>N</sub> panels with multi-temperature
   curves against nominal Mg percent.
 * `pooled_signed_gap_vs_nominal_mg.png`: balanced signed gap against nominal
   Mg percent across temperatures.

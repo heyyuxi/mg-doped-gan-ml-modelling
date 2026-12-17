@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="514" viewBox="0 0 840 514" role="img" aria-labelledby="title description">
 <title id="title">Archived Batch 3 initial structures at nominal k = 4</title>
-<desc id="description">Nitrogen vacancy: Ga168Mg12N176, July_2025_no_seed_batch_3/GaN_MgSub12_VN4_Sample1000_20250725_163201. Mg interstitial: Ga172Mg12N180, July_2025_no_seed_batch_3/GaN_MgSub8_MgInt4_Sample1000_20250726_201742. Shared orthographic camera and scale. The outlines show the CIF cell frames. Atom centers are shown without bonds. Ga is tan, N blue and Mg orange.</desc>
+<desc id="description">Nitrogen vacancy: Ga: 168, Mg: 12, N: 176. Source: July_2025_no_seed_batch_3/GaN_MgSub12_VN4_Sample1000_20250725_163201. Mg interstitial: Ga: 172, Mg: 12, N: 180. Source: July_2025_no_seed_batch_3/GaN_MgSub8_MgInt4_Sample1000_20250726_201742. Shared orthographic camera and scale. The outlines show the CIF cell frames. Atom centers are shown without bonds. Ga is tan, N blue and Mg orange.</desc>
 <defs>
 <radialGradient id="Ga" cx="35%" cy="30%" r="72%">
 <stop offset="0" stop-color="#d3c2aa"/>

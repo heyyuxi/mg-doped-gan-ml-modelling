@@ -15,7 +15,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from gan_mg._mpl import ensure_agg
+from gan_mg._mpl import BALANCED_GAP, F_NORM, MGI_LABEL, VN_LABEL, ensure_agg, mechanism_label
 from gan_mg.run_engine import derive_run, ingest_bundle, mix_run
 
 
@@ -227,10 +227,10 @@ def _plot_synthetic(output: Path, summaries: dict[tuple[str, int, float], dict[s
     for mechanism in ("mgi", "vn"):
         points = sorted((t, row) for (m, k, t), row in summaries.items() if m == mechanism and k == 1)
         ax.plot([t for t, _ in points], [row["F_norm_eV"] for _, row in points], marker="o",
-                linewidth=2.2, color=colors[mechanism], label=f"{mechanism.upper()} (n={points[0][1]['sample_count']})")
+                linewidth=2.2, color=colors[mechanism], label=f"{mechanism_label(mechanism)} (n={points[0][1]['sample_count']})")
     ax.set_title("SYNTHETIC DATA ONLY - finite-sample normalized free energy")
     ax.set_xlabel("Temperature (K)")
-    ax.set_ylabel("F_norm (eV/cell)")
+    ax.set_ylabel(f"{F_NORM} (eV/cell)")
     ax.grid(True, alpha=0.25)
     ax.legend(frameon=False)
     fig.savefig(output / "synthetic_temperature_curves.png", dpi=320, bbox_inches="tight")
@@ -245,10 +245,10 @@ def _plot_synthetic(output: Path, summaries: dict[tuple[str, int, float], dict[s
             ax.plot([x for x, _ in points], [y for _, y in points], marker="o", linewidth=1.8,
                     color=color, label=f"omit {group[-1]}")
         ax.axhline(0, color="#555555", linewidth=0.9)
-        ax.set_title(mechanism.upper())
+        ax.set_title(mechanism_label(mechanism))
         ax.set_xlabel("Temperature (K)")
         ax.grid(True, alpha=0.25)
-    axes[0].set_ylabel("F_norm(leave-one-out) - F_norm(full) (eV/cell)")
+    axes[0].set_ylabel(f"{F_NORM}(leave-one-out) − {F_NORM}(full) (eV/cell)")
     axes[1].legend(frameon=False, title="synthetic group")
     fig.suptitle("SYNTHETIC DATA ONLY - cohort omission sensitivity")
     fig.savefig(output / "synthetic_cohort_sensitivity.png", dpi=320, bbox_inches="tight")
@@ -388,7 +388,7 @@ def plot_precomputed_aggregates(ensemble_metrics: Path, mechanism_gaps: Path,
         mgi_counts = {row["S"] for row in metrics if row["mechanism"] == "mgi" and int(row["k"]) == k}
         vn_counts = {row["S"] for row in metrics if row["mechanism"] == "vn" and int(row["k"]) == k}
         if len(mgi_counts) == 1 and len(vn_counts) == 1:
-            ax.text(0.03, 0.04, f"N Mgi/VN = {next(iter(mgi_counts))}/{next(iter(vn_counts))}",
+            ax.text(0.03, 0.04, f"Records {MGI_LABEL}/{VN_LABEL} = {next(iter(mgi_counts))}/{next(iter(vn_counts))}",
                     transform=ax.transAxes, fontsize=8, color="#444444")
         ax.axhline(0, color="#555555", linewidth=0.8)
         ax.set_title(f"Nominal Mg loading k={k}")
@@ -396,7 +396,7 @@ def plot_precomputed_aggregates(ensemble_metrics: Path, mechanism_gaps: Path,
         ax.set_ylabel("Balanced gap (eV/cell)")
         ax.set_xticks(pooled_temperatures, [f"{temperature:g}" for temperature in pooled_temperatures])
         ax.grid(True, alpha=0.22)
-    fig.suptitle("Balanced gap by temperature - Delta = F_norm(VN) - F_norm(Mgi)\nNegative favors VN; same nominal k, compositions differ")
+    fig.suptitle(f"Balanced gap by temperature: {BALANCED_GAP}\nNegative favors {VN_LABEL}. Same nominal k, different compositions.")
     curve_path = output / "private_balanced_gap_temperature_curves.png"
     fig.savefig(curve_path, dpi=320, bbox_inches="tight")
     plt.close(fig)
@@ -425,7 +425,7 @@ def plot_precomputed_aggregates(ensemble_metrics: Path, mechanism_gaps: Path,
         ax.grid(True, alpha=0.22)
     if leave_one_out:
         axes.flat[0].legend(frameon=False, fontsize=8)
-    fig.suptitle("Cohort sensitivity - stored leave-one-out delta gap (pooled minus leave-one-out)\nDelta gap = F_norm(VN) - F_norm(Mgi); negative favors VN")
+    fig.suptitle(f"Cohort sensitivity: stored gap shift (pooled minus leave-one-out)\nGap = {BALANCED_GAP}. Negative favors {VN_LABEL}.")
     sensitivity_path = output / "private_cohort_sensitivity.png"
     fig.savefig(sensitivity_path, dpi=320, bbox_inches="tight")
     plt.close(fig)

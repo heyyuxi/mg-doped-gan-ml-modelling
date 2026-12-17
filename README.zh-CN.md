@@ -106,7 +106,7 @@
 
 ### 从原子到证据
 
-本项目结合机器学习辅助的原子尺度建模和统计热力学研究这些问题。在伦敦大学学院（UCL）开展的原始研究中，研究人员生成了原子构型，并在高性能计算系统上使用预训练的 MACE，根据原子种类和位置估算总能量及各原子所受的力。配套的开源软件以已提供的总能量为起点，提供可复现的分析流程，用于比较两种补偿机制。[MACE 方法论文](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium 模型](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
+本项目结合机器学习辅助的原子尺度建模和统计热力学研究这些问题。原始建模生成了原子构型，并在高性能计算系统上使用预训练的 MACE，根据原子种类和位置估算总能量及各原子所受的力。配套的开源软件以已提供的总能量为起点，提供可复现的分析流程，用于比较两种补偿机制。[MACE 方法论文](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium 模型](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
 
 分析涵盖三个抽样批次的 36,000 条能量记录，考察哪种机制看起来更有利，以及这一倾向是否稳健。得到一个结果只是第一步，弄清它有多可信同样重要。
 
@@ -123,7 +123,7 @@
 
 ## 样本自由能差的符号随批次变化
 
-在标称 `k = 4`（每个超胞含 12 个 Mg 原子）、温度为 298.15 K 时，前两批样本中间隙镁机制更有利，第三批中则是氮空位机制更有利。下表给出经原子数平衡修正的归一化自由能差 `F_norm(VN) − F_norm(Mgi)`，单位为电子伏特每超胞（eV/cell）。
+在标称 `k = 4`（每个超胞含 12 个 Mg 原子）、温度为 298.15 K 时，前两批样本中间隙镁机制更有利，第三批中则是氮空位机制更有利。下表给出经原子数平衡修正的归一化自由能差 F<sub>norm</sub>(V<sub>N</sub>) − F<sub>norm</sub>(Mg<sub>i</sub>)，单位为电子伏特每超胞（eV/cell）。
 
 | 样本 | 自由能差（eV/cell） |
 | --- | ---: |
@@ -170,9 +170,9 @@ ganmg showcase raw-synthetic --outdir showcase-synthetic
 
 **所给总能量 → 扣除参考能量并计入 GaN 交换 → 有限样本的归一化玻尔兹曼比较 → 诊断指标与图表**
 
-工作流程会扣除 GaN 和 Mg₃N₂ 的参考能量。在相同的标称 `k` 下，V<sub>N</sub> 与 Mg<sub>i</sub> 两种结构的组成相差 `k` 个 GaN 化学式单元。经原子数平衡修正的自由能差等于未经该修正的归一化自由能差加上 `k × E_GaN`，其中 `E_GaN` 的单位为每化学式单元的电子伏特（eV）。
+工作流程会扣除 GaN 和 Mg<sub>3</sub>N<sub>2</sub> 的参考能量。在相同的标称 `k` 下，V<sub>N</sub> 与 Mg<sub>i</sub> 两种结构的组成相差 `k` 个 GaN 化学式单元。经原子数平衡修正的自由能差等于未经该修正的归一化自由能差加上 *k* × E<sub>GaN</sub>，其中 E<sub>GaN</sub> 的单位为每化学式单元的电子伏特（eV）。
 
-对于 `S` 个以相同概率抽取的构型，归一化自由能为 `F_norm = F_sum + k_B T ln(S)`，其中 `F_sum` 是对这些构型能量进行玻尔兹曼对数求和所得的未归一化自由能。权重有效样本量（ESS）衡量权重集中于少数构型的程度。[插图方法与数据可用性](docs/research-figures.md) · [从原始能量复现的指南](docs/showcase-raw-energy.md)
+对于 `S` 个以相同概率抽取的构型，归一化自由能为 F<sub>norm</sub> = F<sub>sum</sub> + k<sub>B</sub> *T* ln(*S*)，其中 F<sub>sum</sub> 是对这些构型能量进行玻尔兹曼对数求和所得的未归一化自由能。权重有效样本量（ESS）衡量权重集中于少数构型的程度。[插图方法与数据可用性](docs/research-figures.md) · [从原始能量复现的指南](docs/showcase-raw-energy.md)
 
 ### 能量来源与局限
 
@@ -213,11 +213,13 @@ ganmg showcase raw-synthetic --outdir showcase-synthetic
 
 [![六方纤锌矿 GaN 晶胞、正交晶胞和含 360 个原子的母体超胞，图中标出重复单元的分界。](examples/showcase_visuals/crystal_construction.png)](examples/showcase_visuals/crystal_construction.png)
 
-*将六方纤锌矿晶胞转换为正交晶胞，再沿三个方向按 5 × 3 × 3 重复，得到 Ga₁₈₀N₁₈₀ 母体超胞。*
+*将六方纤锌矿晶胞转换为正交晶胞，再沿三个方向按 5 × 3 × 3 重复，得到 Ga<sub>180</sub>N<sub>180</sub> 母体超胞。*
 
 [归档结构对比图](examples/showcase_visuals/defect_mechanisms.png)展示了完整超胞，以及选定 Mg 位点周围 5 Å 范围内的局部结构。图中的缺陷配比示意未对归档结构中的具体位点作指认。[打开归档的氮空位结构图](examples/showcase_visuals/crystal_hero.png)。
 
 ## 引用与发布范围
+
+本项目源于 Yuxi Zhang 在伦敦大学学院（University College London）攻读材料与分子建模（Materials and Molecular Modelling）硕士期间开展的计算材料研究。原始研究使用预训练的 MACE 进行原子尺度建模。公开项目在此基础上，对已提供的能量进行可复现分析，并提供可视化与交互式探索。
 
 引用[软件](CITATION.cff)时请注明版本和提交，并引用随数据记录的原始研究来源。请注明 MACE 方法与 MACE-MPA-0 medium 模型的出处。[发布范围与声明](docs/release-scope.md)说明了[采用 MIT 许可的软件及其文档](LICENSE)、具有代表性的研究资产以及第三方条款。
 

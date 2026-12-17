@@ -108,7 +108,7 @@ Which mechanism is energetically more favourable? Does the answer change with ma
 
 ### From atoms to evidence
 
-This project investigates these questions through machine learning-assisted atomistic modelling and statistical thermodynamics. In the original work at University College London (UCL), researchers generated atomic configurations and ran pretrained MACE on high-performance computing systems to estimate total energies and atomic forces from atom types and positions. The accompanying open-source software takes supplied total energies as its starting point and provides a reproducible workflow for comparing the two compensation mechanisms. [MACE method paper](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium model](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
+This project investigates these questions through machine learning-assisted atomistic modelling and statistical thermodynamics. The original modelling generated atomic configurations and used pretrained MACE on high-performance computing systems to estimate total energies and atomic forces from atom types and positions. The accompanying open-source software takes supplied total energies as its starting point and provides a reproducible workflow for comparing the two compensation mechanisms. [MACE method paper](https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html) · [MACE-MPA-0 medium model](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
 
 Across 36,000 energy records and three sampling batches, the analysis examines which mechanism appears favourable and whether that preference is robust. Obtaining a result is only part of the challenge. Understanding how much we can trust it is equally important.
 
@@ -123,7 +123,7 @@ Across 36,000 energy records and three sampling batches, the analysis examines w
 
 ## The sampled gap changes sign across batches
 
-At nominal `k = 4` (12 Mg atoms per cell) and 298.15 K, the first two batches favor the interstitial mechanism and the third favors the vacancy mechanism. The table gives the atom-balanced normalized free-energy gap `F_norm(VN) − F_norm(Mgi)` in electronvolts per cell (eV/cell).
+At nominal `k = 4` (12 Mg atoms per cell) and 298.15 K, the first two batches favor the interstitial mechanism and the third favors the vacancy mechanism. The table gives the atom-balanced normalized free-energy gap F<sub>norm</sub>(V<sub>N</sub>) − F<sub>norm</sub>(Mg<sub>i</sub>) in electronvolts per cell (eV/cell).
 
 | Sample | Gap (eV/cell) |
 | --- | ---: |
@@ -166,9 +166,9 @@ In Windows PowerShell, use `.venv\Scripts\Activate.ps1` to activate the environm
 
 **Supplied total energies → reference subtraction and GaN exchange → normalized finite-sample Boltzmann comparison → diagnostics and figures**
 
-The workflow subtracts GaN and Mg₃N₂ reference energies. At the same nominal `k`, V<sub>N</sub> and Mg<sub>i</sub> differ by `k` GaN formula units. The atom-balanced gap equals the raw normalized gap plus `k × E_GaN`, with `E_GaN` in eV per formula unit.
+The workflow subtracts GaN and Mg<sub>3</sub>N<sub>2</sub> reference energies. At the same nominal `k`, V<sub>N</sub> and Mg<sub>i</sub> differ by `k` GaN formula units. The atom-balanced gap equals the raw normalized gap plus *k* × E<sub>GaN</sub>, with E<sub>GaN</sub> in eV per formula unit.
 
-For `S` equally sampled configurations, the normalized free energy is `F_norm = F_sum + k_B T ln(S)`, where `F_sum` is the Boltzmann log-sum over their energies. The weight effective sample size (ESS) measures how concentrated those weights are. [Figure methods and data availability](docs/research-figures.md) · [Raw-energy reproduction guide](docs/showcase-raw-energy.md)
+For `S` equally sampled configurations, the normalized free energy is F<sub>norm</sub> = F<sub>sum</sub> + k<sub>B</sub> *T* ln(*S*), where F<sub>sum</sub> is the Boltzmann log-sum over their energies. The weight effective sample size (ESS) measures how concentrated those weights are. [Figure methods and data availability](docs/research-figures.md) · [Raw-energy reproduction guide](docs/showcase-raw-energy.md)
 
 ### Energy provenance and limits
 
@@ -205,11 +205,13 @@ Both initial geometries come from Batch 3, nominal `k = 4`, sample 1000, in arch
 
 [![Hexagonal wurtzite GaN cell, orthorhombic cell and 360-atom parent supercell with repeat subdivisions](examples/showcase_visuals/crystal_construction.png)](examples/showcase_visuals/crystal_construction.png)
 
-*The hexagonal wurtzite cell is transformed to an orthorhombic cell and repeated 5 × 3 × 3 to give the Ga₁₈₀N₁₈₀ parent.*
+*The hexagonal wurtzite cell is transformed to an orthorhombic cell and repeated 5 × 3 × 3 to give the Ga<sub>180</sub>N<sub>180</sub> parent.*
 
 The [archived comparison](examples/showcase_visuals/defect_mechanisms.png) shows the full cells and 5 Å neighborhoods around selected Mg sites. Its recipe schematic has no site assignments in the archived structures. [Open the archived vacancy view](examples/showcase_visuals/crystal_hero.png).
 
 ## Citation and release scope
+
+This project builds on computational materials research conducted during Yuxi Zhang’s MSc in Materials and Molecular Modelling at University College London. The original research used pretrained MACE for atomistic modelling. The public project extends that work through reproducible analysis of supplied energies, visualization, and interactive exploration.
 
 Cite the [software](CITATION.cff) by version and commit and the original research sources recorded with the data. Credit the MACE method and MACE-MPA-0 medium model. The [release scope and notices](docs/release-scope.md) describe the [MIT-licensed software and documentation](LICENSE), representative research assets and third-party terms.
 

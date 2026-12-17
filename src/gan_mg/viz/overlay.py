@@ -3,7 +3,7 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-from gan_mg._mpl import ensure_agg
+from gan_mg._mpl import ensure_agg, mechanism_label
 
 
 def _read_rows(path: Path) -> list[dict[str, str]]:
@@ -32,12 +32,12 @@ def plot_overlay_dgmix_vs_doping_multi_t(gibbs_summary_csv: Path, out_png: Path)
         group_rows_sorted = sorted(group_rows, key=lambda r: float(r["doping_level_percent"]))
         x = [float(r["doping_level_percent"]) for r in group_rows_sorted]
         y = [float(r[y_col]) for r in group_rows_sorted]
-        plt.plot(x, y, marker="o", linewidth=1.8, label=f"{mechanism}, T={temp:g}K")
+        plt.plot(x, y, marker="o", linewidth=1.8, label=f"{mechanism_label(mechanism)}, T={temp:g}K")
 
     plt.xlabel("Mg doping (%)")
-    ylabel = "ΔG_mix (eV/cation)" if y_col.endswith("per_cation") else "ΔG_mix (eV)"
+    ylabel = r"$\Delta G_{\mathrm{mix}}$ (eV/cation)" if y_col.endswith("per_cation") else r"$\Delta G_{\mathrm{mix}}$ (eV)"
     plt.ylabel(ylabel)
-    plt.title("Overlay: ΔG_mix vs Mg doping (%)")
+    plt.title(r"Overlay: $\Delta G_{\mathrm{mix}}$ vs Mg doping (%)")
     plt.grid(alpha=0.25)
     plt.legend(fontsize=8)
 
@@ -71,10 +71,10 @@ def plot_athermal_emin_vs_doping(summary_csv: Path, out_png: Path) -> None:
         group_rows_sorted = sorted(group_rows, key=lambda r: float(r["doping_level_percent"]))
         x = [float(r["doping_level_percent"]) for r in group_rows_sorted]
         y = [float(r[y_col]) for r in group_rows_sorted]
-        plt.plot(x, y, marker="o", linewidth=1.8, label=mechanism)
+        plt.plot(x, y, marker="o", linewidth=1.8, label=mechanism_label(mechanism))
 
     plt.xlabel("Mg doping (%)")
-    ylabel = "E_mix,min (eV/cation)" if y_col.endswith("per_cation") else "E_mix,min (eV)"
+    ylabel = r"$E_{\mathrm{mix,min}}$ (eV/cation)" if y_col.endswith("per_cation") else r"$E_{\mathrm{mix,min}}$ (eV)"
     plt.ylabel(ylabel)
     plt.title("Athermal minimum mixing energy vs Mg doping")
     plt.grid(alpha=0.25)
@@ -107,12 +107,12 @@ def plot_overlay_dgmix_vs_doping_multi_t_ci(gibbs_uncertainty_csv: Path, out_png
         y_low = [float(r["free_energy_ci_low_eV"]) for r in group_rows_sorted]
         y_high = [float(r["free_energy_ci_high_eV"]) for r in group_rows_sorted]
 
-        (line,) = plt.plot(x, y, marker="o", linewidth=1.8, label=f"{mechanism}, T={temp:g}K")
+        (line,) = plt.plot(x, y, marker="o", linewidth=1.8, label=f"{mechanism_label(mechanism)}, T={temp:g}K")
         plt.fill_between(x, y_low, y_high, alpha=0.2, color=line.get_color())
 
     plt.xlabel("Mg doping (%)")
-    plt.ylabel("ΔG_mix (eV)")
-    plt.title("Overlay: ΔG_mix vs Mg doping (%) with 95% bootstrap CI")
+    plt.ylabel(r"$\Delta G_{\mathrm{mix}}$ (eV)")
+    plt.title(r"Overlay: $\Delta G_{\mathrm{mix}}$ vs Mg doping (%) with 95% bootstrap CI")
     plt.grid(alpha=0.25)
     plt.legend(fontsize=8)
 

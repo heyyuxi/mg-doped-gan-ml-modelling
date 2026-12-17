@@ -50,7 +50,7 @@
 </section>
 <section class="research-context" aria-label="Research context">
 <div class="wrap research-context-inner">
-<div class="research-context-copy"><p class="section-index">UCL MSc research / Materials &amp; Molecular Modelling</p><p class="mobile-deck-tail">Explore the crystal structures and the evidence behind that atomic tug-of-war.</p><p>Mg on a gallium site acts as an acceptor. Nitrogen vacancies and interstitial Mg can offset the holes it is meant to supply. The original MSc modelling used a pretrained MACE potential; this project takes the supplied energies forward to compare two compensation mechanisms across three batches.</p></div>
+<div class="research-context-copy"><p class="section-index">COMPENSATION MECHANISMS</p><p class="mobile-deck-tail">Explore the crystal structures and the evidence behind that atomic tug-of-war.</p><p>Mg on a gallium site (Mg<sub>Ga</sub>) acts as an acceptor. Nitrogen vacancies (V<sub>N</sub>) and interstitial Mg (Mg<sub>i</sub>) can offset the holes it is meant to supply.</p></div>
 <div class="metrics-wrap"><ul class="metrics"><li><strong>36,000</strong> energy records</li><li><strong>360</strong> parent atoms</li><li><strong>2</strong> compensation mechanisms</li></ul><span class="metric-note">Original MACE calculations · downstream replay from supplied energies</span></div>
 </div>
 </section>
@@ -181,7 +181,7 @@
       <div class="section-intro">
         <p class="section-index">02 / FROM ATOMS TO ENERGIES</p><h2 id="ml-title">Why machine learning?</h2>
         <p>Changing the Mg arrangement changes the local atomic environments. A pretrained MACE model is a machine-learned interatomic potential (MLIP). It estimates configuration energies and the forces that guide relaxation. Evaluating the potential avoids repeating an electronic-structure calculation for every sampled arrangement or relaxation step. Its predictions remain model-dependent approximations.</p>
-        <p>The original UCL MSc workflow generated configurations and ran MACE-based calculations. The reviewed ledger contains 12,000 energy records in each of three batches, 36,000 in total. These are counts of records. The downstream package starts from supplied energies and reproduces atom-balanced comparisons and their sensitivity to batch and analysis temperature.</p>
+        <p>The original modelling workflow generated configurations and ran MACE-based calculations. The reviewed ledger contains 12,000 energy records in each of three batches, 36,000 in total. These are counts of records. The downstream package starts from supplied energies and reproduces atom-balanced comparisons and their sensitivity to batch and analysis temperature.</p>
         <p class="link-row"><a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html" rel="noreferrer">MACE method paper</a><a href="https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html" rel="noreferrer">MACE-MPA-0 model documentation</a></p>
       </div>
       <div class="workflow-rail" aria-label="Research workflow">
@@ -251,7 +251,7 @@
       <div class="wrap section">
         <div class="section-intro">
           <p class="section-index">04 / METHODOLOGY</p><h2 id="methods-title">From supplied energies to balanced gaps</h2>
-          <p>The workflow subtracts GaN and Mg₃N₂ references, accounts for GaN reservoir exchange between the mechanism compositions, and uses Boltzmann weights to compute normalized finite-sample free energies. The gap is F<sub>norm</sub>(V<sub>N</sub>) − F<sub>norm</sub>(Mg<sub>i</sub>).</p>
+          <p>The workflow subtracts GaN and Mg<sub>3</sub>N<sub>2</sub> references, accounts for GaN reservoir exchange between the mechanism compositions, and uses Boltzmann weights to compute normalized finite-sample free energies. The gap is F<sub>norm</sub>(V<sub>N</sub>) − F<sub>norm</sub>(Mg<sub>i</sub>).</p>
         </div>
         <div class="columns">
           <article class="recipe">
@@ -276,7 +276,8 @@
       </div>
       <div class="command-block"><div class="instrument-heading"><span>LOCAL QUICKSTART / SYNTHETIC DATA</span><button id="copy-command" type="button" hidden>Copy command</button></div><pre><code id="quickstart-command">ganmg showcase raw-synthetic --outdir showcase-synthetic</code></pre><span id="copy-status" role="status" class="copy-status"></span></div>
       <p class="link-row"><a href="../README.md#try-the-analysis" data-repository>Repository quickstart</a><a href="../examples/notebooks/synthetic_raw_energy.ipynb" data-repository>Executed synthetic notebook</a><a href="../examples/raw_energy_showcase/results/pooled_fnorm_vs_nominal_mg.png">Synthetic output preview</a></p>
-      <p>This project grew out of my MSc research in Materials and Molecular Modelling at University College London (UCL).</p>
+      <h3>Research context and attribution</h3>
+      <p>This project builds on computational materials research conducted during my MSc in Materials and Molecular Modelling at University College London. The original research used pretrained MACE for atomistic modelling. The Observatory extends that work through reproducible analysis of supplied energies, visualization, and interactive exploration.</p>
       <p>Cite the <a href="../CITATION.cff" data-repository>software</a> by version and commit, cite the original data sources identified in the relevant records, and credit the MACE project and MACE-MPA-0 medium model. See the <a href="../docs/release-scope.md" data-repository>release scope and notices</a> for the software license, research asset terms and attribution. <a href="vendor/Plotly-LICENSE.txt">Plotly.js license</a> and <a href="vendor/Plotly-THIRD-PARTY-NOTICES.txt">component notices</a>.</p>
     </section>
   </main>

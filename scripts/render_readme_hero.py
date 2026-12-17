@@ -62,7 +62,7 @@ def gap_panel():
         }
     zero, scale = 1756, Decimal(184)
     yield label(1530, 456, 31, "Composition-corrected gap", serif=True, bold=True)
-    yield label(1530, 486, 25, f"F{sub('norm')}(VN) − F{sub('norm')}(Mgi) · eV/cell")
+    yield label(1530, 486, 25, f"F{sub('norm')}(V{sub('N')}) − F{sub('norm')}(Mg{sub('i')}) · eV/cell")
     yield label(1530, 529, 22, "k = 4 · 298.15 K")
     yield f'<path d="M{zero} 537V671" stroke="{INK}" stroke-width="2"/>'
     yield label(zero, 532, 20, "0", center=True)

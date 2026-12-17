@@ -3,7 +3,7 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-from gan_mg._mpl import ensure_agg
+from gan_mg._mpl import ensure_agg, mechanism_label
 
 
 def plot_phase_map(
@@ -65,7 +65,7 @@ def plot_phase_map(
                 )
 
     for mechanism in mechanisms:
-        ax.scatter([], [], c=[color_by_mechanism[mechanism]], s=28, label=mechanism)
+        ax.scatter([], [], c=[color_by_mechanism[mechanism]], s=28, label=mechanism_label(mechanism))
 
     ax.set_xlabel("Mg molar fraction (cation)")
     ax.set_ylabel("Temperature (K)")

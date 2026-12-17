@@ -45,7 +45,7 @@
 <body>
 <main>
   <h1>GaN-balanced mechanism gap</h1>
-  <p class="subtitle">F<sub>norm</sub>(VN) − F<sub>norm</sub>(Mgi) after the GaN reservoir correction</p>
+  <p class="subtitle">F<sub>norm</sub>(V<sub>N</sub>) − F<sub>norm</sub>(Mg<sub>i</sub>) after the GaN reservoir correction</p>
   <div id="interactive" hidden>
     <div class="controls">
       <fieldset id="view">
@@ -68,7 +68,7 @@
     <p class="subtitle" id="coverage"></p>
     <div id="chart" role="img" aria-label="Balanced gap in electronvolts per cell by nominal loading" aria-describedby="coverage sign"></div>
     <div class="notes">
-      <p id="sign">Positive favors Mgi. Negative favors VN in the sampled comparison.</p>
+      <p id="sign">Positive favors Mg<sub>i</sub>. Negative favors V<sub>N</sub> in the sampled comparison.</p>
       <p id="detail" aria-live="polite">Hover or tap a point for values. Weight ESS is available at k = 4, 298.15 K.</p>
     </div>
   </div>
@@ -121,8 +121,8 @@
       "Balanced " + perMg.toFixed(6) + " eV/Mg",
     ];
     if (vnEss !== null) {
-      lines.push("Weight ESS (VN / Mgi) " + vnEss.toFixed(2) + " / " + mgiEss.toFixed(2));
-      lines.push("Records (VN / Mgi) " + vnCount + " / " + mgiCount);
+      lines.push("Weight ESS (V<sub>N</sub> / Mg<sub>i</sub>) " + vnEss.toFixed(2) + " / " + mgiEss.toFixed(2));
+      lines.push("Records (V<sub>N</sub> / Mg<sub>i</sub>) " + vnCount + " / " + mgiCount);
     }
     return lines;
   }
