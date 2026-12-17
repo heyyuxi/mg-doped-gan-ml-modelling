@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
+<title>GaN-balanced mechanism gap</title>
+<style>
+  :root { color-scheme: light; color: #18323f; background: #fff; font: 16px system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 75rem; margin: auto; padding: 14px clamp(12px, 2.2vw, 28px); }
+  h1 { font-size: clamp(21px, 3.5vw, 28px); line-height: 1.18; margin: 0; }
+  p { margin: 4px 0; line-height: 1.4; }
+  .subtitle, .notes { color: #405661; font-size: 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 10px 0 2px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { font-size: 13px; font-weight: 650; padding: 0; margin-bottom: 3px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 3px; }
+  .choices label {
+    display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 7px;
+    font-size: 14px; cursor: pointer; border: 1px solid #d1dde2; border-radius: 6px;
+  }
+  .choices label:has(:checked) { background: #eef5f7; border-color: #98b3be; }
+  input { margin: 0; width: 15px; height: 15px; accent-color: #234f61; }
+  .mark { font-weight: 750; font-size: 17px; line-height: 1; }
+  #chart { height: 350px; }
+  .notes { border-top: 1px solid #dde6e9; padding-top: 6px; }
+  #detail { min-height: 1.4em; }
+  @media (max-width: 520px) {
+    main { padding-inline: 10px; }
+    .controls { flex-direction: column; }
+    .choices label { padding-inline: 5px; font-size: 13px; }
+    .mark { font-size: 15px; }
+    #chart { height: 325px; }
+  }
+  @media (max-width: 360px) {
+    #cohorts label { padding-inline: 4px; gap: 3px; font-size: 12px; }
+    #chart { height: 275px; }
+  }
+  :root{color:#242923;background:#fffefa}main{padding:16px 22px 12px}h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}.subtitle,.notes{color:#535e54}.choices label{border-color:#d5d9cf;border-radius:2px;transition:background 150ms ease,border-color 150ms ease}.choices label:has(:checked){background:#e9ece3;border-color:#7e9380}input{accent-color:#385e4a}.notes{border-color:#d5d9cf}#chart{height:350px}@media(max-width:520px){main{padding:12px 10px}#chart{height:325px}}@media(prefers-reduced-motion:reduce){.choices label{transition:none}}</style>
+</head>
+<body>
+<main>
+  <h1>GaN-balanced mechanism gap</h1>
+  <p class="subtitle">F<sub>norm</sub>(V<sub>N</sub>) − F<sub>norm</sub>(Mg<sub>i</sub>) after the GaN reservoir correction</p>
+  <div id="interactive" hidden>
+    <div class="controls">
+      <fieldset id="view">
+        <legend>Horizontal axis</legend>
+        <div class="choices">
+          <label><input type="radio" name="view" value="loading" checked>Nominal loading</label>
+          <label><input type="radio" name="view" value="temperature">Temperature</label>
+        </div>
+      </fieldset>
+      <fieldset id="cohorts">
+        <legend>Cohorts</legend>
+        <div class="choices">
+          <label><input type="checkbox" value="July1" checked><span class="mark" style="color:#0072B2" aria-hidden="true">○</span>Batch 1</label>
+          <label><input type="checkbox" value="July2" checked><span class="mark" style="color:#D55E00" aria-hidden="true">□</span>Batch 2</label>
+          <label><input type="checkbox" value="July3" checked><span class="mark" style="color:#009E73" aria-hidden="true">◇</span>Batch 3</label>
+          <label><input type="checkbox" value="pooled" checked><span class="mark" style="color:#333333" aria-hidden="true">×</span>Pooled</label>
+        </div>
+      </fieldset>
+    </div>
+    <p class="subtitle" id="coverage"></p>
+    <div id="chart" role="img" aria-label="Balanced gap in electronvolts per cell by nominal loading" aria-describedby="coverage sign"></div>
+    <div class="notes">
+      <p id="sign">Positive favors Mg<sub>i</sub>. Negative favors V<sub>N</sub> in the sampled comparison.</p>
+      <p id="detail" aria-live="polite">Hover or tap a point for values. Weight ESS is available at k = 4, 298.15 K.</p>
+    </div>
+  </div>
+</main>
+<script id="reviewed-data" type="application/json">{"loading":[{"name":"July1","marker":{"color":"#0072B2","symbol":"circle-open","size":11,"line":{"width":2}},"x":[1,2,3,4,5,6],"y":[-0.04994311386665595,0.4925016272828193,0.15579881287115072,0.7203667683295887,0.5495374360493255,1.2418317709763933],"customdata":[[1,298.15,12.246739757701562,-12.296682871568168,-0.01664770462221865,null,null,null,null],[2,298.15,25.085867370419237,-24.593365743136335,0.08208360454713655,null,null,null,null],[3,298.15,37.045847427576064,-36.890048614704504,0.017310979207905634,null,null,null,null],[4,298.15,49.907098254602715,-49.18673148627267,0.060030564027465726,1.1299571306247753,1000.0,1.0243700464203194,1000.0],[5,298.15,62.03295179388988,-61.483414357840836,0.03663582906995503,null,null,null,null],[6,298.15,75.02192900038472,-73.78009722940901,0.06899065394313296,null,null,null,null]]},{"name":"July2","marker":{"color":"#D55E00","symbol":"square-open","size":11,"line":{"width":2}},"x":[1,2,3,4,5,6],"y":[-0.1283613014127969,0.4020041362784088,0.7510570883519545,0.755857898655842,1.405850771017409,2.3161367507810144],"customdata":[[1,298.15,12.168321570155058,-12.296682871568168,-0.042787100470932295,null,null,null,null],[2,298.15,24.99536987941474,-24.593365743136335,0.0670006893797348,null,null,null,null],[3,298.15,37.64110570305684,-36.890048614704504,0.08345078759466161,null,null,null,null],[4,298.15,49.94258938492885,-49.18673148627267,0.06298815822132016,1.0054146717723937,1000.0,2.0368037816607885,1000.0],[5,298.15,62.889265128857915,-61.483414357840836,0.09372338473449394,null,null,null,null],[6,298.15,76.09623398018948,-73.78009722940901,0.12867426393227857,null,null,null,null]]},{"name":"July3","marker":{"color":"#009E73","symbol":"diamond-open","size":11,"line":{"width":2}},"x":[1,2,3,4,5,6],"y":[-0.07789214241940101,0.20666582679353063,0.6815169396432532,-0.3243443820895724,1.3236713166244556,2.521250152278178],"customdata":[[1,298.15,12.218790729148623,-12.296682871568168,-0.02596404747313367,null,null,null,null],[2,298.15,24.80003156993007,-24.593365743136335,0.03444430446558844,null,null,null,null],[3,298.15,37.571565554348126,-36.890048614704504,0.07572410440480591,null,null,null,null],[4,298.15,48.862387104183654,-49.18673148627267,-0.027028698507464366,1.0000000000420384,1000.0,1.1266665520155699,1000.0],[5,298.15,62.80708567446527,-61.483414357840836,0.08824475444163037,null,null,null,null],[6,298.15,76.30134738168636,-73.78009722940901,0.14006945290434322,null,null,null,null]]},{"name":"pooled","marker":{"color":"#333333","symbol":"x","size":11,"line":{"width":2}},"x":[1,2,3,4,5,6],"y":[-0.07974109462299195,0.48856543760038473,0.33391427615374436,-0.15426234610444034,0.7584589633569365,1.8398413943367835],"customdata":[[1,298.15,12.216941776945077,-12.296682871568168,-0.026580364874330648,null,null,null,null],[2,298.15,25.081931180736774,-24.593365743136335,0.08142757293339746,null,null,null,null],[3,298.15,37.22396289085873,-36.890048614704504,0.03710158623930493,null,null,null,null],[4,298.15,49.03246914016836,-49.18673148627267,-0.012855195508703362,1.0000000000420415,3000.0,1.4433805528514607,3000.0],[5,298.15,62.241873321197545,-61.483414357840836,0.05056393089046243,null,null,null,null],[6,298.15,75.61993862374538,-73.78009722940901,0.10221341079648798,null,null,null,null]]}],"temperature":[{"name":"July1","marker":{"color":"#0072B2","symbol":"circle-open","size":11,"line":{"width":2}},"x":[1.0,100.0,298.15,500.0,1000.0],"y":[0.7216795137273948,0.7216770363237881,0.7203667683295887,0.7173013116859988,0.7178239458811984],"customdata":[[4,1.0,49.90841100000034,-49.18673148627267,0.0601399594772829,null,null,null,null],[4,100.0,49.908408522596346,-49.18673148627267,0.060139753026982344,null,null,null,null],[4,298.15,49.907098254602715,-49.18673148627267,0.060030564027465726,1.1299571306247753,1000.0,1.0243700464203194,1000.0],[4,500.0,49.90403279795919,-49.18673148627267,0.05977510930716656,null,null,null,null],[4,1000.0,49.90455543215421,-49.18673148627267,0.05981866215676653,null,null,null,null]]},{"name":"July2","marker":{"color":"#D55E00","symbol":"square-open","size":11,"line":{"width":2}},"x":[1.0,100.0,298.15,500.0,1000.0],"y":[0.7390847720371312,0.7438852689494286,0.755857898655842,0.7689831556133289,0.8073834484099631],"customdata":[[4,1.0,49.92581625831008,-49.18673148627267,0.06159039766976093,null,null,null,null],[4,100.0,49.93061675522267,-49.18673148627267,0.06199043907911905,null,null,null,null],[4,298.15,49.94258938492885,-49.18673148627267,0.06298815822132016,1.0054146717723937,1000.0,2.0368037816607885,1000.0],[4,500.0,49.955714641886516,-49.18673148627267,0.06408192963444408,null,null,null,null],[4,1000.0,49.994114934682784,-49.18673148627267,0.0672819540341636,null,null,null,null]]},{"name":"July3","marker":{"color":"#009E73","symbol":"diamond-open","size":11,"line":{"width":2}},"x":[1.0,100.0,298.15,500.0,1000.0],"y":[-0.3259275395298573,-0.32592526009559464,-0.3243443820895724,-0.3178091029156871,-0.28010273506969874],"customdata":[[4,1.0,48.86080394674309,-49.18673148627267,-0.027160628294154776,null,null,null,null],[4,100.0,48.860806226177374,-49.18673148627267,-0.027160438341299553,null,null,null,null],[4,298.15,48.862387104183654,-49.18673148627267,-0.027028698507464366,1.0000000000420384,1000.0,1.1266665520155699,1000.0],[4,500.0,48.86892238335713,-49.18673148627267,-0.02648409190964059,null,null,null,null],[4,1000.0,48.90662875120324,-49.18673148627267,-0.02334189458914156,null,null,null,null]]},{"name":"pooled","marker":{"color":"#333333","symbol":"x","size":11,"line":{"width":2}},"x":[1.0,100.0,298.15,500.0,1000.0],"y":[-0.15922672362194135,-0.15920933604517273,-0.15426234610444034,-0.13777180074083084,-0.06172842058963468],"customdata":[[4,1.0,49.027504762651006,-49.18673148627267,-0.01326889363516178,null,null,null,null],[4,100.0,49.027522150227924,-49.18673148627267,-0.013267444670431061,null,null,null,null],[4,298.15,49.03246914016836,-49.18673148627267,-0.012855195508703362,1.0000000000420415,3000.0,1.4433805528514607,3000.0],[4,500.0,49.04895968553228,-49.18673148627267,-0.011480983395069236,null,null,null,null],[4,1000.0,49.125003065682904,-49.18673148627267,-0.005144035049136224,null,null,null,null]]}]}</script>
+<script src="../../vendor/plotly.min.js"></script>
+<script>
+  const data = JSON.parse(document.getElementById("reviewed-data").textContent);
+  const cohortLabels = {"July1":"Batch 1","July2":"Batch 2","July3":"Batch 3","pooled":"Pooled"};
+  const interactive = document.getElementById("interactive");
+  const chart = document.getElementById("chart");
+  const detail = document.getElementById("detail");
+  const coverage = document.getElementById("coverage");
+  const instruction = detail.textContent;
+  const cohorts = [...document.querySelectorAll("#cohorts input")];
+  const narrow = matchMedia("(max-width: 520px)");
+  const axes = {
+    loading: {
+      title: "Nominal loading k",
+      coverage: "298.15 K · k = 1–6, or 3–18 Mg per 180 parent cation sites",
+      ticks: [1, 2, 3, 4, 5, 6],
+      range: [0.65, 6.35],
+      label: "nominal loading",
+    },
+    temperature: {
+      title: "Analysis temperature (K)",
+      coverage: "k = 4 · Five temperatures from 1 to 1000 K",
+      ticks: [1, 100, 298.15, 500, 1000],
+      range: [-55, 1060],
+      label: "analysis temperature",
+    },
+  };
+  const config = {
+    staticPlot: false, displayModeBar: false, displaylogo: false,
+    scrollZoom: false, doubleClick: false, showTips: false,
+  };
+
+  function describePoint(row, gap) {
+    const [k, t, raw, correction, perMg, vnEss, vnCount, mgiEss, mgiCount] = row;
+    const lines = [
+      "k = " + k + " · " + t + " K",
+      "Balanced " + gap.toFixed(6) + " eV/cell",
+      "Raw " + raw.toFixed(6) + " eV/cell",
+      "GaN correction " + correction.toFixed(6) + " eV/cell",
+      "Balanced " + perMg.toFixed(6) + " eV/Mg",
+    ];
+    if (vnEss !== null) {
+      lines.push("Weight ESS (V<sub>N</sub> / Mg<sub>i</sub>) " + vnEss.toFixed(2) + " / " + mgiEss.toFixed(2));
+      lines.push("Records (V<sub>N</sub> / Mg<sub>i</sub>) " + vnCount + " / " + mgiCount);
+    }
+    return lines;
+  }
+
+  function visibility() {
+    return cohorts.map(input => input.checked ? true : "legendonly");
+  }
+
+  function draw() {
+    const view = document.querySelector("input[name=view]:checked").value;
+    const axis = axes[view];
+    const visible = visibility();
+    coverage.textContent = axis.coverage;
+    chart.setAttribute("aria-label", "Balanced gap in electronvolts per cell by " + axis.label);
+    detail.textContent = instruction;
+    const traces = data[view].map((trace, index) => ({
+      ...trace, name: cohortLabels[trace.name], type: "scatter", mode: "markers", visible: visible[index],
+      hovertext: trace.customdata.map((row, i) => describePoint(row, trace.y[i]).join("<br>")),
+      hovertemplate: "<b>%{fullData.name}</b><br>%{hovertext}<extra></extra>",
+    }));
+    return Plotly.react(chart, traces, {
+      autosize: true, showlegend: false, dragmode: false,
+      margin: {l: 58, r: 16, t: 10, b: 49},
+      font: {family: "system-ui, sans-serif", color: "#242923", size: narrow.matches ? 12 : 14},
+      paper_bgcolor: "#fffefa", plot_bgcolor: "#f4f5ef",
+      hovermode: "closest", hoverlabel: {bgcolor: "#fffefa", font: {size: 13}},
+      xaxis: {
+        title: {text: axis.title, standoff: 9}, tickvals: axis.ticks,
+        ticktext: axis.ticks.map(String), range: axis.range,
+        zeroline: false, showgrid: false, fixedrange: true,
+      },
+      yaxis: {
+        title: {text: "Balanced gap (eV/cell)", standoff: 7},
+        zeroline: true, zerolinewidth: 1.4, zerolinecolor: "#657263",
+        gridcolor: "#d9ded3", fixedrange: true, rangemode: "tozero", nticks: 7,
+      },
+    }, config);
+  }
+
+  function reportFailure() {
+    interactive.hidden = true;
+    parent.postMessage("observatory-chart-error", location.origin);
+  }
+
+  async function start() {
+    interactive.hidden = false;
+    await draw();
+    chart.on("plotly_click", ({points: [point]}) => {
+      const [condition, balanced] = describePoint(point.customdata, point.y);
+      detail.textContent = [point.data.name, condition, balanced].join(" · ");
+    });
+    document.getElementById("view").addEventListener("change", () => draw().catch(reportFailure));
+    document.getElementById("cohorts").addEventListener("change", () => {
+      const visible = visibility();
+      detail.textContent = visible.includes(true) ? instruction : "Select a cohort to show its points.";
+      Plotly.restyle(chart, {visible}).catch(reportFailure);
+    });
+    narrow.addEventListener("change", () => draw().catch(reportFailure));
+    const resize = new ResizeObserver(() => {
+      if (!interactive.hidden) Plotly.Plots.resize(chart).catch(reportFailure);
+    });
+    resize.observe(chart);
+    parent.postMessage("observatory-chart-ready", location.origin);
+  }
+
+  start().catch(reportFailure);
+</script>
+</body>
+</html>

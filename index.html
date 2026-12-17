@@ -7,6 +7,9 @@
   <title>Mg compensation in GaN · Research</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="observatory.css">
+  <script src="hero-motion.js" defer></script>
+  <script src="observatory-ui.js" defer></script>
   <script src="vendor/3Dmol-min.js" defer></script>
   <script src="crystal-viewer.js" defer></script>
 </head>
@@ -14,9 +17,9 @@
   <a class="skip-link" href="#main">Skip to research</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="site-name" href="#main">Mg-doped GaN</a>
+      <a class="site-name" href="#main">GaN<span class="brand-slash"> / </span>Mg<span class="brand-sub">Research</span></a>
       <nav aria-label="Research navigation">
-        <a href="#structures">Structures</a>
+        <a href="#structures">Structures</a><a href="#machine-learning">Workflow</a>
         <a href="#results">Results</a>
         <a href="#methods">Methods</a>
         <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling">Repository</a>
@@ -24,47 +27,60 @@
     </div>
   </header>
   <main id="main">
-    <section class="opening wrap" aria-labelledby="title">
-      <div>
-        <h1 id="title">Why can compensation offset Mg doping in GaN?</h1>
-        <p class="introduction">Mg on a gallium site acts as an acceptor. Nitrogen vacancies and interstitial Mg can offset the holes it is meant to supply.</p>
-        <p>The original MSc modelling used a pretrained MACE potential. This project takes the supplied energies forward to compare the two compensation mechanisms across three batches.</p>
-        <ul class="metrics">
-          <li><strong>36,000</strong> energy records</li>
-          <li><strong>360</strong> parent atoms</li>
-          <li><strong>2</strong> compensation mechanisms</li>
-        </ul>
-        <a class="button primary" href="#structures">Explore structures in 3D</a>
-      </div>
-      <figure class="hero-figure">
-        <img src="examples/showcase_visuals/crystal_hero.png" width="828" height="864" alt="Full doped GaN supercell projected from a CIF, with orange Mg, tan Ga and blue N atoms">
-        <figcaption>Archived Batch 3 initial nitrogen-vacancy structure, <i>k</i> = 4. The cell contains 12 Mg, 168 Ga and 176 N atoms.</figcaption>
-      </figure>
-    </section>
+    <section class="observatory" aria-labelledby="title">
+<div class="wrap opening">
+<div class="hero-copy">
+<div class="hero-kicker"><span>Atomic defects in next-generation semiconductors</span></div>
+<h1 id="title">Why one <em>missing atom</em> can change everything</h1>
+<p class="introduction">Inside Mg-doped GaN, tiny defects can counteract the electrical effect engineers want. <span class="hero-deck-tail">Explore the crystal structures and the evidence behind that atomic tug-of-war.</span></p>
+<div class="hero-actions"><a class="button primary" href="#structures">Explore the crystal <span aria-hidden="true">↘</span></a><a href="#results">See the evidence <span aria-hidden="true">↗</span></a></div>
+</div>
+<figure class="hero-figure">
+<div class="hero-static"><img src="examples/showcase_visuals/crystal_hero.png" width="828" height="864" alt="Full doped GaN supercell projected from a CIF, with orange Mg, tan Ga and blue N atoms"><figcaption>Archived Batch 3 initial nitrogen-vacancy structure, <i>k</i> = 4. The cell contains 12 Mg, 168 Ga and 176 N atoms.</figcaption></div>
+<div class="hero-live viewer" hidden>
+<div class="figure-head"><span>FIG. 01 / ATOMIC PORTRAIT</span><span id="view-index">BATCH 3 / INITIAL</span></div>
+<div class="canvas-wrap"><canvas id="crystal" tabindex="0" aria-label="Interactive crystal. Drag to rotate and reveal, release to resume. Use zoom buttons, mouse wheel over the crystal, or W A S D and plus or minus on the keyboard."></canvas></div>
+<div class="figure-foot"><span id="composition" aria-live="polite"></span><span class="hero-hint-mouse">Hover to reveal · Drag to rotate · Scroll to zoom</span><span class="hero-hint-touch">Drag to reveal · Zoom in More</span></div>
+<div class="hero-controls controls" role="group" aria-label="Hero crystal controls"><button data-model="initial-vn" aria-pressed="true">N vacancy</button><button data-model="initial-mgi" aria-pressed="false">Mg interstitial</button><button data-model="supercell" aria-pressed="false">Pristine</button><button id="spin">Pause rotation</button><details class="hero-more"><summary>More controls</summary><div class="hero-more-panel"><div class="hero-extra controls"><button id="focus-mg" aria-pressed="false">Highlight Mg</button><button id="dither-toggle" aria-pressed="true">Dither on</button><button id="hero-grid" aria-pressed="true">Grid on</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset">Reset view</button></div>
+<div class="hero-legend"><span><i style="background:#b4a78d"></i>Ga</span><span><i style="background:#7b9bab"></i>N</span><span><i style="background:#d99858"></i>Mg</span><span>Element colours in reveal / non-dither mode · grid follows CIF cell vectors</span></div>
+<figcaption id="provenance"></figcaption>
+</div></details></div>
+</div></figure>
+</div>
+</section>
+<section class="research-context" aria-label="Research context">
+<div class="wrap research-context-inner">
+<div class="research-context-copy"><p class="section-index">COMPENSATION MECHANISMS</p><p class="mobile-deck-tail">Explore the crystal structures and the evidence behind that atomic tug-of-war.</p><p>Mg on a gallium site (Mg<sub>Ga</sub>) acts as an acceptor. Nitrogen vacancies (V<sub>N</sub>) and interstitial Mg (Mg<sub>i</sub>) can offset the holes it is meant to supply.</p></div>
+<div class="metrics-wrap"><ul class="metrics"><li><strong>36,000</strong> energy records</li><li><strong>360</strong> parent atoms</li><li><strong>2</strong> compensation mechanisms</li></ul><span class="metric-note">Original MACE calculations · downstream replay from supplied energies</span></div>
+</div>
+</section>
+<section class="evidence-strip" aria-labelledby="evidence-title"><div class="wrap evidence-grid"><div><p class="section-index">KEY FINDING / 298.15 K · k = 4</p><h2 id="evidence-title">The answer depends<br>on the sampled batch.</h2><p>Positive gaps favor Mg<sub>i</sub>; negative gaps favor V<sub>N</sub>. The pooled result does not establish a robust mechanism preference.</p><a href="#results">Inspect the data ↗</a></div><div class="gap-mini" aria-label="Signed balanced gaps in eV per cell"><p class="mini-label">BALANCED GAP / eV per cell</p><div class="mini-row"><span>Batch 1</span><div class="mini-track"><span class="mini-bar pos" style="--bar:45.025%"></span></div><strong>+0.7204</strong></div><div class="mini-row"><span>Batch 2</span><div class="mini-track"><span class="mini-bar pos" style="--bar:47.244%"></span></div><strong>+0.7559</strong></div><div class="mini-row"><span>Batch 3</span><div class="mini-track"><span class="mini-bar neg" style="--bar:20.269%"></span></div><strong>-0.3243</strong></div><div class="mini-row"><span>Pooled</span><div class="mini-track"><span class="mini-bar neg" style="--bar:9.644%"></span></div><strong>-0.1543</strong></div><div class="mini-axis"><span>V<sub>N</sub> favored</span><span>0</span><span>Mg<sub>i</sub> favored</span></div></div></div></section>
 
-    <section class="wrap section ml-section" id="machine-learning" aria-labelledby="ml-title">
-      <div class="section-intro">
-        <h2 id="ml-title">Why machine learning?</h2>
-        <p>Changing the Mg arrangement changes the local atomic environments. A pretrained MACE model is a machine-learned interatomic potential (MLIP). It estimates configuration energies and the forces that guide relaxation. Evaluating the potential avoids repeating an electronic-structure calculation for every sampled arrangement or relaxation step. Its predictions remain model-dependent approximations.</p>
-        <p>The original UCL MSc workflow generated configurations and ran MACE-based calculations. The reviewed ledger contains 12,000 energy records in each of three batches, 36,000 in total. These are counts of records. The downstream package starts from supplied energies and reproduces atom-balanced comparisons and their sensitivity to batch and analysis temperature.</p>
-        <p class="link-row"><a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html" rel="noreferrer">MACE method paper</a><a href="https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html" rel="noreferrer">MACE-MPA-0 model documentation</a></p>
-      </div>
-      <figure class="workflow-figure">
-        <picture>
-          <source media="(max-width: 899px)" srcset="examples/showcase_visuals/mlip_workflow_stacked.svg" width="376" height="1382">
-          <img src="examples/showcase_visuals/mlip_workflow.svg" width="1124" height="513" alt="A 360-atom GaN parent seeds the vacancy and interstitial configurations. A local Mg environment illustrates how pretrained MACE uses atomic species and positions to evaluate total energy and forces. The package starts from supplied total energies. After GaN reservoir balancing, the vacancy gap at k = 4 and 298.15 K is positive for Batch 1 and Batch 2 and negative for Batch 3 and Pooled.">
-        </picture>
-        <figcaption>The geometry panel highlights a local Mg environment to illustrate the input to pretrained MACE. The downstream comparison starts from supplied total energies and applies a GaN reservoir correction. The plot shows the balanced vacancy-minus-interstitial gap at <i>k</i> = 4 and 298.15 K in meV per Mg. Negative values favor the vacancy mechanism in this comparison. <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/2daeb7e0816df7261ac32260398d073bd2aa7791/docs/mlip-workflow-figure.md">Figure sources and reproduction</a>.</figcaption>
-      </figure>
-    </section>
-
+    <nav id="research-route" class="research-route wrap" aria-label="Research chapters">
+<a href="#structures"><span>01</span> The crystal</a>
+<a href="#machine-learning"><span>02</span> The model</a>
+<a href="#results"><span>03</span> The evidence</a>
+<a href="#methods"><span>04</span> The method</a>
+<a href="#reproduce"><span>05</span> Reproduce</a>
+</nav>
     <section class="band" id="structures" aria-labelledby="structures-title">
       <div class="wrap section">
         <div class="section-intro">
-          <h2 id="structures-title">Explore the crystal and defects</h2>
+          <p class="section-index">01 / STRUCTURE ATLAS</p><h2 id="structures-title">Explore the crystal and defects</h2>
           <p>Rotate the archived structure, compare initial and relaxed geometries, or follow the three stages of the parent cell construction.</p>
         </div>
-        <div class="structure-explorer">
+        <div class="mechanism-intro"><div class="columns">
+          <article class="recipe">
+            <h3>Nitrogen vacancy · V<sub>N</sub></h3>
+            <p>Three Mg atoms each replace a Ga atom (Mg<sub>Ga</sub>) for every N lattice site left empty.</p>
+          </article>
+          <article class="recipe">
+            <h3>Mg interstitial · Mg<sub>i</sub></h3>
+            <p>Two Mg atoms each replace a Ga atom for every extra Mg atom inserted between host sites.</p>
+          </article>
+        </div>
+        </div>
+<div class="structure-explorer"><div class="instrument-heading"><span>STRUCTURE ATLAS / 11 ARCHIVED &amp; PARENT VIEWS</span><span>Coordinates from CIFs</span></div>
           <div id="crystal-app" hidden>
             <label class="structure-label" for="crystal-selection">Structure</label>
             <select id="crystal-selection">
@@ -89,7 +105,11 @@
             <div class="viewer-layout">
               <div class="viewer-panel">
                 <div id="crystal-canvas" role="img" aria-label="Interactive 3D view of archived GaN structure" aria-describedby="crystal-summary"></div>
-                <p class="viewer-hint">Drag to rotate. Use +/− to zoom, or pinch on touch screens.</p>
+                <p class="viewer-hint">Drag to rotate with a mouse, or use the camera controls.</p>
+                <div class="touch-camera">
+                  <p>Swipe to scroll the page. Enable touch controls to drag or pinch the structure.</p>
+                  <button type="button" id="crystal-touch" aria-pressed="false" aria-controls="crystal-canvas">Touch camera controls</button>
+                </div>
                 <div class="camera-controls" role="group" aria-label="3D camera">
                   <button type="button" data-camera="left" aria-label="Rotate left" title="Rotate left">←</button>
                   <button type="button" data-camera="up" aria-label="Rotate up" title="Rotate up">↑</button>
@@ -134,57 +154,132 @@
           </div>
         </div>
         <div class="static-structures">
-          <figure id="construction-view">
+          <figure id="construction-view"><div class="figure-index">01 / PARENT CELL CONSTRUCTION</div>
             <a href="examples/showcase_visuals/crystal_construction.png" aria-label="Open the full-resolution parent construction">
               <img loading="lazy" src="examples/showcase_visuals/crystal_construction.png" alt="Four-atom hexagonal wurtzite, eight-atom orthorhombic unit and 360-atom parent supercell showing directions and repeat lines">
             </a>
             <figcaption>The hexagonal Ga<sub>2</sub>N<sub>2</sub> cell becomes orthorhombic Ga<sub>4</sub>N<sub>4</sub> with basis transform <code>[[1, 1, 0], [-1, 1, 0], [0, 0, 1]]</code>. Repeating it 5 × 3 × 3 along the orthorhombic <i>a</i>, <i>b</i>, <i>c</i> directions gives Ga<sub>180</sub>N<sub>180</sub>. The fine face lines in the parent supercell mark actual repeat subdivisions.</figcaption>
           </figure>
-          <figure id="defects-view">
+          <figure id="defects-view"><div class="figure-index">02 / DEFECT CONFIGURATIONS</div>
             <a href="examples/showcase_visuals/defect_mechanisms.png" aria-label="Open the full-resolution defect comparison">
               <img loading="lazy" src="examples/showcase_visuals/defect_mechanisms.png" width="3224" height="2236" alt="Two Batch 3 initial CIFs with full cell frames, connected magnified Mg neighborhoods, and separate schematic nitrogen vacancy and Mg interstitial recipes">
             </a>
             <figcaption>Each Batch 3 initial CIF at <i>k</i> = 4 shows its cell frame and 5 × 3 × 3 parent-reference guides. The marked regions connect to magnified views of atoms within 5 Å of a selected Mg center. The recipe schematics describe substitution, vacancies and interstitials without assigning sites to the CIFs. <a href="examples/showcase_visuals/defect_mechanisms.png">Open full-size comparison</a>.</figcaption>
           </figure>
         </div>
-        <div class="columns">
-          <article class="recipe">
-            <h3>Nitrogen vacancy · V<sub>N</sub></h3>
-            <p>Three Mg atoms each replace a Ga atom (Mg<sub>Ga</sub>) for every N lattice site left empty.</p>
-          </article>
-          <article class="recipe">
-            <h3>Mg interstitial · Mg<sub>i</sub></h3>
-            <p>Two Mg atoms each replace a Ga atom for every extra Mg atom inserted between host sites.</p>
-          </article>
-        </div>
         <details class="provenance">
           <summary>Geometry identifiers and relaxed CIF exploration</summary>
-          <p>The Batch 3 initial views use archive <code>July_2025_no_seed_batch_3</code>, <i>k</i> = 4, sample 1000. The vacancy view uses <code>GaN_MgSub12_VN4_Sample1000_20250725_163201</code> and the interstitial view uses <code>GaN_MgSub8_MgInt4_Sample1000_20250726_201742</code>. The parent is <code>GaN_MaterialsProject.cif</code>. All three inputs are verified by the <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/2daeb7e0816df7261ac32260398d073bd2aa7791/scripts/render_showcase_crystals.py">crystal renderer</a>.</p>
+          <p>The Batch 3 initial views use archive <code>July_2025_no_seed_batch_3</code>, <i>k</i> = 4, sample 1000. The vacancy view uses <code>GaN_MgSub12_VN4_Sample1000_20250725_163201</code> and the interstitial view uses <code>GaN_MgSub8_MgInt4_Sample1000_20250726_201742</code>. The parent is <code>GaN_MaterialsProject.cif</code>. All three inputs are verified by the <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/8f06903e5158d98a1f2b06d63df7446c2b1c59b5/scripts/render_showcase_crystals.py">crystal renderer</a>.</p>
           <p>The embedded viewer uses those initial coordinates and six hash-matched <strong>relaxed CIFs</strong>, the lowest available sample index in each batch and mechanism at <i>k</i> = 4. The six are also available in Chemiscope format. The ledger values are totals in eV/cell for cells with different compositions and energy lineages. The aggregate balanced gaps below describe the sampled batches.</p>
-          <p>The 3D view shows atom centers as spheres sized for visibility. The <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/2daeb7e0816df7261ac32260398d073bd2aa7791/scripts/build_crystal_viewer_data.py">geometry payload builder</a> records the archived CIF identifiers and hashes. <a href="vendor/3Dmol-LICENSE.txt">3Dmol.js license and credits</a>.</p>
-          <p class="link-row"><a href="examples/interactive/k4_relaxed_structures.chemiscope.json.gz" download>Download six relaxed structures</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/2daeb7e0816df7261ac32260398d073bd2aa7791/examples/interactive/usage.md">Local Chemiscope instructions</a></p>
+          <p>The 3D view shows atom centers as spheres sized for visibility. The <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/8f06903e5158d98a1f2b06d63df7446c2b1c59b5/scripts/build_crystal_viewer_data.py">geometry payload builder</a> records the archived CIF identifiers and hashes. <a href="vendor/3Dmol-LICENSE.txt">3Dmol.js license and credits</a>.</p>
+          <p class="link-row"><a href="examples/interactive/k4_relaxed_structures.chemiscope.json.gz" download>Download six relaxed structures</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/8f06903e5158d98a1f2b06d63df7446c2b1c59b5/examples/interactive/usage.md">Local Chemiscope instructions</a></p>
         </details>
       </div>
     </section>
 
+    <section class="wrap section ml-section" id="machine-learning" aria-labelledby="ml-title">
+      <div class="section-intro">
+        <p class="section-index">02 / FROM ATOMS TO ENERGIES</p><h2 id="ml-title">Why machine learning?</h2>
+        <p>Changing the Mg arrangement changes the local atomic environments. A pretrained MACE model is a machine-learned interatomic potential (MLIP). It estimates configuration energies and the forces that guide relaxation. Evaluating the potential avoids repeating an electronic-structure calculation for every sampled arrangement or relaxation step. Its predictions remain model-dependent approximations.</p>
+        <p>The original modelling workflow generated configurations and ran MACE-based calculations. The reviewed ledger contains 12,000 energy records in each of three batches, 36,000 in total. These are counts of records. The downstream package starts from supplied energies and reproduces atom-balanced comparisons and their sensitivity to batch and analysis temperature.</p>
+        <p class="link-row"><a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html" rel="noreferrer">MACE method paper</a><a href="https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html" rel="noreferrer">MACE-MPA-0 model documentation</a></p>
+      </div>
+      <div class="workflow-rail" aria-label="Research workflow">
+<div><span>01</span><strong>Atomic configurations</strong><small>GaN parent and Mg compensation arrangements</small></div>
+<div><span>02</span><strong>MACE potential</strong><small>Original model-dependent energy and force calculations</small></div>
+<div><span>03</span><strong>Supplied energies</strong><small>Downstream replay starts here</small></div>
+<div><span>04</span><strong>Balanced comparison</strong><small>GaN reservoir correction and Boltzmann weights</small></div></div>
+<figure class="workflow-figure"><div class="figure-index">WORKFLOW / ORIGINAL CALCULATIONS AND DOWNSTREAM ANALYSIS</div>
+        <picture>
+          <source media="(max-width: 899px)" srcset="examples/showcase_visuals/mlip_workflow_stacked.svg" width="376" height="1382">
+          <img src="examples/showcase_visuals/mlip_workflow.svg" width="1124" height="513" alt="A 360-atom GaN parent seeds the vacancy and interstitial configurations. A local Mg environment illustrates how pretrained MACE uses atomic species and positions to evaluate total energy and forces. The package starts from supplied total energies. After GaN reservoir balancing, the vacancy gap at k = 4 and 298.15 K is positive for Batch 1 and Batch 2 and negative for Batch 3 and Pooled.">
+        </picture>
+        <figcaption>The geometry panel highlights a local Mg environment to illustrate the input to pretrained MACE. The downstream comparison starts from supplied total energies and applies a GaN reservoir correction. The plot shows the balanced vacancy-minus-interstitial gap at <i>k</i> = 4 and 298.15 K in meV per Mg. Negative values favor the vacancy mechanism in this comparison. <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/8f06903e5158d98a1f2b06d63df7446c2b1c59b5/docs/mlip-workflow-figure.md">Figure sources and reproduction</a>.</figcaption>
+      </figure>
+    </section>
+
     <section class="section wrap" id="results" aria-labelledby="results-title">
       <div class="section-intro">
-        <h2 id="results-title">The sampled gap changes sign across batches</h2>
+        <p class="section-index">03 / EVIDENCE</p><h2 id="results-title">The sampled gap changes sign across batches</h2>
         <p>At nominal <i>k</i> = 4 and 298.15 K, the signed gap is +0.7204 eV/cell (Batch 1), +0.7559 (Batch 2), −0.3243 (Batch 3) and −0.1543 (Pooled). Positive values favor Mg<sub>i</sub> and negative values favor V<sub>N</sub> in the sampled comparison.</p>
       </div>
       <div class="chart-card">
-        <p>Compare nominal Mg loading at 298.15 K or switch to temperature at <i>k</i> = 4. Use the series checkboxes to filter the plot. Hover over a point for gap components and the GaN correction, or tap for its balanced gap.</p>
-        <iframe class="results-frame" title="Interactive balanced mechanism gaps by Mg loading and temperature" src="examples/interactive/accepted_gap_explorer.html"></iframe>
-        <details class="chart-fallback">
-          <summary>View the static Mg loading plot</summary>
+        <div class="instrument-heading"><span>BALANCED MECHANISM GAP</span><span>Released data</span></div>
+        <p>Compare nominal Mg loading at 298.15 K or temperature at <i>k</i> = 4. The released point details include the raw gap, GaN correction and balanced gap per Mg.</p>
+        <button type="button" id="load-chart" aria-controls="chart-slot" hidden>Load interactive chart</button>
+        <p id="chart-status" role="status"></p>
+        <div id="chart-slot" data-src="examples/interactive/observatory_gap_explorer.html"></div>
+        <details id="chart-static" class="chart-fallback" open>
+          <summary>Static Mg loading plot</summary>
           <figure>
-            <img src="examples/interactive/accepted_gap_explorer.png" alt="Balanced gaps in eV per cell by nominal Mg loading at 298.15 K for Batch 1, Batch 2, Batch 3 and Pooled.">
-            <figcaption>The static plot covers six loadings for each of the four series. The temperature plot is available in Figure 3 below.</figcaption>
+            <img loading="lazy" src="examples/interactive/accepted_gap_explorer.png" width="1260" height="720" alt="Balanced gaps in eV per cell by nominal Mg loading at 298.15 K for Batch 1, Batch 2, Batch 3 and Pooled. All four gaps are negative at k = 1. At k = 4, Batch 3 and Pooled are negative.">
+            <figcaption>Six loadings at 298.15 K for each of the four series. See Figure 3 below for the temperature plot.</figcaption>
           </figure>
+        </details>
+        <details class="chart-data provenance">
+          <summary>Released point details (44 observations)</summary>
+          <p class="source-note">Energy values are displayed to six decimal places for readability. Download the source CSVs below for full precision.</p>
+          <div class="point-table" role="region" aria-label="Loading series at 298.15 K" tabindex="0">
+<table class="evidence-table"><caption>Loading series at 298.15 K</caption>
+<thead><tr><th scope="col">Cohort</th><th scope="col">Nominal k</th><th scope="col">Temperature (K)</th><th scope="col">Balanced gap (eV/cell)</th><th scope="col">Raw gap (eV/cell)</th><th scope="col">GaN correction (eV/cell)</th><th scope="col">Balanced gap (eV/Mg)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Batch 1</th><td>1</td><td>298.15</td><td data-value="-0.04994311386665595">-0.049943</td><td data-value="12.246739757701562">12.246740</td><td data-value="-12.296682871568168">-12.296683</td><td data-value="-0.01664770462221865">-0.016648</td></tr>
+<tr><th scope="row">Batch 1</th><td>2</td><td>298.15</td><td data-value="0.4925016272828193">0.492502</td><td data-value="25.085867370419237">25.085867</td><td data-value="-24.593365743136335">-24.593366</td><td data-value="0.08208360454713655">0.082084</td></tr>
+<tr><th scope="row">Batch 1</th><td>3</td><td>298.15</td><td data-value="0.15579881287115072">0.155799</td><td data-value="37.045847427576064">37.045847</td><td data-value="-36.890048614704504">-36.890049</td><td data-value="0.017310979207905634">0.017311</td></tr>
+<tr><th scope="row">Batch 1</th><td>4</td><td>298.15</td><td data-value="0.7203667683295887">0.720367</td><td data-value="49.907098254602715">49.907098</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="0.060030564027465726">0.060031</td></tr>
+<tr><th scope="row">Batch 1</th><td>5</td><td>298.15</td><td data-value="0.5495374360493255">0.549537</td><td data-value="62.03295179388988">62.032952</td><td data-value="-61.483414357840836">-61.483414</td><td data-value="0.03663582906995503">0.036636</td></tr>
+<tr><th scope="row">Batch 1</th><td>6</td><td>298.15</td><td data-value="1.2418317709763933">1.241832</td><td data-value="75.02192900038472">75.021929</td><td data-value="-73.78009722940901">-73.780097</td><td data-value="0.06899065394313296">0.068991</td></tr>
+<tr><th scope="row">Batch 2</th><td>1</td><td>298.15</td><td data-value="-0.1283613014127969">-0.128361</td><td data-value="12.168321570155058">12.168322</td><td data-value="-12.296682871568168">-12.296683</td><td data-value="-0.042787100470932295">-0.042787</td></tr>
+<tr><th scope="row">Batch 2</th><td>2</td><td>298.15</td><td data-value="0.4020041362784088">0.402004</td><td data-value="24.99536987941474">24.995370</td><td data-value="-24.593365743136335">-24.593366</td><td data-value="0.0670006893797348">0.067001</td></tr>
+<tr><th scope="row">Batch 2</th><td>3</td><td>298.15</td><td data-value="0.7510570883519545">0.751057</td><td data-value="37.64110570305684">37.641106</td><td data-value="-36.890048614704504">-36.890049</td><td data-value="0.08345078759466161">0.083451</td></tr>
+<tr><th scope="row">Batch 2</th><td>4</td><td>298.15</td><td data-value="0.755857898655842">0.755858</td><td data-value="49.94258938492885">49.942589</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="0.06298815822132016">0.062988</td></tr>
+<tr><th scope="row">Batch 2</th><td>5</td><td>298.15</td><td data-value="1.405850771017409">1.405851</td><td data-value="62.889265128857915">62.889265</td><td data-value="-61.483414357840836">-61.483414</td><td data-value="0.09372338473449394">0.093723</td></tr>
+<tr><th scope="row">Batch 2</th><td>6</td><td>298.15</td><td data-value="2.3161367507810144">2.316137</td><td data-value="76.09623398018948">76.096234</td><td data-value="-73.78009722940901">-73.780097</td><td data-value="0.12867426393227857">0.128674</td></tr>
+<tr><th scope="row">Batch 3</th><td>1</td><td>298.15</td><td data-value="-0.07789214241940101">-0.077892</td><td data-value="12.218790729148623">12.218791</td><td data-value="-12.296682871568168">-12.296683</td><td data-value="-0.02596404747313367">-0.025964</td></tr>
+<tr><th scope="row">Batch 3</th><td>2</td><td>298.15</td><td data-value="0.20666582679353063">0.206666</td><td data-value="24.80003156993007">24.800032</td><td data-value="-24.593365743136335">-24.593366</td><td data-value="0.03444430446558844">0.034444</td></tr>
+<tr><th scope="row">Batch 3</th><td>3</td><td>298.15</td><td data-value="0.6815169396432532">0.681517</td><td data-value="37.571565554348126">37.571566</td><td data-value="-36.890048614704504">-36.890049</td><td data-value="0.07572410440480591">0.075724</td></tr>
+<tr><th scope="row">Batch 3</th><td>4</td><td>298.15</td><td data-value="-0.3243443820895724">-0.324344</td><td data-value="48.862387104183654">48.862387</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="-0.027028698507464366">-0.027029</td></tr>
+<tr><th scope="row">Batch 3</th><td>5</td><td>298.15</td><td data-value="1.3236713166244556">1.323671</td><td data-value="62.80708567446527">62.807086</td><td data-value="-61.483414357840836">-61.483414</td><td data-value="0.08824475444163037">0.088245</td></tr>
+<tr><th scope="row">Batch 3</th><td>6</td><td>298.15</td><td data-value="2.521250152278178">2.521250</td><td data-value="76.30134738168636">76.301347</td><td data-value="-73.78009722940901">-73.780097</td><td data-value="0.14006945290434322">0.140069</td></tr>
+<tr><th scope="row">Pooled</th><td>1</td><td>298.15</td><td data-value="-0.07974109462299195">-0.079741</td><td data-value="12.216941776945077">12.216942</td><td data-value="-12.296682871568168">-12.296683</td><td data-value="-0.026580364874330648">-0.026580</td></tr>
+<tr><th scope="row">Pooled</th><td>2</td><td>298.15</td><td data-value="0.48856543760038473">0.488565</td><td data-value="25.081931180736774">25.081931</td><td data-value="-24.593365743136335">-24.593366</td><td data-value="0.08142757293339746">0.081428</td></tr>
+<tr><th scope="row">Pooled</th><td>3</td><td>298.15</td><td data-value="0.33391427615374436">0.333914</td><td data-value="37.22396289085873">37.223963</td><td data-value="-36.890048614704504">-36.890049</td><td data-value="0.03710158623930493">0.037102</td></tr>
+<tr><th scope="row">Pooled</th><td>4</td><td>298.15</td><td data-value="-0.15426234610444034">-0.154262</td><td data-value="49.03246914016836">49.032469</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="-0.012855195508703362">-0.012855</td></tr>
+<tr><th scope="row">Pooled</th><td>5</td><td>298.15</td><td data-value="0.7584589633569365">0.758459</td><td data-value="62.241873321197545">62.241873</td><td data-value="-61.483414357840836">-61.483414</td><td data-value="0.05056393089046243">0.050564</td></tr>
+<tr><th scope="row">Pooled</th><td>6</td><td>298.15</td><td data-value="1.8398413943367835">1.839841</td><td data-value="75.61993862374538">75.619939</td><td data-value="-73.78009722940901">-73.780097</td><td data-value="0.10221341079648798">0.102213</td></tr>
+</tbody></table>
+</div>
+<div class="point-table" role="region" aria-label="Temperature series at nominal k = 4" tabindex="0">
+<table class="evidence-table"><caption>Temperature series at nominal k = 4</caption>
+<thead><tr><th scope="col">Cohort</th><th scope="col">Nominal k</th><th scope="col">Temperature (K)</th><th scope="col">Balanced gap (eV/cell)</th><th scope="col">Raw gap (eV/cell)</th><th scope="col">GaN correction (eV/cell)</th><th scope="col">Balanced gap (eV/Mg)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Batch 1</th><td>4</td><td>1.00</td><td data-value="0.7216795137273948">0.721680</td><td data-value="49.90841100000034">49.908411</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="0.0601399594772829">0.060140</td></tr>
+<tr><th scope="row">Batch 1</th><td>4</td><td>100.00</td><td data-value="0.7216770363237881">0.721677</td><td data-value="49.908408522596346">49.908409</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="0.060139753026982344">0.060140</td></tr>
+<tr><th scope="row">Batch 1</th><td>4</td><td>298.15</td><td data-value="0.7203667683295887">0.720367</td><td data-value="49.907098254602715">49.907098</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="0.060030564027465726">0.060031</td></tr>
+<tr><th scope="row">Batch 1</th><td>4</td><td>500.00</td><td data-value="0.7173013116859988">0.717301</td><td data-value="49.90403279795919">49.904033</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="0.05977510930716656">0.059775</td></tr>
+<tr><th scope="row">Batch 1</th><td>4</td><td>1000.00</td><td data-value="0.7178239458811984">0.717824</td><td data-value="49.90455543215421">49.904555</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="0.05981866215676653">0.059819</td></tr>
+<tr><th scope="row">Batch 2</th><td>4</td><td>1.00</td><td data-value="0.7390847720371312">0.739085</td><td data-value="49.92581625831008">49.925816</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="0.06159039766976093">0.061590</td></tr>
+<tr><th scope="row">Batch 2</th><td>4</td><td>100.00</td><td data-value="0.7438852689494286">0.743885</td><td data-value="49.93061675522267">49.930617</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="0.06199043907911905">0.061990</td></tr>
+<tr><th scope="row">Batch 2</th><td>4</td><td>298.15</td><td data-value="0.755857898655842">0.755858</td><td data-value="49.94258938492885">49.942589</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="0.06298815822132016">0.062988</td></tr>
+<tr><th scope="row">Batch 2</th><td>4</td><td>500.00</td><td data-value="0.7689831556133289">0.768983</td><td data-value="49.955714641886516">49.955715</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="0.06408192963444408">0.064082</td></tr>
+<tr><th scope="row">Batch 2</th><td>4</td><td>1000.00</td><td data-value="0.8073834484099631">0.807383</td><td data-value="49.994114934682784">49.994115</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="0.0672819540341636">0.067282</td></tr>
+<tr><th scope="row">Batch 3</th><td>4</td><td>1.00</td><td data-value="-0.3259275395298573">-0.325928</td><td data-value="48.86080394674309">48.860804</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="-0.027160628294154776">-0.027161</td></tr>
+<tr><th scope="row">Batch 3</th><td>4</td><td>100.00</td><td data-value="-0.32592526009559464">-0.325925</td><td data-value="48.860806226177374">48.860806</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="-0.027160438341299553">-0.027160</td></tr>
+<tr><th scope="row">Batch 3</th><td>4</td><td>298.15</td><td data-value="-0.3243443820895724">-0.324344</td><td data-value="48.862387104183654">48.862387</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="-0.027028698507464366">-0.027029</td></tr>
+<tr><th scope="row">Batch 3</th><td>4</td><td>500.00</td><td data-value="-0.3178091029156871">-0.317809</td><td data-value="48.86892238335713">48.868922</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="-0.02648409190964059">-0.026484</td></tr>
+<tr><th scope="row">Batch 3</th><td>4</td><td>1000.00</td><td data-value="-0.28010273506969874">-0.280103</td><td data-value="48.90662875120324">48.906629</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="-0.02334189458914156">-0.023342</td></tr>
+<tr><th scope="row">Pooled</th><td>4</td><td>1.00</td><td data-value="-0.15922672362194135">-0.159227</td><td data-value="49.027504762651006">49.027505</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="-0.01326889363516178">-0.013269</td></tr>
+<tr><th scope="row">Pooled</th><td>4</td><td>100.00</td><td data-value="-0.15920933604517273">-0.159209</td><td data-value="49.027522150227924">49.027522</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="-0.013267444670431061">-0.013267</td></tr>
+<tr><th scope="row">Pooled</th><td>4</td><td>298.15</td><td data-value="-0.15426234610444034">-0.154262</td><td data-value="49.03246914016836">49.032469</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="-0.012855195508703362">-0.012855</td></tr>
+<tr><th scope="row">Pooled</th><td>4</td><td>500.00</td><td data-value="-0.13777180074083084">-0.137772</td><td data-value="49.04895968553228">49.048960</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="-0.011480983395069236">-0.011481</td></tr>
+<tr><th scope="row">Pooled</th><td>4</td><td>1000.00</td><td data-value="-0.06172842058963468">-0.061728</td><td data-value="49.125003065682904">49.125003</td><td data-value="-49.18673148627267">-49.186731</td><td data-value="-0.005144035049136224">-0.005144</td></tr>
+</tbody></table>
+</div>
         </details>
         <p class="link-row chart-links"><a href="examples/interactive/accepted_gap_explorer.html" download>Download offline explorer</a><a href="examples/research_results/source_balanced_gap_298K.csv">Loading data</a><a href="examples/research_results/source_k4_cohort_sensitivity.csv">Temperature data</a><a href="examples/research_results/source_k4_ESS_298K.csv">Effective sample size data</a></p>
       </div>
-      <details class="provenance">
+      <section class="evidence-reading" aria-labelledby="ess-title"><div><p class="section-index">READING THE EVIDENCE</p><h3 id="ess-title">Many records. Concentrated weights.</h3><p>At k = 4 and 298.15 K, weight effective sample size is close to 1–2 despite 1,000 records per mechanism in each batch. This is weight concentration, not an independent-sample count or a convergence test.</p><p>The sign reversal across batches remains the main interpretation limit.</p></div><div class="evidence-table-wrap"><table class="evidence-table"><caption>Finite-sample summary · k = 4 · 298.15 K</caption><thead><tr><th scope="col">Sample</th><th scope="col">Gap<br><small>eV/cell</small></th><th scope="col">ESS<br><small>V<sub>N</sub></small></th><th scope="col">ESS<br><small>Mg<sub>i</sub></small></th></tr></thead><tbody><tr><th scope="row">Batch 1</th><td class="gap-positive">+0.7204</td><td>1.13</td><td>1.02</td></tr><tr><th scope="row">Batch 2</th><td class="gap-positive">+0.7559</td><td>1.01</td><td>2.04</td></tr><tr><th scope="row">Batch 3</th><td class="gap-negative">-0.3243</td><td>1.00</td><td>1.13</td></tr><tr><th scope="row">Pooled</th><td class="gap-negative">-0.1543</td><td>1.00</td><td>1.44</td></tr></tbody></table><p class="source-note">Source: <a href="examples/research_results/source_k4_ESS_298K.csv">weight ESS CSV</a> · <a href="examples/research_results/source_balanced_gap_298K.csv">balanced gap CSV</a>. Pooled: 3,000 records per mechanism.</p></div></section>
+<details class="provenance">
         <summary>Figure 1 · Balanced gaps and composition</summary>
         <figure>
           <img loading="lazy" src="examples/research_results/figure1_balancing_composition.png" alt="Three panels showing balanced gaps by loading, raw and balanced gaps, and Mg composition percentages">
@@ -210,8 +305,8 @@
     <section class="band" id="methods" aria-labelledby="methods-title">
       <div class="wrap section">
         <div class="section-intro">
-          <h2 id="methods-title">From supplied energies to balanced gaps</h2>
-          <p>The workflow subtracts GaN and Mg₃N₂ references, accounts for GaN reservoir exchange between the mechanism compositions, and uses Boltzmann weights to compute normalized finite-sample free energies. The gap is F<sub>norm</sub>(V<sub>N</sub>) − F<sub>norm</sub>(Mg<sub>i</sub>).</p>
+          <p class="section-index">04 / METHODOLOGY</p><h2 id="methods-title">From supplied energies to balanced gaps</h2>
+          <p>The workflow subtracts GaN and Mg<sub>3</sub>N<sub>2</sub> references, accounts for GaN reservoir exchange between the mechanism compositions, and uses Boltzmann weights to compute normalized finite-sample free energies. The gap is F<sub>norm</sub>(V<sub>N</sub>) − F<sub>norm</sub>(Mg<sub>i</sub>).</p>
         </div>
         <div class="columns">
           <article class="recipe">
@@ -225,19 +320,20 @@
             <p>The sign change across batches means the Pooled result does not establish a robust mechanism preference. Effective sample size measures weight concentration. These finite-sample summaries do not establish equilibrium, physical entropy, convergence, charged-defect thermodynamics, independent sampling or predictive performance.</p>
           </article>
         </div>
-        <p class="link-row"><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/2daeb7e0816df7261ac32260398d073bd2aa7791/docs/research-figures.md">Figure methods and data availability</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/2daeb7e0816df7261ac32260398d073bd2aa7791/docs/showcase-raw-energy.md">Raw-energy reproduction</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/2daeb7e0816df7261ac32260398d073bd2aa7791/src/gan_mg/raw_showcase.py">Analysis source</a></p>
+        <p class="link-row"><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/8f06903e5158d98a1f2b06d63df7446c2b1c59b5/docs/research-figures.md">Figure methods and data availability</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/8f06903e5158d98a1f2b06d63df7446c2b1c59b5/docs/showcase-raw-energy.md">Raw-energy reproduction</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/8f06903e5158d98a1f2b06d63df7446c2b1c59b5/src/gan_mg/raw_showcase.py">Analysis source</a></p>
       </div>
     </section>
 
     <section class="wrap section" id="reproduce" aria-labelledby="reproduce-title">
       <div class="section-intro">
-        <h2 id="reproduce-title">Reproduce the downstream analysis</h2>
+        <p class="section-index">05 / REPRODUCIBILITY</p><h2 id="reproduce-title">Reproduce the downstream analysis</h2>
         <p>Run the quickstart or the executed notebook with invented teaching data. Both use the same installed package as a compatible raw-energy replay.</p>
       </div>
-      <pre><code>ganmg showcase raw-synthetic --outdir showcase-synthetic</code></pre>
-      <p class="link-row"><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/2daeb7e0816df7261ac32260398d073bd2aa7791/README.md#try-the-analysis">Repository quickstart</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/2daeb7e0816df7261ac32260398d073bd2aa7791/examples/notebooks/synthetic_raw_energy.ipynb">Executed synthetic notebook</a><a href="examples/raw_energy_showcase/results/pooled_fnorm_vs_nominal_mg.png">Synthetic output preview</a></p>
-      <p>This project grew out of my MSc research in Materials and Molecular Modelling at University College London (UCL).</p>
-      <p>Cite the <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/2daeb7e0816df7261ac32260398d073bd2aa7791/CITATION.cff">software</a> by version and commit, cite the original data sources identified in the relevant records, and credit the MACE project and MACE-MPA-0 medium model. See the <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/2daeb7e0816df7261ac32260398d073bd2aa7791/docs/release-scope.md">release scope and notices</a> for the software license, research asset terms and attribution. <a href="vendor/Plotly-LICENSE.txt">Plotly.js license</a> and <a href="vendor/Plotly-THIRD-PARTY-NOTICES.txt">component notices</a>.</p>
+      <div class="command-block"><div class="instrument-heading"><span>LOCAL QUICKSTART / SYNTHETIC DATA</span><button id="copy-command" type="button" hidden>Copy command</button></div><pre><code id="quickstart-command">ganmg showcase raw-synthetic --outdir showcase-synthetic</code></pre><span id="copy-status" role="status" class="copy-status"></span></div>
+      <p class="link-row"><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/8f06903e5158d98a1f2b06d63df7446c2b1c59b5/README.md#try-the-analysis">Repository quickstart</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/8f06903e5158d98a1f2b06d63df7446c2b1c59b5/examples/notebooks/synthetic_raw_energy.ipynb">Executed synthetic notebook</a><a href="examples/raw_energy_showcase/results/pooled_fnorm_vs_nominal_mg.png">Synthetic output preview</a></p>
+      <h3>Research context and attribution</h3>
+      <p>This project builds on computational materials research conducted during my MSc in Materials and Molecular Modelling at University College London. The original research used pretrained MACE for atomistic modelling. The Observatory extends that work through reproducible analysis of supplied energies, visualization, and interactive exploration.</p>
+      <p>Cite the <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/8f06903e5158d98a1f2b06d63df7446c2b1c59b5/CITATION.cff">software</a> by version and commit, cite the original data sources identified in the relevant records, and credit the MACE project and MACE-MPA-0 medium model. See the <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/8f06903e5158d98a1f2b06d63df7446c2b1c59b5/docs/release-scope.md">release scope and notices</a> for the software license, research asset terms and attribution. <a href="vendor/Plotly-LICENSE.txt">Plotly.js license</a> and <a href="vendor/Plotly-THIRD-PARTY-NOTICES.txt">component notices</a>.</p>
     </section>
   </main>
   <footer class="site-footer">

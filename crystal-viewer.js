@@ -134,6 +134,17 @@ async function startCrystalViewer() {
   for (const button of app.querySelectorAll("[data-camera]")) {
     button.addEventListener("click", cameraActions[button.dataset.camera]);
   }
+  const touchCamera = byId("crystal-touch");
+  touchCamera.addEventListener("click", () => {
+    const enabled = canvas.classList.toggle("touch-camera-enabled");
+    touchCamera.setAttribute("aria-pressed", String(enabled));
+  });
+  // 3Dmol cancels native touch scrolling. Keep its touch handlers behind the toggle.
+  for (const type of ["touchstart", "touchmove", "touchend", "touchcancel"]) {
+    canvas.addEventListener(type, (event) => {
+      if (!canvas.classList.contains("touch-camera-enabled")) event.stopPropagation();
+    }, { capture: true, passive: true });
+  }
   // Keep regular page scrolling available over the canvas.
   canvas.addEventListener("wheel", (event) => {
     if (!event.ctrlKey) event.stopPropagation();
