@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="examples/showcase_visuals/gan_wordmark.svg" width="184" alt="Mg:GaN project wordmark">
+  <img src="examples/showcase_visuals/gan-research-banner.webp" width="100%" alt="Mg-doped GaN research banner with an illustrative dithered atomic lattice">
 </p>
 
 <a name="machine-learning-based-atomistic-modelling-of-mg-doped-gan"></a>

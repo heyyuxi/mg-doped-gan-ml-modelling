@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="examples/showcase_visuals/gan_wordmark.svg" width="184" alt="Mg:GaN 项目字标">
+  <img src="examples/showcase_visuals/gan-research-banner.webp" width="100%" alt="铁黑蓝色 GaN 研究横幅，含示意性原子点阵">
 </p>
 
 <div align="center">
