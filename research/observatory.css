@@ -177,3 +177,41 @@
   [data-scroll-motion] { transform: none !important; opacity: 1 !important; }
   .scroll-chapter-rule { opacity: .65 !important; }
 }
+
+
+/* Evidence builds from its zero axis. Never animate dimensions or values. */
+.mini-bar.pos { transform-origin: left center; }
+.mini-bar.neg { transform-origin: right center; }
+.bar-growth-pending .mini-bar { transform: scaleX(0); }
+.workflow-motion-pending > div { transform: translateY(8px); opacity: .78; }
+.command-block #copy-command[data-copied="true"] {
+  background: #dce7d5;
+  border-color: #55775e;
+  color: #294c36;
+}
+@media (hover:hover) and (pointer:fine) {
+  .research-route a { position: relative; }
+  .research-route a::after {
+    content: "";
+    position: absolute;
+    bottom: .1rem;
+    left: .8rem;
+    right: .8rem;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 180ms var(--ease);
+    pointer-events: none;
+  }
+  .research-route a:first-child::after { left: 0; }
+  .research-route a:hover { text-decoration: none; }
+  .research-route a:hover::after { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gap-mini .mini-bar, .workflow-rail > div {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .research-route a::after { transition: none; }
+}

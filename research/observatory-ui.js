@@ -8,8 +8,10 @@ if (navigator.clipboard) {
     try {
       await navigator.clipboard.writeText(document.querySelector("#quickstart-command").textContent);
       status.textContent = "Command copied.";
+      copyButton.dataset.copied = "true";
     } catch {
       status.textContent = "Copy unavailable. Select the command above to copy it.";
+      delete copyButton.dataset.copied;
     }
   });
 }
@@ -127,8 +129,7 @@ compactHero.addEventListener("change", arrangeHeroControls);
     layer(document.querySelector(".research-context .metrics-wrap"), 32)
   ]);
   addScene(document.querySelector(".evidence-strip"), [
-    layer(document.querySelector(".evidence-grid > div:first-child"), 26),
-    layer(document.querySelector(".gap-mini"), 40)
+    layer(document.querySelector(".evidence-grid > div:first-child"), 26)
   ]);
   document.querySelectorAll("main > section .section-intro").forEach(intro => {
     // Separate decorative chapter line from the readable content.
@@ -233,4 +234,90 @@ compactHero.addEventListener("change", arrangeHeroControls);
   canvas.addEventListener("pointerleave", () => schedule(true));
   hero.querySelector(".hero-more").addEventListener("toggle", () => schedule(true));
   schedule(true);
+})();
+
+
+// One-shot explanatory motion. The final values and all content are present
+// without JS, and no live scientific chart is animated or recalculated.
+(() => {
+  if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const easing = "cubic-bezier(0.23, 1, 0.32, 1)";
+  const groups = [
+    { node: document.querySelector(".gap-mini"), selector: ".mini-bar",
+      pending: "bar-growth-pending", kind: "bar", delays: [0, 100, 178, 235],
+      durations: [740, 740, 650, 560] },
+    { node: document.querySelector(".workflow-rail"), selector: ":scope > div",
+      pending: "workflow-motion-pending", kind: "step", delays: [0, 82, 148, 195],
+      durations: [460, 430, 400, 380] }
+  ].filter(g => g.node);
+  const active = new Map();
+  let keyboard = false;
+  let observer;
+  function complete(g) {
+    g.node.classList.remove(g.pending);
+    for (const a of active.get(g) || []) a.cancel();
+    active.delete(g);
+    g.node.dataset.entrance = "complete";
+    observer?.unobserve(g.node);
+  }
+  function start(g) {
+    if (g.node.dataset.entrance !== "pending") return;
+    if (reduce.matches || document.hidden || keyboard || g.node.matches(":focus-within")) {
+      complete(g); return;
+    }
+    g.node.dataset.entrance = "playing";
+    g.node.classList.remove(g.pending);
+    const animations = [...g.node.querySelectorAll(g.selector)].map((el, i) => {
+      const frames = g.kind === "bar" ?
+        [{transform:"scaleX(0)"},{transform:"scaleX(1)"}] :
+        [{transform:"translateY(" + Math.max(6, 13 - i * 2) + "px)",opacity:.78},
+         {transform:"translateY(0)",opacity:1}];
+      return el.animate(frames, {
+        duration: g.durations[i] ?? 380, delay: g.delays[i] ?? 195,
+        easing, fill:"backwards"
+      });
+    });
+    active.set(g, animations);
+    Promise.allSettled(animations.map(a => a.finished)).then(() => {
+      if (active.get(g) === animations) complete(g);
+    });
+  }
+  observer = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const g = groups.find(x => x.node === e.target);
+      if (!g) continue;
+      // Wait until the first data row / workflow step is actually in view.
+      // Finish on exit; never restart or replay on return.
+      if (e.isIntersecting && e.intersectionRatio >= .32) start(g);
+      else if (!e.isIntersecting && g.node.dataset.entrance === "playing") complete(g);
+    }
+  }, {threshold:[0, .32]});
+  for (const g of groups) {
+    const r = g.node.getBoundingClientRect();
+    if (reduce.matches || document.hidden || r.top < innerHeight) {
+      // Restored scroll position / deep links must never hide visible content.
+      complete(g);
+    } else {
+      g.node.dataset.entrance = "pending";
+      g.node.classList.add(g.pending);
+      observer.observe(g.node);
+    }
+  }
+  const finishAll = () => groups.forEach(complete);
+  reduce.addEventListener("change", () => { if (reduce.matches) finishAll(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) finishAll(); });
+  document.addEventListener("keydown", e => {
+    if (["Tab","PageUp","PageDown","Home","End","ArrowUp","ArrowDown"," "].includes(e.key)) {
+      keyboard = true; finishAll();
+    }
+  });
+  document.addEventListener("focusin", e => {
+    groups.filter(g => g.node.contains(e.target)).forEach(complete);
+  });
+  window.addEventListener("hashchange", () => groups.filter(g => {
+    const r = g.node.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight;
+  }).forEach(complete));
+  window.addEventListener("pageshow", e => { if (e.persisted) finishAll(); });
 })();
