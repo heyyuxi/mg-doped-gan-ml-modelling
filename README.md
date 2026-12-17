@@ -26,7 +26,14 @@
   <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html"><img src="https://img.shields.io/badge/Method-pretrained%20MACE-0a5a57" alt="Pretrained MACE method used in the original modelling"></a>
 </p>
 
-![Editorial cover with a relaxed Mg-doped GaN supercell, an illustrative local neighborhood, a pretrained MACE schematic and a signed free-energy gap chart.](examples/showcase_visuals/readme_editorial_hero.svg)
+<a href="https://heyyuxi.github.io/mg-doped-gan-ml-modelling/">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="examples/showcase_visuals/gan-hero-preview.webp">
+    <img src="examples/showcase_visuals/gan-hero-poster.png" alt="Recorded homepage preview: a rotating dithered GaN crystal with a cursor-controlled reveal of colored atom spheres and cell guides." width="1200">
+  </picture>
+</a>
+
+*Recorded preview of the research homepage. Click to explore the live crystal.* [Explore the live research website](https://heyyuxi.github.io/mg-doped-gan-ml-modelling/)
 
 ## At a glance
 
