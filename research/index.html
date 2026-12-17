@@ -30,26 +30,29 @@
     <section class="observatory" aria-labelledby="title">
 <div class="wrap opening">
 <div class="hero-copy">
-<div class="hero-kicker"><span>UCL MSc research</span><span>Materials &amp; Molecular Modelling</span></div>
-<h1 id="title">Why can compensation offset <em>Mg doping</em> in GaN?</h1>
-<p class="introduction">Mg on a gallium site acts as an acceptor. Nitrogen vacancies and interstitial Mg can offset the holes it is meant to supply.</p>
+<div class="hero-kicker"><span>Atomic defects in next-generation semiconductors</span></div>
+<h1 id="title">Why one <em>missing atom</em> can change everything</h1>
+<p class="introduction">Inside Mg-doped GaN, tiny defects can counteract the electrical effect engineers want. <span class="hero-deck-tail">Explore the crystal structures and the evidence behind that atomic tug-of-war.</span></p>
+<div class="hero-actions"><a class="button primary" href="#structures">Explore the crystal <span aria-hidden="true">↘</span></a><a href="#results">See the evidence <span aria-hidden="true">↗</span></a></div>
 </div>
 <figure class="hero-figure">
 <div class="hero-static"><img src="../examples/showcase_visuals/crystal_hero.png" width="828" height="864" alt="Full doped GaN supercell projected from a CIF, with orange Mg, tan Ga and blue N atoms"><figcaption>Archived Batch 3 initial nitrogen-vacancy structure, <i>k</i> = 4. The cell contains 12 Mg, 168 Ga and 176 N atoms.</figcaption></div>
 <div class="hero-live viewer" hidden>
 <div class="figure-head"><span>FIG. 01 / ATOMIC PORTRAIT</span><span id="view-index">BATCH 3 / INITIAL</span></div>
 <div class="canvas-wrap"><canvas id="crystal" tabindex="0" aria-label="Interactive crystal. Drag to rotate and reveal, release to resume. Use zoom buttons, mouse wheel over the crystal, or W A S D and plus or minus on the keyboard."></canvas></div>
-<div class="figure-foot"><span id="composition" aria-live="polite"></span><span class="hero-hint-mouse">Hover to reveal · Drag to rotate · Scroll to zoom</span><span class="hero-hint-touch">Drag sideways to reveal and rotate · Use +/− to zoom</span></div>
-<div class="hero-controls controls" role="group" aria-label="Hero crystal controls"><button data-model="initial-vn" aria-pressed="true">N vacancy</button><button data-model="initial-mgi" aria-pressed="false">Mg interstitial</button><button data-model="supercell" aria-pressed="false">Pristine</button><button id="spin">Pause rotation</button><button id="focus-mg" aria-pressed="false">Highlight Mg</button><button id="dither-toggle" aria-pressed="true">Dither on</button><button id="hero-grid" aria-pressed="true">Grid on</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset">Reset view</button></div>
+<div class="figure-foot"><span id="composition" aria-live="polite"></span><span class="hero-hint-mouse">Hover to reveal · Drag to rotate · Scroll to zoom</span><span class="hero-hint-touch">Drag to reveal · Zoom in More</span></div>
+<div class="hero-controls controls" role="group" aria-label="Hero crystal controls"><button data-model="initial-vn" aria-pressed="true">N vacancy</button><button data-model="initial-mgi" aria-pressed="false">Mg interstitial</button><button data-model="supercell" aria-pressed="false">Pristine</button><button id="spin">Pause rotation</button><details class="hero-more"><summary>More controls</summary><div class="hero-more-panel"><div class="hero-extra controls"><button id="focus-mg" aria-pressed="false">Highlight Mg</button><button id="dither-toggle" aria-pressed="true">Dither on</button><button id="hero-grid" aria-pressed="true">Grid on</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset">Reset view</button></div>
 <div class="hero-legend"><span><i style="background:#b4a78d"></i>Ga</span><span><i style="background:#7b9bab"></i>N</span><span><i style="background:#d99858"></i>Mg</span><span>Element colours in reveal / non-dither mode · grid follows CIF cell vectors</span></div>
 <figcaption id="provenance"></figcaption>
+</div></details></div>
 </div></figure>
-<div class="hero-secondary">
-<p>The original MSc modelling used a pretrained MACE potential. This project takes the supplied energies forward to compare the two compensation mechanisms across three batches.</p>
-<div class="hero-actions"><a class="button primary" href="#structures">Explore structures <span aria-hidden="true">↘</span></a><a href="#results">Read the findings <span aria-hidden="true">↗</span></a></div>
 </div>
+</section>
+<section class="research-context" aria-label="Research context">
+<div class="wrap research-context-inner">
+<div class="research-context-copy"><p class="section-index">UCL MSc research / Materials &amp; Molecular Modelling</p><p class="mobile-deck-tail">Explore the crystal structures and the evidence behind that atomic tug-of-war.</p><p>Mg on a gallium site acts as an acceptor. Nitrogen vacancies and interstitial Mg can offset the holes it is meant to supply. The original MSc modelling used a pretrained MACE potential; this project takes the supplied energies forward to compare two compensation mechanisms across three batches.</p></div>
+<div class="metrics-wrap"><ul class="metrics"><li><strong>36,000</strong> energy records</li><li><strong>360</strong> parent atoms</li><li><strong>2</strong> compensation mechanisms</li></ul><span class="metric-note">Original MACE calculations · downstream replay from supplied energies</span></div>
 </div>
-<div class="wrap metrics-wrap"><ul class="metrics"><li><strong>36,000</strong> energy records</li><li><strong>360</strong> parent atoms</li><li><strong>2</strong> compensation mechanisms</li></ul><span class="metric-note">Original MACE calculations · downstream replay from supplied energies</span></div>
 </section>
 <section class="evidence-strip" aria-labelledby="evidence-title"><div class="wrap evidence-grid"><div><p class="section-index">KEY FINDING / 298.15 K · k = 4</p><h2 id="evidence-title">The answer depends<br>on the sampled batch.</h2><p>Positive gaps favor Mg<sub>i</sub>; negative gaps favor V<sub>N</sub>. The pooled result does not establish a robust mechanism preference.</p><a href="#results">Inspect the data ↗</a></div><div class="gap-mini" aria-label="Signed balanced gaps in eV per cell"><p class="mini-label">BALANCED GAP / eV per cell</p><div class="mini-row"><span>Batch 1</span><div class="mini-track"><span class="mini-bar pos" style="--bar:45.025%"></span></div><strong>+0.7204</strong></div><div class="mini-row"><span>Batch 2</span><div class="mini-track"><span class="mini-bar pos" style="--bar:47.244%"></span></div><strong>+0.7559</strong></div><div class="mini-row"><span>Batch 3</span><div class="mini-track"><span class="mini-bar neg" style="--bar:20.269%"></span></div><strong>-0.3243</strong></div><div class="mini-row"><span>Pooled</span><div class="mini-track"><span class="mini-bar neg" style="--bar:9.644%"></span></div><strong>-0.1543</strong></div><div class="mini-axis"><span>V<sub>N</sub> favored</span><span>0</span><span>Mg<sub>i</sub> favored</span></div></div></div></section>
 

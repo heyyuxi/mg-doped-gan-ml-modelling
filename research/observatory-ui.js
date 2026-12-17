@@ -69,3 +69,30 @@ const chartObserver = "IntersectionObserver" in window ? new IntersectionObserve
   if (entries.some((entry) => entry.isIntersecting)) startChart();
 }, { rootMargin: "200px" }) : null;
 chartObserver?.observe(loadChart);
+
+// Fit the hero to the actual header height, including wrapped navigation.
+const heroHeader = document.querySelector(".site-header");
+if (heroHeader) {
+  const syncHeaderHeight = () => document.documentElement.style.setProperty("--hero-header", heroHeader.getBoundingClientRect().height + "px");
+  syncHeaderHeight();
+  if ("ResizeObserver" in window) new ResizeObserver(syncHeaderHeight).observe(heroHeader);
+  window.addEventListener("resize", syncHeaderHeight, {passive: true});
+}
+
+// Keep secondary model and playback controls accessible in the mobile disclosure.
+const compactHero = matchMedia("(max-width: 820px)");
+const heroControls = document.querySelector(".hero-controls");
+const moreControls = document.querySelector(".hero-more");
+const extraControls = document.querySelector(".hero-extra");
+const pristineControl = document.querySelector('.hero-controls [data-model="supercell"]');
+const playbackControl = document.querySelector("#spin");
+function arrangeHeroControls() {
+  if (compactHero.matches) {
+    extraControls.prepend(pristineControl, playbackControl);
+  } else {
+    heroControls.insertBefore(pristineControl, moreControls);
+    heroControls.insertBefore(playbackControl, moreControls);
+  }
+}
+arrangeHeroControls();
+compactHero.addEventListener("change", arrangeHeroControls);
