@@ -24,7 +24,14 @@
   <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/4a36c3c51af11ed9f34615b81edb5bbc-Abstract-Conference.html"><img src="https://img.shields.io/badge/Method-pretrained%20MACE-0a5a57" alt="原始建模采用预训练的 MACE 方法"></a>
 </p>
 
-![专题封面展示弛豫后的镁掺杂 GaN 超胞、局部原子环境示意图、预训练 MACE 示意图及带符号的自由能差图。](examples/showcase_visuals/readme_editorial_hero.svg)
+<a href="https://heyyuxi.github.io/mg-doped-gan-ml-modelling/">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="examples/showcase_visuals/gan-hero-preview.webp">
+    <img src="examples/showcase_visuals/gan-hero-poster.png" alt="研究网站首页录屏：旋转的 GaN 晶体和鼠标揭示效果。" width="1200">
+  </picture>
+</a>
+
+*研究网站首页录屏（英文）。点击进入实时交互。* [原版科研封面](examples/showcase_visuals/readme_editorial_hero.svg)
 
 ## 一览
 
