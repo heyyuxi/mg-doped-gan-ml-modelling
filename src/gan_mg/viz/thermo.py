@@ -15,8 +15,8 @@ def plot_thermo_vs_T(rows: list[ThermoSweepRow], out_png: Path) -> None:
     mixing_energy_avg_eV = [r["mixing_energy_avg_eV"] for r in rows]
 
     plt.figure()
-    plt.plot(temperature_K, free_energy_mix_eV, label="free_energy_mix_eV")
-    plt.plot(temperature_K, mixing_energy_avg_eV, label="mixing_energy_avg_eV")
+    plt.plot(temperature_K, free_energy_mix_eV, label="Free energy of mixing")
+    plt.plot(temperature_K, mixing_energy_avg_eV, label="Mean mixing energy")
     plt.xlabel("Temperature (K)")
     plt.ylabel("Energy (eV)")
     plt.legend()

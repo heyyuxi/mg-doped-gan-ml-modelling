@@ -1,9 +1,12 @@
 """Assemble the scoped static research page using only repository files."""
 
 import argparse
+import json
 from pathlib import Path
 import re
 import shutil
+
+from render_accepted_gap_explorer import COHORT_LABELS, plotly_bundle, read_views
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,6 +14,9 @@ SITE = ROOT / "research"
 REPOSITORY_LINK = re.compile(r'href="\.\./([^"]+)" data-repository')
 SITE_FILES = (
     "style.css",
+    "observatory.css",
+    "hero-motion.js",
+    "observatory-ui.js",
     "crystal-viewer.js",
     "crystal-views.json",
     "vendor/3Dmol-min.js",
@@ -27,8 +33,6 @@ ASSETS = (
     "examples/showcase_visuals/mlip_workflow_stacked.svg",
     "examples/interactive/accepted_gap_explorer.html",
     "examples/interactive/accepted_gap_explorer.png",
-    "examples/interactive/k4_cohort_gap.html",
-    "examples/interactive/k4_cohort_gap.png",
     "examples/interactive/k4_relaxed_structures.chemiscope.json.gz",
     "examples/research_results/figure1_balancing_composition.png",
     "examples/research_results/figure2_k4_sensitivity_ESS.png",
@@ -38,6 +42,39 @@ ASSETS = (
     "examples/research_results/source_k4_ESS_298K.csv",
     "examples/raw_energy_showcase/results/pooled_fnorm_vs_nominal_mg.png",
 )
+THEMED_EXPLORER = "examples/interactive/observatory_gap_explorer.html"
+POINT_TABLES = "<!-- OBSERVATORY_POINT_TABLES -->"
+
+
+def point_tables(views: dict) -> str:
+    headings = (
+        "Cohort", "Nominal k", "Temperature (K)", "Balanced gap (eV/cell)",
+        "Raw gap (eV/cell)", "GaN correction (eV/cell)", "Balanced gap (eV/Mg)",
+    )
+    header = "".join(f'<th scope="col">{title}</th>' for title in headings)
+    tables = []
+    for view, caption in (
+        ("loading", "Loading series at 298.15 K"),
+        ("temperature", "Temperature series at nominal k = 4"),
+    ):
+        rows = []
+        for trace in views[view]:
+            label = COHORT_LABELS[trace["name"]]
+            for gap, details in zip(trace["y"], trace["customdata"], strict=True):
+                k, temperature, raw, correction, per_mg, *_ = details
+                cells = f"<td>{k}</td><td>{temperature:.2f}</td>"
+                cells += "".join(
+                    f'<td data-value="{value}">{value:.6f}</td>'
+                    for value in (gap, raw, correction, per_mg)
+                )
+                rows.append(f'<tr><th scope="row">{label}</th>{cells}</tr>')
+        tables.append(
+            f'<div class="point-table" role="region" aria-label="{caption}" tabindex="0">\n'
+            f'<table class="evidence-table"><caption>{caption}</caption>\n'
+            f'<thead><tr>{header}</tr></thead>\n<tbody>\n'
+            + "\n".join(rows) + "\n</tbody></table>\n</div>"
+        )
+    return "\n".join(tables)
 
 
 def stage(output: Path, repository_url: str | None, ref: str | None) -> None:
@@ -63,6 +100,12 @@ def stage(output: Path, repository_url: str | None, ref: str | None) -> None:
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError(f"Use a new or empty output directory: {output}")
 
+    views = read_views()
+    bundle = plotly_bundle()
+    template = Path(__file__).with_name("render_observatory_gap.html").read_text(encoding="utf-8")
+    chart = template.replace("@@DATA@@", json.dumps(views, separators=(",", ":"), allow_nan=False))
+    html = html.replace(POINT_TABLES, point_tables(views))
+
     output.mkdir(parents=True, exist_ok=True)
     for filename in SITE_FILES:
         destination = output / filename
@@ -72,6 +115,8 @@ def stage(output: Path, repository_url: str | None, ref: str | None) -> None:
         destination = output / path
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / path, destination)
+    (output / THEMED_EXPLORER).write_text(chart, encoding="utf-8", newline="\n")
+    (output / "vendor/plotly.min.js").write_text(bundle, encoding="utf-8", newline="\n")
     (output / "index.html").write_text(html, encoding="utf-8", newline="\n")
     (output / ".nojekyll").touch()
 

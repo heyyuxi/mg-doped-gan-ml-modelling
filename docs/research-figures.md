@@ -2,9 +2,13 @@
 
 The figures in `examples/research_results/` summarize the supplied total-energy records. Their plotted values are also provided as CSV source tables. Regenerate them with `scripts/plot_research_results.py` by supplying the dataset manifest, aggregate replay directory, and output directory. The script reads the manifest and aggregate tables; it does not recalculate energies or run model inference.
 
+## Notation
+
+V<sub>N</sub> denotes a nitrogen vacancy, Mg<sub>i</sub> an interstitial Mg atom, and Mg<sub>Ga</sub> a Mg atom on a Ga site. The two mechanism labels identify construction recipes. F<sub>norm</sub> denotes the finite-sample normalized free energy. Chemical formulas use subscripts for atom counts, as in Ga<sub>180</sub>N<sub>180</sub>. Machine-readable mechanism IDs, column names, and archive names retain their original spelling.
+
 ## What the figures show
 
-The balanced mechanism gap is `F_norm(VN) - F_norm(Mgi)` after the GaN reservoir correction. Negative values favor VN in the sampled comparison; positive values favor Mgi. Nominal Mg is `100 * Mg_atoms / 180`, where the 180 denominator is the number of parent cation sites in Ga180N180. The parent cell contains 360 atoms. Actual cation Mg is `100 * Mg_atoms / (Ga_atoms + Mg_atoms)`, calculated from each structure's composition.
+The balanced mechanism gap is F<sub>norm</sub>(V<sub>N</sub>) − F<sub>norm</sub>(Mg<sub>i</sub>) after the GaN reservoir correction. Negative values favor V<sub>N</sub> in the sampled comparison. Positive values favor Mg<sub>i</sub>. Nominal Mg is `100 * Mg_atoms / 180`, where the 180 denominator is the number of parent cation sites in Ga<sub>180</sub>N<sub>180</sub>. The parent cell contains 360 atoms. Actual cation Mg is `100 * Mg_atoms / (Ga_atoms + Mg_atoms)`, calculated from each structure's composition.
 
 Figure 1A plots the balanced gap in eV/Mg at 298.15 K. Figure 1B compares raw and GaN-balanced gaps in eV/cell at `k = 4` and 298.15 K. Figure 1C plots the two Mg fractions in percent.
 

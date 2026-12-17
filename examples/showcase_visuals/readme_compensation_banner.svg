@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="473" viewBox="0 0 840 473" role="img" aria-labelledby="title description">
 <title id="title">Exploring defect compensation through machine learning</title>
-<desc id="description">An atomistic study of competing defect mechanisms in Mg-doped GaN. The nitrogen-vacancy recipe is V_N + 3 Mg_Ga and the magnesium interstitial recipe is Mg_i + 2 Mg_Ga. The recipes are construction bookkeeping only. Pretrained MACE estimates energies and forces in the original modelling. The downstream comparison starts from supplied energies.</desc>
+<desc id="description">An atomistic study of competing defect mechanisms in Mg-doped GaN. The nitrogen-vacancy recipe pairs a nitrogen vacancy with three Mg atoms on Ga sites. The interstitial recipe pairs interstitial Mg with two Mg atoms on Ga sites. The recipes are construction bookkeeping only. Pretrained MACE estimates energies and forces in the original modelling. The downstream comparison starts from supplied energies.</desc>
 <rect x="0.5" y="0.5" width="839" height="472" rx="12" fill="#f0f6f5" stroke="#d2e0df" />
 <rect x="1" y="1" width="838" height="244" rx="11" fill="#fcfdfc"/>
 <path d="M48 35h58" stroke="#0a5a57" stroke-width="3" />

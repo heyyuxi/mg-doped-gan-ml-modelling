@@ -67,8 +67,9 @@ def svg(height, title, description, elements):
 def banner():
     return svg(
         473, HEADLINE,
-        SUBTITLE + " The nitrogen-vacancy recipe is V_N + 3 Mg_Ga and the magnesium "
-        "interstitial recipe is Mg_i + 2 Mg_Ga. The recipes are construction bookkeeping only. "
+        SUBTITLE + " The nitrogen-vacancy recipe pairs a nitrogen vacancy with three Mg atoms on Ga sites. "
+        "The interstitial recipe pairs interstitial Mg with two Mg atoms on Ga sites. "
+        "The recipes are construction bookkeeping only. "
         "Pretrained MACE estimates energies and forces in the original modelling. "
         "The downstream comparison starts from supplied energies.",
         [
@@ -172,7 +173,7 @@ def comparison():
         counts = Counter(atom[0] for atom in view["atoms"])
         if (view["role"], view["cohort"], counts) != ("initial", "July3", {"Ga": ga, "Mg": 12, "N": n}):
             raise ValueError(f"Unexpected metadata or composition for {key}")
-        sources.append(f'{name}: Ga{ga}Mg12N{n}, {view["source"]}.')
+        sources.append(f'{name}: Ga: {ga}, Mg: 12, N: {n}. Source: {view["source"]}.')
         items.extend([
             f'<!-- {view["source"]}, initial CIF SHA-256 {view["sha256"]} -->',
             panel(panel_x - 194, 61, 388, 389, WASH),

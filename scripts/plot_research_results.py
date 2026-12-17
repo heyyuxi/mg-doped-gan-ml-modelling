@@ -109,16 +109,10 @@ def main():
     gaps = read_csv(source_dir / "mechanism_gaps.csv")
     ensemble = read_csv(source_dir / "ensemble_metrics.csv")
     manifest = read_csv(dataset_dir / "dataset_manifest.csv")
-    colors = {"July1": "#0072B2", "July2": "#D55E00", "July3": "#009E73", "pooled": "#333333"}
     cohorts = ("July1", "July2", "July3", "pooled")
-    plt.rcParams.update({
-        "font.family": "DejaVu Sans", "font.size": 9, "axes.titlesize": 10,
-        "axes.labelsize": 9, "legend.fontsize": 8, "figure.dpi": 130,
-        "savefig.dpi": 300, "axes.spines.top": False, "axes.spines.right": False,
-    })
 
     # Source table A: pooled and cohort balanced gaps by k at 298.15 K.
-    subset = [r for r in gaps if close(r["T_K"], 298.15) and r["ensemble"] in colors]
+    subset = [r for r in gaps if close(r["T_K"], 298.15) and r["ensemble"] in cohorts]
     subset.sort(key=lambda r: (cohorts.index(r["ensemble"]), int(r["k"])))
     fields = ["ensemble", "k", "T_K", "delta_raw_Fnorm_VN_minus_Mgi_eV",
               "GaN_exchange_added_to_raw_gap_eV", "delta_balanced_Fnorm_VN_minus_Mgi_eV",
@@ -127,13 +121,13 @@ def main():
               [{key: row[key] for key in fields} for row in subset])
 
     # Source table B: k=4 raw and balanced cohort gaps at all temperatures.
-    k_sensitivity = [r for r in gaps if int(r["k"]) == 4 and r["ensemble"] in colors]
+    k_sensitivity = [r for r in gaps if int(r["k"]) == 4 and r["ensemble"] in cohorts]
     k_sensitivity.sort(key=lambda r: (float(r["T_K"]), cohorts.index(r["ensemble"])))
     write_csv(output_dir / "source_k4_cohort_sensitivity.csv", fields,
               [{key: row[key] for key in fields} for row in k_sensitivity])
 
     # Source table C: k=4 ESS at 298.15 K, all cohorts and both mechanisms.
-    ess = [r for r in ensemble if int(r["k"]) == 4 and close(r["T_K"], 298.15) and r["ensemble"] in colors]
+    ess = [r for r in ensemble if int(r["k"]) == 4 and close(r["T_K"], 298.15) and r["ensemble"] in cohorts]
     ess.sort(key=lambda r: (cohorts.index(r["ensemble"]), r["mechanism"]))
     ess_fields = ["ensemble", "mechanism", "k", "T_K", "S", "ESS", "top1_weight", "Fnorm_eV"]
     write_csv(output_dir / "source_k4_ESS_298K.csv", ess_fields,
@@ -143,6 +137,20 @@ def main():
     composition = build_composition(manifest)
     composition_fields = list(composition[0])
     write_csv(output_dir / "source_composition_by_k.csv", composition_fields, composition)
+
+    plot_figures(subset, k_sensitivity, ess, composition, output_dir)
+    print(f"figures_written=3 source_tables_written=4 manifest_rows={len(manifest)} "
+          f"composition_rows={len(composition)} k4_298K_ess_rows={len(ess)}")
+
+
+def plot_figures(subset, k_sensitivity, ess, composition, output_dir):
+    colors = {"July1": "#0072B2", "July2": "#D55E00", "July3": "#009E73", "pooled": "#333333"}
+    cohorts = tuple(colors)
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans", "font.size": 9, "axes.titlesize": 10,
+        "axes.labelsize": 9, "legend.fontsize": 8, "figure.dpi": 130,
+        "savefig.dpi": 300, "axes.spines.top": False, "axes.spines.right": False,
+    })
 
     # Figure 1: reservoir balancing, energetic gap, and both Mg denominators.
     fig, axs = plt.subplots(1, 3, figsize=(11.6, 4.15), layout="constrained")
@@ -160,7 +168,7 @@ def main():
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.35), ncol=2)
 
     ax = axs[1]
-    rows = [r for r in gaps if int(r["k"]) == 4 and close(r["T_K"], 298.15) and r["ensemble"] in cohorts]
+    rows = [r for r in subset if int(r["k"]) == 4]
     rows.sort(key=lambda r: cohorts.index(r["ensemble"]))
     for i, row in enumerate(rows):
         raw = float(row["delta_raw_Fnorm_VN_minus_Mgi_eV"])
@@ -212,9 +220,7 @@ def main():
     # Figure 2: cohort-to-cohort gap and effective sample size at k=4, 298 K.
     fig, axs = plt.subplots(1, 2, figsize=(10.8, 4.4), constrained_layout=True)
     ax = axs[0]
-    selected_gaps = [r for r in gaps
-                     if int(r["k"]) == 4 and close(r["T_K"], 298.15)
-                     and r["ensemble"] in cohorts]
+    selected_gaps = [r for r in subset if int(r["k"]) == 4]
     selected_gaps.sort(key=lambda r: cohorts.index(r["ensemble"]))
     gap_colors = [colors[r["ensemble"]] for r in selected_gaps]
     gap_values = [float(r["delta_balanced_Fnorm_VN_minus_Mgi_eV"]) for r in selected_gaps]
@@ -222,7 +228,7 @@ def main():
     ax.axhline(0, color="0.45", lw=0.8)
     ax.set_xticks(range(len(selected_gaps)), [COHORT_LABELS[r["ensemble"]] for r in selected_gaps])
     ax.set(title="A  Signed gap at k = 4, 298.15 K", xlabel="Energy cohort",
-           ylabel="Delta F_norm (VN - Mgi)  [eV/cell]")
+           ylabel=r"$F_{\mathrm{norm}}(\mathrm{V}_{\mathrm{N}}) - F_{\mathrm{norm}}(\mathrm{Mg}_{\mathrm{i}})$  [eV/cell]")
     ax.grid(axis="y", color="#d9e0e5", linewidth=0.7)
 
     ax = axs[1]
@@ -237,7 +243,7 @@ def main():
             value = float(row["ESS"])
             ax.scatter(x, value, marker=markers[mechanism], s=46,
                        color=mechanism_colors[mechanism], zorder=3,
-                       label=f"{mechanism.upper()} ESS" if row["ensemble"] == "July1" else None)
+                       label=f"{mechanism_labels[mechanism]} ESS" if row["ensemble"] == "July1" else None)
             ax.text(x, value * 1.08, f"{value:.2f}", ha="center", va="bottom",
                     fontsize=7, color=mechanism_colors[mechanism])
     ax.set_yscale("log")
@@ -265,15 +271,12 @@ def main():
     ax.axhline(0, color="0.45", lw=0.8)
     ax.set(title="k = 4: balanced gap across analysis temperatures",
            xlabel="Analysis temperature, T  [K]",
-           ylabel="Delta F_norm (VN - Mgi)  [eV/cell]")
+           ylabel=r"$F_{\mathrm{norm}}(\mathrm{V}_{\mathrm{N}}) - F_{\mathrm{norm}}(\mathrm{Mg}_{\mathrm{i}})$  [eV/cell]")
     ax.legend(frameon=False, ncol=2)
     ax.grid(axis="y", color="#d9e0e5", linewidth=0.7)
     fig.savefig(output_dir / "figure3_k4_temperature_gap.png", bbox_inches="tight")
     fig.savefig(output_dir / "figure3_k4_temperature_gap.pdf", bbox_inches="tight")
     plt.close(fig)
-
-    print(f"figures_written=3 source_tables_written=4 manifest_rows={len(manifest)} "
-          f"composition_rows={len(composition)} k4_298K_ess_rows={len(ess)}")
 
 
 if __name__ == "__main__":

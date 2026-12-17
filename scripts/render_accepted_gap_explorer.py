@@ -16,8 +16,10 @@ from research_cohort_labels import COHORT_LABELS
 from render_showcase_interactive import (
     BALANCED,
     COLORS,
+    GAP_MATHTEXT,
     HOVER_COLUMNS,
     OUTPUT,
+    SIGN_MATHTEXT,
     ROOT,
     SOURCE,
     TEMPERATURES,
@@ -114,7 +116,7 @@ def write_preview(traces, path):
     figure.subplots_adjust(left=0.13, right=0.96, top=0.77, bottom=0.25)
     figure.text(0.13, 0.92, "GaN-balanced mechanism gap", fontsize=19,
                 fontweight="bold", color="#18323f")
-    figure.text(0.13, 0.85, "298.15 K  ·  F_norm(VN) − F_norm(Mgi)", fontsize=11, color="#405661")
+    figure.text(0.13, 0.85, f"298.15 K  ·  {GAP_MATHTEXT}", fontsize=11, color="#405661")
     for trace, marker in zip(traces, ("o", "s", "D", "x")):
         axes.plot(trace["x"], trace["y"], marker=marker, ms=7, mew=1.6, mfc="none",
                   color=trace["marker"]["color"], linestyle="none", label=COHORT_LABELS[trace["name"]])
@@ -125,7 +127,7 @@ def write_preview(traces, path):
     axes.set(xlabel="Nominal loading k", ylabel="Balanced gap (eV/cell)",
              xticks=LOADINGS, xlim=(0.65, 6.35))
     axes.legend(loc="upper left", frameon=False, ncol=2)
-    figure.text(0.13, 0.10, "Positive favors Mgi. Negative favors VN in the sampled comparison.",
+    figure.text(0.13, 0.10, SIGN_MATHTEXT,
                 fontsize=10, color="#354751")
     figure.text(0.13, 0.055, "k = 1–6 corresponds to 3–18 Mg per 180 parent cation sites.",
                 fontsize=10, color="#354751")

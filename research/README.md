@@ -11,9 +11,9 @@ python scripts/stage_research_page.py --output .local-verification/pages-preview
 python -m http.server 8765 --bind 127.0.0.1 --directory .local-verification/pages-preview
 ```
 
-Open <http://127.0.0.1:8765/gan-research/>. In **Structures**, select a parent stage or an archived CIF, drag to rotate, and use the zoom, reset, cell frame and grid controls. Static figures are available if WebGL is unavailable. The [interactive usage guide](../examples/interactive/usage.md) explains how to open the same six relaxed structures with a local Chemiscope installation.
+Open <http://127.0.0.1:8765/gan-research/>. In **Structures**, select a parent stage or an archived CIF. Drag with a mouse to rotate, or use the camera buttons with a keyboard or touch. On a touchscreen, swipes scroll the page until **Touch camera controls** is enabled. Static figures are available if WebGL is unavailable. The [interactive usage guide](../examples/interactive/usage.md) explains how to open the same six relaxed structures with a local Chemiscope installation.
 
-In **Results**, compare six nominal Mg loadings at 298.15 K, or select **Temperature** to compare five temperatures at nominal *k* = 4. The checkboxes control Batch 1, Batch 2, Batch 3 and Pooled. Hover over a point for the raw gap, GaN correction and balanced gap per Mg, or tap for its balanced gap. Weight effective sample size and record counts are available at *k* = 4 and 298.15 K. The [standalone explorer](../examples/interactive/accepted_gap_explorer.html) and [static loading plot](../examples/interactive/accepted_gap_explorer.png) also open locally. The source IDs remain `July1`, `July2` and `July3`.
+In **Results**, the static loading plot is available immediately and the chart loads as you approach the section. Use **Temperature** to compare five temperatures at nominal *k* = 4. The checkboxes control Batch 1, Batch 2, Batch 3 and Pooled. Open **Released point details** for the loading and temperature series, including the raw gap, GaN correction and balanced gap per Mg. Weight effective sample size and record counts are available at *k* = 4 and 298.15 K. The [standalone explorer](../examples/interactive/accepted_gap_explorer.html) and [static loading plot](../examples/interactive/accepted_gap_explorer.png) also open locally. The source IDs remain `July1`, `July2` and `July3`.
 
 ## Rebuild the 3D payload with local inputs
 
@@ -37,7 +37,7 @@ The vendored files below are copied byte-for-byte from the official tarball (SHA
 | `LICENSE` | `4c6eaaed856f3f28a3b1a98e74f4a8a71618de7d51ea4155c29f6f793bcef861` |
 | `build/3Dmol-min.js.LICENSE.txt` | `ae3bfc688d0c9687b76e0ecc7fece0b393bcb4acf2aee09e19dda697eaa10b16` |
 
-Both offline plots include the official [Plotly.js 3.0.1 distribution](https://www.npmjs.com/package/plotly.js-dist-min/v/3.0.1) (bundle SHA-256 `a32e817bb121e9e89016ce4cee85ee3f1c66f6a6c95c4b53a5f488f77756d7a4`), its [MIT license](vendor/Plotly-LICENSE.txt) and [component notices](vendor/Plotly-THIRD-PARTY-NOTICES.txt).
+The offline explorer includes the official [Plotly.js 3.0.1 distribution](https://www.npmjs.com/package/plotly.js-dist-min/v/3.0.1) (bundle SHA-256 `a32e817bb121e9e89016ce4cee85ee3f1c66f6a6c95c4b53a5f488f77756d7a4`), its [MIT license](vendor/Plotly-LICENSE.txt) and [component notices](vendor/Plotly-THIRD-PARTY-NOTICES.txt). Staging copies the offline explorer byte for byte, generates the themed chart and point tables from the released source records, and extracts the verified Plotly bundle as a separate asset for the themed chart.
 
 ## Stage for reviewed hosting
 

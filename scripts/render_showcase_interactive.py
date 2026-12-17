@@ -25,9 +25,11 @@ HOVER_COLUMNS = (
     "delta_balanced_Fnorm_eV_per_Mg",
 )
 TITLE = "Balanced mechanism gap at k = 4"
-GAP_LABEL = "F_norm(VN) − F_norm(Mgi) [eV/cell]"
+GAP_LABEL = "F<sub>norm</sub>(V<sub>N</sub>) − F<sub>norm</sub>(Mg<sub>i</sub>) [eV/cell]"
+GAP_MATHTEXT = r"$F_{\mathrm{norm}}(\mathrm{V}_{\mathrm{N}}) - F_{\mathrm{norm}}(\mathrm{Mg}_{\mathrm{i}})$"
 TEMPERATURE_LABEL = "Analysis temperature [K]"
-SIGN = "Positive gaps favor Mgi and negative gaps favor VN in the sampled comparison."
+SIGN = "Positive favors Mg<sub>i</sub>. Negative favors V<sub>N</sub> in the sampled comparison."
+SIGN_MATHTEXT = r"Positive favors $\mathrm{Mg}_{\mathrm{i}}$. Negative favors $\mathrm{V}_{\mathrm{N}}$ in the sampled comparison."
 LIMITS = (
     "Finite-sample summaries after GaN reservoir correction. The Pooled trace does not establish "
     "a robust mechanism preference. These data do not establish equilibrium, convergence, "
@@ -129,7 +131,7 @@ def write_preview(points, path):
             TEMPERATURES, [value[0] for value in values], label=COHORT_LABELS[cohort], color=COLORS[cohort],
             linestyle="--" if cohort == "pooled" else "-", marker="o", linewidth=1.8,
         )
-    ax.set(xlabel=TEMPERATURE_LABEL, ylabel=GAP_LABEL)
+    ax.set(xlabel=TEMPERATURE_LABEL, ylabel=f"{GAP_MATHTEXT} [eV/cell]")
     ax.set_xticks(TEMPERATURES, [f"{t:g}" for t in TEMPERATURES])
     ax.tick_params(axis="x", labelrotation=30)
     ax.spines[["top", "right"]].set_visible(False)
@@ -137,7 +139,7 @@ def write_preview(points, path):
     ax.axhline(0, color="#687783", linewidth=0.9, zorder=1)
     ax.grid(axis="y", color="#d9e0e5", linewidth=0.7)
     ax.legend(loc="lower left", bbox_to_anchor=(0, 1.02), frameon=False, ncol=4)
-    fig.text(0.13, 0.095, SIGN, fontsize=9, color="#35434d")
+    fig.text(0.13, 0.095, SIGN_MATHTEXT, fontsize=9, color="#35434d")
     fig.text(0.13, 0.05, "Finite-sample summaries after GaN reservoir correction.",
              fontsize=9, color="#35434d")
     fig.savefig(path, dpi=180, facecolor="white")

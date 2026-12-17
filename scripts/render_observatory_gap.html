@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
+<title>GaN-balanced mechanism gap</title>
+<style>
+  :root { color-scheme: light; color: #18323f; background: #fff; font: 16px system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 75rem; margin: auto; padding: 14px clamp(12px, 2.2vw, 28px); }
+  h1 { font-size: clamp(21px, 3.5vw, 28px); line-height: 1.18; margin: 0; }
+  p { margin: 4px 0; line-height: 1.4; }
+  .subtitle, .notes { color: #405661; font-size: 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 10px 0 2px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { font-size: 13px; font-weight: 650; padding: 0; margin-bottom: 3px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 3px; }
+  .choices label {
+    display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 7px;
+    font-size: 14px; cursor: pointer; border: 1px solid #d1dde2; border-radius: 6px;
+  }
+  .choices label:has(:checked) { background: #eef5f7; border-color: #98b3be; }
+  input { margin: 0; width: 15px; height: 15px; accent-color: #234f61; }
+  .mark { font-weight: 750; font-size: 17px; line-height: 1; }
+  #chart { height: 350px; }
+  .notes { border-top: 1px solid #dde6e9; padding-top: 6px; }
+  #detail { min-height: 1.4em; }
+  @media (max-width: 520px) {
+    main { padding-inline: 10px; }
+    .controls { flex-direction: column; }
+    .choices label { padding-inline: 5px; font-size: 13px; }
+    .mark { font-size: 15px; }
+    #chart { height: 325px; }
+  }
+  @media (max-width: 360px) {
+    #cohorts label { padding-inline: 4px; gap: 3px; font-size: 12px; }
+    #chart { height: 275px; }
+  }
+  :root{color:#242923;background:#fffefa}main{padding:16px 22px 12px}h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}.subtitle,.notes{color:#535e54}.choices label{border-color:#d5d9cf;border-radius:2px;transition:background 150ms ease,border-color 150ms ease}.choices label:has(:checked){background:#e9ece3;border-color:#7e9380}input{accent-color:#385e4a}.notes{border-color:#d5d9cf}#chart{height:350px}@media(max-width:520px){main{padding:12px 10px}#chart{height:325px}}@media(prefers-reduced-motion:reduce){.choices label{transition:none}}</style>
+</head>
+<body>
+<main>
+  <h1>GaN-balanced mechanism gap</h1>
+  <p class="subtitle">F<sub>norm</sub>(V<sub>N</sub>) − F<sub>norm</sub>(Mg<sub>i</sub>) after the GaN reservoir correction</p>
+  <div id="interactive" hidden>
+    <div class="controls">
+      <fieldset id="view">
+        <legend>Horizontal axis</legend>
+        <div class="choices">
+          <label><input type="radio" name="view" value="loading" checked>Nominal loading</label>
+          <label><input type="radio" name="view" value="temperature">Temperature</label>
+        </div>
+      </fieldset>
+      <fieldset id="cohorts">
+        <legend>Cohorts</legend>
+        <div class="choices">
+          <label><input type="checkbox" value="July1" checked><span class="mark" style="color:#0072B2" aria-hidden="true">○</span>Batch 1</label>
+          <label><input type="checkbox" value="July2" checked><span class="mark" style="color:#D55E00" aria-hidden="true">□</span>Batch 2</label>
+          <label><input type="checkbox" value="July3" checked><span class="mark" style="color:#009E73" aria-hidden="true">◇</span>Batch 3</label>
+          <label><input type="checkbox" value="pooled" checked><span class="mark" style="color:#333333" aria-hidden="true">×</span>Pooled</label>
+        </div>
+      </fieldset>
+    </div>
+    <p class="subtitle" id="coverage"></p>
+    <div id="chart" role="img" aria-label="Balanced gap in electronvolts per cell by nominal loading" aria-describedby="coverage sign"></div>
+    <div class="notes">
+      <p id="sign">Positive favors Mg<sub>i</sub>. Negative favors V<sub>N</sub> in the sampled comparison.</p>
+      <p id="detail" aria-live="polite">Hover or tap a point for values. Weight ESS is available at k = 4, 298.15 K.</p>
+    </div>
+  </div>
+</main>
+<script id="reviewed-data" type="application/json">@@DATA@@</script>
+<script src="../../vendor/plotly.min.js"></script>
+<script>
+  const data = JSON.parse(document.getElementById("reviewed-data").textContent);
+  const cohortLabels = {"July1":"Batch 1","July2":"Batch 2","July3":"Batch 3","pooled":"Pooled"};
+  const interactive = document.getElementById("interactive");
+  const chart = document.getElementById("chart");
+  const detail = document.getElementById("detail");
+  const coverage = document.getElementById("coverage");
+  const instruction = detail.textContent;
+  const cohorts = [...document.querySelectorAll("#cohorts input")];
+  const narrow = matchMedia("(max-width: 520px)");
+  const axes = {
+    loading: {
+      title: "Nominal loading k",
+      coverage: "298.15 K · k = 1–6, or 3–18 Mg per 180 parent cation sites",
+      ticks: [1, 2, 3, 4, 5, 6],
+      range: [0.65, 6.35],
+      label: "nominal loading",
+    },
+    temperature: {
+      title: "Analysis temperature (K)",
+      coverage: "k = 4 · Five temperatures from 1 to 1000 K",
+      ticks: [1, 100, 298.15, 500, 1000],
+      range: [-55, 1060],
+      label: "analysis temperature",
+    },
+  };
+  const config = {
+    staticPlot: false, displayModeBar: false, displaylogo: false,
+    scrollZoom: false, doubleClick: false, showTips: false,
+  };
+
+  function describePoint(row, gap) {
+    const [k, t, raw, correction, perMg, vnEss, vnCount, mgiEss, mgiCount] = row;
+    const lines = [
+      "k = " + k + " · " + t + " K",
+      "Balanced " + gap.toFixed(6) + " eV/cell",
+      "Raw " + raw.toFixed(6) + " eV/cell",
+      "GaN correction " + correction.toFixed(6) + " eV/cell",
+      "Balanced " + perMg.toFixed(6) + " eV/Mg",
+    ];
+    if (vnEss !== null) {
+      lines.push("Weight ESS (V<sub>N</sub> / Mg<sub>i</sub>) " + vnEss.toFixed(2) + " / " + mgiEss.toFixed(2));
+      lines.push("Records (V<sub>N</sub> / Mg<sub>i</sub>) " + vnCount + " / " + mgiCount);
+    }
+    return lines;
+  }
+
+  function visibility() {
+    return cohorts.map(input => input.checked ? true : "legendonly");
+  }
+
+  function draw() {
+    const view = document.querySelector("input[name=view]:checked").value;
+    const axis = axes[view];
+    const visible = visibility();
+    coverage.textContent = axis.coverage;
+    chart.setAttribute("aria-label", "Balanced gap in electronvolts per cell by " + axis.label);
+    detail.textContent = instruction;
+    const traces = data[view].map((trace, index) => ({
+      ...trace, name: cohortLabels[trace.name], type: "scatter", mode: "markers", visible: visible[index],
+      hovertext: trace.customdata.map((row, i) => describePoint(row, trace.y[i]).join("<br>")),
+      hovertemplate: "<b>%{fullData.name}</b><br>%{hovertext}<extra></extra>",
+    }));
+    return Plotly.react(chart, traces, {
+      autosize: true, showlegend: false, dragmode: false,
+      margin: {l: 58, r: 16, t: 10, b: 49},
+      font: {family: "system-ui, sans-serif", color: "#242923", size: narrow.matches ? 12 : 14},
+      paper_bgcolor: "#fffefa", plot_bgcolor: "#f4f5ef",
+      hovermode: "closest", hoverlabel: {bgcolor: "#fffefa", font: {size: 13}},
+      xaxis: {
+        title: {text: axis.title, standoff: 9}, tickvals: axis.ticks,
+        ticktext: axis.ticks.map(String), range: axis.range,
+        zeroline: false, showgrid: false, fixedrange: true,
+      },
+      yaxis: {
+        title: {text: "Balanced gap (eV/cell)", standoff: 7},
+        zeroline: true, zerolinewidth: 1.4, zerolinecolor: "#657263",
+        gridcolor: "#d9ded3", fixedrange: true, rangemode: "tozero", nticks: 7,
+      },
+    }, config);
+  }
+
+  function reportFailure() {
+    interactive.hidden = true;
+    parent.postMessage("observatory-chart-error", location.origin);
+  }
+
+  async function start() {
+    interactive.hidden = false;
+    await draw();
+    chart.on("plotly_click", ({points: [point]}) => {
+      const [condition, balanced] = describePoint(point.customdata, point.y);
+      detail.textContent = [point.data.name, condition, balanced].join(" · ");
+    });
+    document.getElementById("view").addEventListener("change", () => draw().catch(reportFailure));
+    document.getElementById("cohorts").addEventListener("change", () => {
+      const visible = visibility();
+      detail.textContent = visible.includes(true) ? instruction : "Select a cohort to show its points.";
+      Plotly.restyle(chart, {visible}).catch(reportFailure);
+    });
+    narrow.addEventListener("change", () => draw().catch(reportFailure));
+    const resize = new ResizeObserver(() => {
+      if (!interactive.hidden) Plotly.Plots.resize(chart).catch(reportFailure);
+    });
+    resize.observe(chart);
+    parent.postMessage("observatory-chart-ready", location.origin);
+  }
+
+  start().catch(reportFailure);
+</script>
+</body>
+</html>

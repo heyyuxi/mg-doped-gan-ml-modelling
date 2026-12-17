@@ -428,7 +428,7 @@
 <text x="1884.5" y="318" fill="#152d35" font-family="Georgia, Times New Roman, serif" font-size="28" text-anchor="middle">E · F<tspan baseline-shift="sub" font-size="72%">i</tspan> = −∇<tspan baseline-shift="sub" font-size="72%">i</tspan> E</text>
 <text x="1530" y="374" fill="#152d35" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600">Public analysis starts from supplied energies</text>
 <text x="1530" y="456" fill="#152d35" font-family="Georgia, Times New Roman, serif" font-size="31" font-weight="600">Composition-corrected gap</text>
-<text x="1530" y="486" fill="#152d35" font-family="Segoe UI, Arial, sans-serif" font-size="25">F<tspan baseline-shift="sub" font-size="72%">norm</tspan>(VN) − F<tspan baseline-shift="sub" font-size="72%">norm</tspan>(Mgi) · eV/cell</text>
+<text x="1530" y="486" fill="#152d35" font-family="Segoe UI, Arial, sans-serif" font-size="25">F<tspan baseline-shift="sub" font-size="72%">norm</tspan>(V<tspan baseline-shift="sub" font-size="72%">N</tspan>) − F<tspan baseline-shift="sub" font-size="72%">norm</tspan>(Mg<tspan baseline-shift="sub" font-size="72%">i</tspan>) · eV/cell</text>
 <text x="1530" y="529" fill="#152d35" font-family="Segoe UI, Arial, sans-serif" font-size="22">k = 4 · 298.15 K</text>
 <path d="M1756 537V671" stroke="#152d35" stroke-width="2"/>
 <text x="1756" y="532" fill="#152d35" font-family="Segoe UI, Arial, sans-serif" font-size="20" text-anchor="middle">0</text>

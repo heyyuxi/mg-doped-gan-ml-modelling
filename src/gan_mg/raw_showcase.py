@@ -6,7 +6,7 @@ from itertools import combinations
 from pathlib import Path
 from typing import Any
 
-from gan_mg._mpl import ensure_agg
+from gan_mg._mpl import BALANCED_GAP, F_NORM, VN_LABEL, ensure_agg, mechanism_label
 from gan_mg.science.thermo_kernel import reference_subtracted_energy, summarize_sampled_energies
 
 RAW = ("schema_version","structure_id","cohort","mechanism","k_nominal","sample","Ga_atoms","Mg_atoms","N_atoms",
@@ -182,13 +182,13 @@ def plots(out:Path,stats:dict,gaps:list[dict],changes:list[dict])->None:
       for t in temps:
        pts=sorted((100*3*k/180,stats["pooled",mech,k,t]["Fnorm_eV"]) for k in ks if ("pooled",mech,k,t) in stats)
        if pts: ax.plot([x for x,y in pts],[y for x,y in pts],marker="o",lw=1.7,label=f"{t:g} K")
-      ax.set_title(mech.upper()); ax.set_xlabel("Nominal Mg doping (% of 180 parent cation sites)"); ax.grid(alpha=.25); ax.legend(title="Temperature",frameon=False)
-    axes[0].set_ylabel("Finite-sample normalized F_norm (eV/cell)"); fig.suptitle("Pooled finite-sample equal-weight ensembles"); fig.savefig(out/"pooled_fnorm_vs_nominal_mg.png",dpi=320,bbox_inches="tight"); plt.close(fig)
+      ax.set_title(mechanism_label(mech)); ax.set_xlabel("Nominal Mg doping (% of 180 parent cation sites)"); ax.grid(alpha=.25); ax.legend(title="Temperature",frameon=False)
+    axes[0].set_ylabel(f"Finite-sample normalized {F_NORM} (eV/cell)"); fig.suptitle("Pooled finite-sample equal-weight ensembles"); fig.savefig(out/"pooled_fnorm_vs_nominal_mg.png",dpi=320,bbox_inches="tight"); plt.close(fig)
     fig,ax=plt.subplots(figsize=(8,5),constrained_layout=True)
     for t in temps:
       pts=sorted((100*3*r["k"]/180,r["delta_balanced_Fnorm_VN_minus_Mgi_eV"]) for r in gaps if r["ensemble"]=="pooled" and r["T_K"]==t)
       if pts: ax.plot([x for x,y in pts],[y for x,y in pts],marker="o",lw=1.7,label=f"{t:g} K")
-    ax.axhline(0,color="#555",lw=.8); ax.set_xlabel("Nominal Mg doping (% of 180 parent cation sites)"); ax.set_ylabel("F_norm(VN) − F_norm(Mgi) (eV/cell)"); ax.set_title("Signed gap; negative favors VN"); ax.grid(alpha=.25); ax.legend(title="Temperature",frameon=False); fig.savefig(out/"pooled_signed_gap_vs_nominal_mg.png",dpi=320,bbox_inches="tight"); plt.close(fig)
+    ax.axhline(0,color="#555",lw=.8); ax.set_xlabel("Nominal Mg doping (% of 180 parent cation sites)"); ax.set_ylabel(f"{BALANCED_GAP} (eV/cell)"); ax.set_title(f"Signed gap. Negative favors {VN_LABEL}"); ax.grid(alpha=.25); ax.legend(title="Temperature",frameon=False); fig.savefig(out/"pooled_signed_gap_vs_nominal_mg.png",dpi=320,bbox_inches="tight"); plt.close(fig)
     fig,axes=plt.subplots(1,len(cohorts),figsize=(15,4.8),sharey=True,constrained_layout=True)
     for ax,omitted in zip(axes,cohorts):
       a=f"without_{omitted}"
@@ -196,7 +196,7 @@ def plots(out:Path,stats:dict,gaps:list[dict],changes:list[dict])->None:
        pts=sorted((r["T_K"],r["delta_Fnorm_gap_eV"]) for r in changes if r["comparison"]=="leave_one_out_vs_full" and r["from_ensemble"]==a and r["k"]==k)
        if pts: ax.plot([x for x,y in pts],[y for x,y in pts],marker="o",lw=1.4,label=f"k={k}")
       ax.axhline(0,color="#555",lw=.8); ax.set_title(f"Omit {omitted}"); ax.set_xlabel("Temperature (K)"); ax.grid(alpha=.25)
-    axes[0].set_ylabel("Pooled minus leave-one-out gap (eV/cell)"); axes[-1].legend(title="Loading",frameon=False,ncol=2,loc="best"); fig.suptitle("Cohort sensitivity of signed F_norm gap"); fig.savefig(out/"pooled_cohort_sensitivity.png",dpi=320,bbox_inches="tight"); plt.close(fig)
+    axes[0].set_ylabel("Pooled minus leave-one-out gap (eV/cell)"); axes[-1].legend(title="Loading",frameon=False,ncol=2,loc="best"); fig.suptitle(f"Cohort sensitivity of signed {F_NORM} gap"); fig.savefig(out/"pooled_cohort_sensitivity.png",dpi=320,bbox_inches="tight"); plt.close(fig)
 
 def main(argv:list[str]|None=None)->int:
     p=argparse.ArgumentParser(prog="ganmg raw-showcase"); p.add_argument("--input",type=Path,required=True); p.add_argument("--references",type=Path,required=True); p.add_argument("--outdir",type=Path,required=True); p.add_argument("--temperatures",default="1,100,298.15,500,1000"); p.add_argument("--chronological-cohort", action="append", default=[])
