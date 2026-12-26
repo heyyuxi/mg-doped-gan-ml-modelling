@@ -149,7 +149,7 @@ document.addEventListener('visibilitychange', onVisibility);
 mq.addEventListener('change', onReduce);
 c.addEventListener('pointerenter',()=>{hover=true;schedule()});c.addEventListener('pointerleave',()=>{hover=false;px=-1;py=-1;schedule()});c.addEventListener('focus',()=>{focused=true;schedule()});c.addEventListener('blur',()=>{focused=false;schedule()});
 c.addEventListener('pointerdown',e=>{if(e.button!==0||drag)return;const r=c.getBoundingClientRect();if(!hits(e.clientX-r.left,e.clientY-r.top))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),vy:0,vp:0};spinV=flingY=flingP=0;c.setPointerCapture(e.pointerId);schedule()});
-c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;if(drag&&e.pointerId===drag.id){const now=performance.now(),dt=Math.max(.008,(now-drag.t)/1000),dy=(e.clientX-drag.x)*.009,dp=(e.clientY-drag.y)*.009;yaw+=dy;pitch=clamp(pitch+dp,-1.5,1.5);drag.vy=clamp(.35*drag.vy+.65*dy/dt,-2.6,2.6);drag.vp=clamp(.35*drag.vp+.65*dp/dt,-1.7,1.7);drag.x=e.clientX;drag.y=e.clientY;drag.t=now}invalidate()});
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;if(drag&&e.pointerId===drag.id){const now=performance.now(),dt=Math.max(.008,(now-drag.t)/1000),dy=-(e.clientX-drag.x)*.009,dp=(e.clientY-drag.y)*.009;yaw+=dy;pitch=clamp(pitch+dp,-1.5,1.5);drag.vy=clamp(.35*drag.vy+.65*dy/dt,-2.6,2.6);drag.vp=clamp(.35*drag.vp+.65*dp/dt,-1.7,1.7);drag.x=e.clientX;drag.y=e.clientY;drag.t=now}invalidate()});
 function end(e){if(drag&&drag.id===e.pointerId){if(e.type==='pointerup'&&!paused&&!mq.matches&&performance.now()-drag.t<90){flingY=drag.vy;flingP=drag.vp}drag=null;schedule()}}c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);c.addEventListener('lostpointercapture',end);
 function changeZoom(f,instant=false){targetZoom=clamp(targetZoom*f,.78,1.55);if(mq.matches||instant){zoom=targetZoom;zoomV=0}invalidate()}c.addEventListener('wheel',e=>{const r=c.getBoundingClientRect();if(e.ctrlKey||e.metaKey||!hits(e.clientX-r.left,e.clientY-r.top))return;e.preventDefault();const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?h:1);changeZoom(Math.exp(-clamp(delta,-240,240)*.00125))},{passive:false});function reset(){yaw=-.55;pitch=.35;targetZoom=1;zoomV=flingY=flingP=0;if(mq.matches)zoom=1;invalidate()}
 c.addEventListener('keydown', event => {
@@ -157,8 +157,8 @@ c.addEventListener('keydown', event => {
   const key = event.key.toLowerCase();
   if (!['w', 'a', 's', 'd', '+', '=', '-'].includes(key)) return;
   event.preventDefault();
-  if (key === 'a') yaw -= .12;
-  if (key === 'd') yaw += .12;
+  if (key === 'a') yaw += .12;
+  if (key === 'd') yaw -= .12;
   if (key === 'w') pitch = clamp(pitch - .12, -1.5, 1.5);
   if (key === 's') pitch = clamp(pitch + .12, -1.5, 1.5);
   if (key === '+' || key === '=') changeZoom(1.1, true);

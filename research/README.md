@@ -2,6 +2,10 @@
 
 The [static research page](index.html) brings together archived crystal views, the two compensation mechanisms, and the sampled energy results. Its [MACE workflow figure](../docs/mlip-workflow-figure.md) traces the original energy and force calculations and the downstream analysis of the supplied energy records. The repository [quickstart](../README.md#try-the-analysis) and [executed notebook](../examples/notebooks/synthetic_raw_energy.ipynb) use synthetic teaching data.
 
+## Viewport-first interaction
+
+Chapter links prioritize a complete primary working view on ordinary desktop viewports: the crystal and its controls, the workflow figure, or the evidence chart. Detailed figures, provenance and extended analysis remain below for deliberate exploration. On narrow screens, short windows and enlarged text, content may flow naturally instead of being clipped. Hero rotation uses consistent camera-orbit directions across both drag axes and momentum.
+
 ## Preview locally
 
 From the repository root, use Python 3.10 or newer. Choose a new or empty output directory. The project-subpath preview uses no additional packages or network assets.
