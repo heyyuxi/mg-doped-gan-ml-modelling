@@ -190,10 +190,10 @@
 <div><span>03</span><strong>Supplied energies</strong><small>Downstream replay starts here</small></div>
 <div><span>04</span><strong>Balanced comparison</strong><small>GaN reservoir correction and Boltzmann weights</small></div></div>
 <figure class="workflow-figure"><div class="figure-index">WORKFLOW / ORIGINAL CALCULATIONS AND DOWNSTREAM ANALYSIS</div>
-        <picture>
+        <a href="../examples/showcase_visuals/mlip_workflow.svg" aria-label="Open full-size workflow figure"><picture>
           <source media="(max-width: 899px)" srcset="../examples/showcase_visuals/mlip_workflow_stacked.svg" width="376" height="1382">
           <img src="../examples/showcase_visuals/mlip_workflow.svg" width="1124" height="513" alt="A 360-atom GaN parent seeds the vacancy and interstitial configurations. A local Mg environment illustrates how pretrained MACE uses atomic species and positions to evaluate total energy and forces. The package starts from supplied total energies. After GaN reservoir balancing, the vacancy gap at k = 4 and 298.15 K is positive for Batch 1 and Batch 2 and negative for Batch 3 and Pooled.">
-        </picture>
+        </picture></a>
         <figcaption>The geometry panel highlights a local Mg environment to illustrate the input to pretrained MACE. The downstream comparison starts from supplied total energies and applies a GaN reservoir correction. The plot shows the balanced vacancy-minus-interstitial gap at <i>k</i> = 4 and 298.15 K in meV per Mg. Negative values favor the vacancy mechanism in this comparison. <a href="../docs/mlip-workflow-figure.md" data-repository>Figure sources and reproduction</a>.</figcaption>
       </figure>
     </section>

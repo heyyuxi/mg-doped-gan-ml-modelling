@@ -33,6 +33,9 @@ ASSETS = (
     "examples/showcase_visuals/mlip_workflow_stacked.svg",
     "examples/interactive/accepted_gap_explorer.html",
     "examples/interactive/accepted_gap_explorer.png",
+    # Preserve existing public evidence permalinks.
+    "examples/interactive/k4_cohort_gap.html",
+    "examples/interactive/k4_cohort_gap.png",
     "examples/interactive/k4_relaxed_structures.chemiscope.json.gz",
     "examples/research_results/figure1_balancing_composition.png",
     "examples/research_results/figure2_k4_sensitivity_ESS.png",
