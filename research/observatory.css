@@ -6,19 +6,8 @@
   outline-offset: -3px;
 }
 
-.touch-camera {
-  display: none;
-  margin-bottom: .7rem;
-}
-.touch-camera p { margin: 0 0 .35rem; }
-.touch-camera button { min-height: 44px; }
-.touch-camera button[aria-pressed="true"] {
-  border-color: #385e4a;
-  background: var(--wash);
-}
 @media (any-pointer: coarse) {
-  .touch-camera { display: block; }
-  .touch-camera + .camera-controls button { min-width: 44px; min-height: 44px; }
+  #structures .camera-controls button { min-height: 44px; }
 }
 
 #chart-slot { position: relative; }
@@ -250,7 +239,7 @@
   #structures .viewer-layout { margin-top: .55rem; gap: .85rem; }
   #structures #crystal-canvas { height: clamp(235px, calc(100svh - 410px), 445px); }
   #structures .viewer-panel { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; column-gap: .65rem; }
-  #structures #crystal-canvas, #structures .viewer-hint, #structures .touch-camera { grid-column: 1 / -1; }
+  #structures #crystal-canvas, #structures .viewer-hint { grid-column: 1 / -1; }
   #structures .viewer-hint { margin: .25rem 0 .35rem; }
   #structures .camera-controls button { min-width: 36px; min-height: 34px; padding: .25rem .5rem; }
   #structures .overlay-controls { justify-content: flex-end; margin-top: 0; font-size: .8rem; }
