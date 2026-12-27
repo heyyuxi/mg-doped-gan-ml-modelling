@@ -104,19 +104,9 @@
             </select>
             <div class="viewer-layout">
               <div class="viewer-panel">
-                <div id="crystal-canvas" role="img" aria-label="Interactive 3D view of archived GaN structure" aria-describedby="crystal-summary"></div>
-                <p class="viewer-hint">Drag to rotate with a mouse, or use the camera controls.</p>
-                <div class="touch-camera">
-                  <p>Swipe to scroll the page. Enable touch controls to drag or pinch the structure.</p>
-                  <button type="button" id="crystal-touch" aria-pressed="false" aria-controls="crystal-canvas">Touch camera controls</button>
-                </div>
-                <div class="camera-controls" role="group" aria-label="3D camera">
-                  <button type="button" data-camera="left" aria-label="Rotate left" title="Rotate left">←</button>
-                  <button type="button" data-camera="up" aria-label="Rotate up" title="Rotate up">↑</button>
-                  <button type="button" data-camera="down" aria-label="Rotate down" title="Rotate down">↓</button>
-                  <button type="button" data-camera="right" aria-label="Rotate right" title="Rotate right">→</button>
-                  <button type="button" data-camera="in" aria-label="Zoom in" title="Zoom in">+</button>
-                  <button type="button" data-camera="out" aria-label="Zoom out" title="Zoom out">−</button>
+                <div id="crystal-canvas" role="group" tabindex="0" aria-label="Interactive 3D view of archived GaN structure" aria-describedby="crystal-hint crystal-summary" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home"></div>
+                <p class="viewer-hint" id="crystal-hint"><span class="atlas-mouse-hint">Drag to rotate &middot; Scroll to zoom</span><span class="atlas-touch-hint">Drag to rotate &middot; Pinch to zoom</span><span class="sr-only"> Keyboard: arrow keys rotate, plus and minus zoom, Home resets.</span></p>
+                <div class="camera-controls">
                   <button type="button" data-camera="reset">Reset view</button>
                 </div>
                 <div class="overlay-controls" role="group" aria-label="Cell overlays">
@@ -169,10 +159,10 @@
         </div>
         <details class="provenance">
           <summary>Geometry identifiers and relaxed CIF exploration</summary>
-          <p>The Batch 3 initial views use archive <code>July_2025_no_seed_batch_3</code>, <i>k</i> = 4, sample 1000. The vacancy view uses <code>GaN_MgSub12_VN4_Sample1000_20250725_163201</code> and the interstitial view uses <code>GaN_MgSub8_MgInt4_Sample1000_20250726_201742</code>. The parent is <code>GaN_MaterialsProject.cif</code>. All three inputs are verified by the <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/b00c08ebeb62e4ca92649a459484eaac004887ab/scripts/render_showcase_crystals.py">crystal renderer</a>.</p>
+          <p>The Batch 3 initial views use archive <code>July_2025_no_seed_batch_3</code>, <i>k</i> = 4, sample 1000. The vacancy view uses <code>GaN_MgSub12_VN4_Sample1000_20250725_163201</code> and the interstitial view uses <code>GaN_MgSub8_MgInt4_Sample1000_20250726_201742</code>. The parent is <code>GaN_MaterialsProject.cif</code>. All three inputs are verified by the <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/157bd7bb83b505cb779eda5012363c5c7021107e/scripts/render_showcase_crystals.py">crystal renderer</a>.</p>
           <p>The embedded viewer uses those initial coordinates and six hash-matched <strong>relaxed CIFs</strong>, the lowest available sample index in each batch and mechanism at <i>k</i> = 4. The six are also available in Chemiscope format. The ledger values are totals in eV/cell for cells with different compositions and energy lineages. The aggregate balanced gaps below describe the sampled batches.</p>
-          <p>The 3D view shows atom centers as spheres sized for visibility. The <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/b00c08ebeb62e4ca92649a459484eaac004887ab/scripts/build_crystal_viewer_data.py">geometry payload builder</a> records the archived CIF identifiers and hashes. <a href="vendor/3Dmol-LICENSE.txt">3Dmol.js license and credits</a>.</p>
-          <p class="link-row"><a href="examples/interactive/k4_relaxed_structures.chemiscope.json.gz" download>Download six relaxed structures</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/b00c08ebeb62e4ca92649a459484eaac004887ab/examples/interactive/usage.md">Local Chemiscope instructions</a></p>
+          <p>The 3D view shows atom centers as spheres sized for visibility. The <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/157bd7bb83b505cb779eda5012363c5c7021107e/scripts/build_crystal_viewer_data.py">geometry payload builder</a> records the archived CIF identifiers and hashes. <a href="vendor/3Dmol-LICENSE.txt">3Dmol.js license and credits</a>.</p>
+          <p class="link-row"><a href="examples/interactive/k4_relaxed_structures.chemiscope.json.gz" download>Download six relaxed structures</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/157bd7bb83b505cb779eda5012363c5c7021107e/examples/interactive/usage.md">Local Chemiscope instructions</a></p>
         </details>
       </div>
     </section>
@@ -194,7 +184,7 @@
           <source media="(max-width: 899px)" srcset="examples/showcase_visuals/mlip_workflow_stacked.svg" width="376" height="1382">
           <img src="examples/showcase_visuals/mlip_workflow.svg" width="1124" height="513" alt="A 360-atom GaN parent seeds the vacancy and interstitial configurations. A local Mg environment illustrates how pretrained MACE uses atomic species and positions to evaluate total energy and forces. The package starts from supplied total energies. After GaN reservoir balancing, the vacancy gap at k = 4 and 298.15 K is positive for Batch 1 and Batch 2 and negative for Batch 3 and Pooled.">
         </picture></a>
-        <figcaption>The geometry panel highlights a local Mg environment to illustrate the input to pretrained MACE. The downstream comparison starts from supplied total energies and applies a GaN reservoir correction. The plot shows the balanced vacancy-minus-interstitial gap at <i>k</i> = 4 and 298.15 K in meV per Mg. Negative values favor the vacancy mechanism in this comparison. <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/b00c08ebeb62e4ca92649a459484eaac004887ab/docs/mlip-workflow-figure.md">Figure sources and reproduction</a>.</figcaption>
+        <figcaption>The geometry panel highlights a local Mg environment to illustrate the input to pretrained MACE. The downstream comparison starts from supplied total energies and applies a GaN reservoir correction. The plot shows the balanced vacancy-minus-interstitial gap at <i>k</i> = 4 and 298.15 K in meV per Mg. Negative values favor the vacancy mechanism in this comparison. <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/157bd7bb83b505cb779eda5012363c5c7021107e/docs/mlip-workflow-figure.md">Figure sources and reproduction</a>.</figcaption>
       </figure>
     </section>
 
@@ -320,7 +310,7 @@
             <p>The sign change across batches means the Pooled result does not establish a robust mechanism preference. Effective sample size measures weight concentration. These finite-sample summaries do not establish equilibrium, physical entropy, convergence, charged-defect thermodynamics, independent sampling or predictive performance.</p>
           </article>
         </div>
-        <p class="link-row"><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/b00c08ebeb62e4ca92649a459484eaac004887ab/docs/research-figures.md">Figure methods and data availability</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/b00c08ebeb62e4ca92649a459484eaac004887ab/docs/showcase-raw-energy.md">Raw-energy reproduction</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/b00c08ebeb62e4ca92649a459484eaac004887ab/src/gan_mg/raw_showcase.py">Analysis source</a></p>
+        <p class="link-row"><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/157bd7bb83b505cb779eda5012363c5c7021107e/docs/research-figures.md">Figure methods and data availability</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/157bd7bb83b505cb779eda5012363c5c7021107e/docs/showcase-raw-energy.md">Raw-energy reproduction</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/157bd7bb83b505cb779eda5012363c5c7021107e/src/gan_mg/raw_showcase.py">Analysis source</a></p>
       </div>
     </section>
 
@@ -330,10 +320,10 @@
         <p>Run the quickstart or the executed notebook with invented teaching data. Both use the same installed package as a compatible raw-energy replay.</p>
       </div>
       <div class="command-block"><div class="instrument-heading"><span>LOCAL QUICKSTART / SYNTHETIC DATA</span><button id="copy-command" type="button" hidden>Copy command</button></div><pre><code id="quickstart-command">ganmg showcase raw-synthetic --outdir showcase-synthetic</code></pre><span id="copy-status" role="status" class="copy-status"></span></div>
-      <p class="link-row"><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/b00c08ebeb62e4ca92649a459484eaac004887ab/README.md#try-the-analysis">Repository quickstart</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/b00c08ebeb62e4ca92649a459484eaac004887ab/examples/notebooks/synthetic_raw_energy.ipynb">Executed synthetic notebook</a><a href="examples/raw_energy_showcase/results/pooled_fnorm_vs_nominal_mg.png">Synthetic output preview</a></p>
+      <p class="link-row"><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/157bd7bb83b505cb779eda5012363c5c7021107e/README.md#try-the-analysis">Repository quickstart</a><a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/157bd7bb83b505cb779eda5012363c5c7021107e/examples/notebooks/synthetic_raw_energy.ipynb">Executed synthetic notebook</a><a href="examples/raw_energy_showcase/results/pooled_fnorm_vs_nominal_mg.png">Synthetic output preview</a></p>
       <h3>Research context and attribution</h3>
       <p>This project builds on computational materials research conducted during my MSc in Materials and Molecular Modelling at University College London. The original research used pretrained MACE for atomistic modelling. The Observatory extends that work through reproducible analysis of supplied energies, visualization, and interactive exploration.</p>
-      <p>Cite the <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/b00c08ebeb62e4ca92649a459484eaac004887ab/CITATION.cff">software</a> by version and commit, cite the original data sources identified in the relevant records, and credit the MACE project and MACE-MPA-0 medium model. See the <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/b00c08ebeb62e4ca92649a459484eaac004887ab/docs/release-scope.md">release scope and notices</a> for the software license, research asset terms and attribution. <a href="vendor/Plotly-LICENSE.txt">Plotly.js license</a> and <a href="vendor/Plotly-THIRD-PARTY-NOTICES.txt">component notices</a>.</p>
+      <p>Cite the <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/157bd7bb83b505cb779eda5012363c5c7021107e/CITATION.cff">software</a> by version and commit, cite the original data sources identified in the relevant records, and credit the MACE project and MACE-MPA-0 medium model. See the <a href="https://github.com/heyyuxi/mg-doped-gan-ml-modelling/blob/157bd7bb83b505cb779eda5012363c5c7021107e/docs/release-scope.md">release scope and notices</a> for the software license, research asset terms and attribution. <a href="vendor/Plotly-LICENSE.txt">Plotly.js license</a> and <a href="vendor/Plotly-THIRD-PARTY-NOTICES.txt">component notices</a>.</p>
     </section>
   </main>
   <footer class="site-footer">

@@ -29,11 +29,12 @@ async function startCrystalViewer() {
 
   app.hidden = false;
   const viewer = $3Dmol.createViewer(canvas, {
-    backgroundColor: "#f1f6f5", orthographic: true, disableFog: true,
+    backgroundColor: "#f1f6f5", orthographic: true, disableFog: true, nomouse: true,
   });
   const straightView = [...viewer.getView(), 0, 0];
   let current;
   let resetView;
+  let zoomScale = 1;
 
   function point(fraction) {
     const [x, y, z] = [0, 1, 2].map((coordinate) =>
@@ -119,36 +120,92 @@ async function startCrystalViewer() {
     viewer.rotate(39, "y");
     viewer.zoom(canvas.clientWidth < 450 ? 1.55 : 1.18);
     resetView = [...viewer.getView(), 0, 0];
+    zoomScale = 1;
     describe();
   }
 
-  const cameraActions = {
-    left: () => viewer.rotate(-20, "y"),
-    right: () => viewer.rotate(20, "y"),
-    up: () => viewer.rotate(-20, "x"),
-    down: () => viewer.rotate(20, "x"),
-    in: () => viewer.zoom(1.2),
-    out: () => viewer.zoom(1 / 1.2),
-    reset: () => viewer.setView(resetView),
+  // Own the input layer instead of relying on 3Dmol's legacy mouse/touch
+  // handlers. Pointer capture keeps a drag continuous outside the canvas.
+  const pointers = new Map();
+  const rotateBy = (dx, dy) => {
+    const distance = Math.hypot(dx, dy);
+    if (!distance) return;
+    const size = Math.max(1, Math.min(canvas.clientWidth, canvas.clientHeight));
+    const halfAngle = Math.PI * distance / size;
+    const u = Math.sin(halfAngle) / distance;
+    const a = dy * u, b = dx * u, c = Math.cos(halfAngle);
+    // Pre-multiply the camera-space rotation; the near face follows the drag.
+    const v = viewer.getView();
+    const [x, y, z, w] = v.slice(4, 8);
+    const q = [c*x + a*w + b*z, c*y + b*w - a*z,
+      c*z + a*y - b*x, c*w - a*x - b*y];
+    const norm = Math.hypot(...q);
+    viewer.setView([...v.slice(0, 4), ...q.map(value => value / norm)]);
   };
-  for (const button of app.querySelectorAll("[data-camera]")) {
-    button.addEventListener("click", cameraActions[button.dataset.camera]);
+  const zoomBy = (factor) => {
+    if (!Number.isFinite(factor) || factor <= 0) return;
+    const next = Math.max(.55, Math.min(3.5, zoomScale * factor));
+    viewer.zoom(next / zoomScale);
+    zoomScale = next;
+  };
+  function resetCamera() {
+    if (resetView) viewer.setView(resetView);
+    zoomScale = 1;
   }
-  const touchCamera = byId("crystal-touch");
-  touchCamera.addEventListener("click", () => {
-    const enabled = canvas.classList.toggle("touch-camera-enabled");
-    touchCamera.setAttribute("aria-pressed", String(enabled));
+  const pinchDistance = () => {
+    const [a, b] = pointers.values();
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  };
+  canvas.addEventListener("pointerdown", event => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (pointers.size >= 2) return;
+    event.preventDefault();
+    if (event.pointerType === "mouse") canvas.focus({ preventScroll: true });
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    canvas.setPointerCapture(event.pointerId);
+    canvas.classList.add("is-dragging");
   });
-  // 3Dmol cancels native touch scrolling. Keep its touch handlers behind the toggle.
-  for (const type of ["touchstart", "touchmove", "touchend", "touchcancel"]) {
-    canvas.addEventListener(type, (event) => {
-      if (!canvas.classList.contains("touch-camera-enabled")) event.stopPropagation();
-    }, { capture: true, passive: true });
+  canvas.addEventListener("pointermove", event => {
+    const previous = pointers.get(event.pointerId);
+    if (!previous) return;
+    if (event.pointerType === "mouse" && !(event.buttons & 1)) {
+      finishPointer(event);
+      return;
+    }
+    const before = pointers.size === 2 ? pinchDistance() : 0;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 2) {
+      if (before > 1) zoomBy(pinchDistance() / before);
+    } else {
+      rotateBy(event.clientX - previous.x, event.clientY - previous.y);
+    }
+  });
+  function finishPointer(event) {
+    pointers.delete(event.pointerId);
+    if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+    if (!pointers.size) canvas.classList.remove("is-dragging");
   }
-  // Keep regular page scrolling available over the canvas.
-  canvas.addEventListener("wheel", (event) => {
-    if (!event.ctrlKey) event.stopPropagation();
-  }, { capture: true, passive: true });
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    canvas.addEventListener(type, finishPointer);
+  }
+  canvas.addEventListener("wheel", event => {
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1;
+    zoomBy(Math.exp(Math.max(-.3, Math.min(.3, -event.deltaY * unit * .002))));
+  }, { passive: false });
+  canvas.addEventListener("keydown", event => {
+    const step = Math.min(canvas.clientWidth, canvas.clientHeight) / 18;
+    const actions = {
+      ArrowLeft: () => rotateBy(-step, 0), ArrowRight: () => rotateBy(step, 0),
+      ArrowUp: () => rotateBy(0, -step), ArrowDown: () => rotateBy(0, step),
+      "+": () => zoomBy(1.2), "=": () => zoomBy(1.2), "-": () => zoomBy(1 / 1.2),
+      Home: resetCamera,
+    };
+    if (event.altKey || event.ctrlKey || event.metaKey || !actions[event.key]) return;
+    event.preventDefault();
+    actions[event.key]();
+  });
+  app.querySelector('[data-camera="reset"]').addEventListener("click", resetCamera);
   selection.addEventListener("change", showStructure);
   frame.addEventListener("change", drawOverlays);
   grid.addEventListener("change", drawOverlays);
